@@ -1,0 +1,220 @@
+{
+  "id": "workshop",
+  "scene": {
+    "width": 2752,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "door-shim",
+      "bbox": [
+        385,
+        1230,
+        587,
+        1333
+      ],
+      "patch": [
+        373,
+        1218,
+        599,
+        1345
+      ],
+      "inventory": true,
+      "key": false
+    },
+    {
+      "id": "spirit-level",
+      "bbox": [
+        754,
+        475,
+        1044,
+        660
+      ],
+      "patch": [
+        742,
+        463,
+        1056,
+        672
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "tiny-top-hat",
+      "bbox": [
+        777,
+        45,
+        898,
+        162
+      ],
+      "patch": [
+        765,
+        33,
+        910,
+        174
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "sorry-card",
+      "bbox": [
+        2187,
+        1181,
+        2334,
+        1293
+      ],
+      "patch": [
+        2175,
+        1169,
+        2346,
+        1305
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "coil-spring",
+      "bbox": [
+        1259,
+        1249,
+        1490,
+        1424
+      ],
+      "patch": [
+        1247,
+        1237,
+        1502,
+        1436
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "magnifying-visor",
+      "bbox": [
+        588,
+        1352,
+        967,
+        1531
+      ],
+      "patch": [
+        576,
+        1340,
+        979,
+        1535
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "oil-can",
+      "bbox": [
+        340,
+        671,
+        509,
+        819
+      ],
+      "patch": [
+        328,
+        659,
+        521,
+        831
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "chipped-teacup",
+      "bbox": [
+        617,
+        741,
+        763,
+        818
+      ],
+      "patch": [
+        605,
+        729,
+        775,
+        830
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "spanner",
+      "bbox": [
+        936,
+        958,
+        1102,
+        1015
+      ],
+      "patch": [
+        924,
+        946,
+        1114,
+        1027
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "measuring-tape",
+      "bbox": [
+        2037,
+        1295,
+        2239,
+        1449
+      ],
+      "patch": [
+        2025,
+        1283,
+        2251,
+        1461
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "soldering-iron",
+      "bbox": [
+        2248,
+        631,
+        2478,
+        836
+      ],
+      "patch": [
+        2236,
+        619,
+        2490,
+        848
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "blueprint-roll",
+      "bbox": [
+        2074,
+        179,
+        2287,
+        366
+      ],
+      "patch": [
+        2062,
+        167,
+        2299,
+        378
+      ],
+      "inventory": false,
+      "key": false
+    }
+  ],
+  "interactions": [],
+  "enter": "workshop-enter",
+  "leave": "workshop-leave",
+  "minigame": {
+    "type": "conduits",
+    "config": {}
+  }
+}

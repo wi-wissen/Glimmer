@@ -1,0 +1,211 @@
+{
+  "id": "core",
+  "scene": {
+    "width": 2752,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "mounting-ring",
+      "bbox": [
+        731,
+        1215,
+        977,
+        1342
+      ],
+      "patch": [
+        719,
+        1203,
+        989,
+        1354
+      ],
+      "inventory": false,
+      "key": true
+    },
+    {
+      "id": "old-name-plate",
+      "bbox": [
+        141,
+        1137,
+        283,
+        1232
+      ],
+      "patch": [
+        129,
+        1125,
+        295,
+        1244
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "prototype-wing",
+      "bbox": [
+        1646,
+        858,
+        1872,
+        973
+      ],
+      "patch": [
+        1634,
+        846,
+        1884,
+        985
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "childs-drawing",
+      "bbox": [
+        1921,
+        197,
+        2151,
+        421
+      ],
+      "patch": [
+        1909,
+        185,
+        2163,
+        433
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "thank-you-letter",
+      "bbox": [
+        2424,
+        988,
+        2539,
+        1100
+      ],
+      "patch": [
+        2412,
+        976,
+        2551,
+        1112
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "beach-pebble",
+      "bbox": [
+        216,
+        1029,
+        391,
+        1121
+      ],
+      "patch": [
+        204,
+        1017,
+        403,
+        1133
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "toy-rocket",
+      "bbox": [
+        1900,
+        1002,
+        2017,
+        1194
+      ],
+      "patch": [
+        1888,
+        990,
+        2029,
+        1206
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "folded-map",
+      "bbox": [
+        1668,
+        1271,
+        1998,
+        1438
+      ],
+      "patch": [
+        1656,
+        1259,
+        2010,
+        1450
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "origami-star",
+      "bbox": [
+        952,
+        937,
+        1039,
+        984
+      ],
+      "patch": [
+        940,
+        925,
+        1051,
+        996
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "polishing-cloth",
+      "bbox": [
+        933,
+        1023,
+        1112,
+        1117
+      ],
+      "patch": [
+        921,
+        1011,
+        1124,
+        1129
+      ],
+      "inventory": false,
+      "key": false
+    }
+  ],
+  "interactions": [
+    {
+      "id": "core-door",
+      "bbox": [
+        2020,
+        510,
+        2420,
+        1230
+      ],
+      "needs": "door-shim",
+      "lineWithout": "core.core-door-without",
+      "lineDone": "core.core-door-done"
+    },
+    {
+      "id": "song-console",
+      "bbox": [
+        1265,
+        1095,
+        1485,
+        1340
+      ],
+      "needs": "tuning-fork",
+      "lineWithout": "core.song-console-without",
+      "lineDone": "core.song-console-done"
+    }
+  ],
+  "enter": "core-enter",
+  "leave": "core-leave",
+  "minigame": {
+    "type": "tuning",
+    "config": {}
+  }
+}

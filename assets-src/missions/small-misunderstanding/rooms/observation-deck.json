@@ -1,0 +1,526 @@
+{
+  "mission": "small-misunderstanding",
+  "room": "observation-deck",
+  "model": "google/gemini-nano-banana-2.1",
+  "prompts": {
+    "scene": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.\nEach room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.\n\nRoom: Wide view along a long observation deck with one huge panoramic window (wide, arched, NOT round) showing a nebula and a ringed planet. Cosy lounge chairs, blankets, telescopes, a writing desk buried in crumpled paper drafts. The right half of the room is in deep shadow. Night blues and purples with warm pools of lamp light. Light: starlight from the window and two small reading lamps. Deliberately not: brass cabinets, plants dominating.\n\nMake the room busy and richly detailed with lots of decor, as in a hidden-object game, but leave a number of free, uncluttered spots on shelves, surfaces and the floor where small objects could be added later. The room must clearly show these spots: the dark right half of the room. IMPORTANT: none of the following objects may appear anywhere in the picture: focusing prism; speech draft no. 47; star chart; telescope eyepiece; blanket; cold cup of tea; paper crane; binoculars; crumpled draft no. 12; constellation marble; reading glasses; small brass bell.",
+    "sheet-1": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Night blues and purples with warm pools of lamp light. Light: starlight from the window and two small reading lamps. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Focusing prism: a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room\n2. Speech draft no. 47: a single neat sheet of paper, not crumpled\n3. Star chart: a rolled star chart tied with string\n4. Telescope eyepiece: a brass telescope eyepiece\n5. Blanket: a folded knitted blanket\n6. Cold cup of tea: a mug of tea, forgotten",
+    "sheet-2": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Night blues and purples with warm pools of lamp light. Light: starlight from the window and two small reading lamps. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Paper crane: a small origami crane\n2. Binoculars: a pair of binoculars\n3. Crumpled draft no. 12: a crumpled ball of paper\n4. Constellation marble: a glass marble with tiny glowing stars inside\n5. Reading glasses: a pair of round reading glasses\n6. Small brass bell: a small desk bell",
+    "place-1": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: focusing prism (a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room); speech draft no. 47 (a single neat sheet of paper, not crumpled); star chart (a rolled star chart tied with string); telescope eyepiece (a brass telescope eyepiece); blanket (a folded knitted blanket); cold cup of tea (a mug of tea, forgotten). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "place-2": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: paper crane (a small origami crane); binoculars (a pair of binoculars); crumpled draft no. 12 (a crumpled ball of paper); constellation marble (a glass marble with tiny glowing stars inside); reading glasses (a pair of round reading glasses); small brass bell (a small desk bell). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "fix-constellation-marble-1": "Image 1 is a hidden-object game room, image 2 shows one object: a glass marble with tiny glowing stars inside. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, only marble-sized (about as big as a thumbnail, much smaller than the tea mug), lying on the floor or on the window ledge on the left side of the room, not on the desk and not touching any other added object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-blanket-1": "Image 1 is a hidden-object game room, image 2 shows one object: a folded knitted blanket. Hide exactly this one object in the room of image 1 in an EMPTY spot (neatly folded, lying on the seat of the small footstool or on the floor cushions under the big window in the lit middle of the room; do not cover or replace the existing throw on the armchair or any cushion), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical."
+  },
+  "raw": {
+    "scene": "scene-1.png",
+    "exported": true
+  },
+  "sheets": [
+    {
+      "n": 1,
+      "file": "sheet1-1.png",
+      "items": [
+        "focusing-prism",
+        "speech-draft",
+        "star-chart",
+        "telescope-eyepiece",
+        "blanket",
+        "cold-tea"
+      ],
+      "boxes": {
+        "focusing-prism": [
+          181,
+          164,
+          818,
+          640
+        ],
+        "speech-draft": [
+          970,
+          136,
+          1760,
+          660
+        ],
+        "star-chart": [
+          1880,
+          154,
+          2602,
+          643
+        ],
+        "telescope-eyepiece": [
+          163,
+          865,
+          842,
+          1390
+        ],
+        "blanket": [
+          956,
+          855,
+          1833,
+          1423
+        ],
+        "cold-tea": [
+          2087,
+          886,
+          2590,
+          1371
+        ]
+      },
+      "bg": [
+        212,
+        212,
+        212
+      ]
+    },
+    {
+      "n": 2,
+      "file": "sheet2-1.png",
+      "items": [
+        "paper-crane",
+        "binoculars",
+        "crumpled-draft",
+        "constellation-marble",
+        "reading-glasses",
+        "brass-bell"
+      ],
+      "boxes": {
+        "paper-crane": [
+          260,
+          156,
+          746,
+          566
+        ],
+        "binoculars": [
+          1091,
+          162,
+          1693,
+          606
+        ],
+        "crumpled-draft": [
+          2091,
+          202,
+          2489,
+          574
+        ],
+        "constellation-marble": [
+          379,
+          994,
+          590,
+          1207
+        ],
+        "reading-glasses": [
+          1086,
+          934,
+          1757,
+          1260
+        ],
+        "brass-bell": [
+          2109,
+          918,
+          2476,
+          1272
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    }
+  ],
+  "passes": {
+    "1": {
+      "input": "pass1-input.png",
+      "output": "pass1-1.png",
+      "labels": "1-labels.png",
+      "items": [
+        "focusing-prism",
+        "speech-draft",
+        "star-chart",
+        "telescope-eyepiece",
+        "blanket",
+        "cold-tea"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 7305,
+          "bbox": [
+            1087,
+            1208,
+            1314,
+            1321
+          ]
+        },
+        {
+          "n": 2,
+          "area": 7184,
+          "bbox": [
+            1042,
+            1297,
+            1140,
+            1409
+          ]
+        },
+        {
+          "n": 3,
+          "area": 6970,
+          "bbox": [
+            2571,
+            594,
+            2714,
+            694
+          ]
+        },
+        {
+          "n": 4,
+          "area": 5210,
+          "bbox": [
+            1272,
+            856,
+            1410,
+            925
+          ]
+        },
+        {
+          "n": 5,
+          "area": 1822,
+          "bbox": [
+            1436,
+            843,
+            1505,
+            892
+          ]
+        },
+        {
+          "n": 6,
+          "area": 923,
+          "bbox": [
+            1461,
+            945,
+            1544,
+            976
+          ]
+        },
+        {
+          "n": 7,
+          "area": 831,
+          "bbox": [
+            2110,
+            860,
+            2173,
+            884
+          ]
+        },
+        {
+          "n": 8,
+          "area": 827,
+          "bbox": [
+            1118,
+            1267,
+            1195,
+            1301
+          ]
+        },
+        {
+          "n": 9,
+          "area": 624,
+          "bbox": [
+            1457,
+            917,
+            1485,
+            951
+          ]
+        },
+        {
+          "n": 10,
+          "area": 472,
+          "bbox": [
+            1094,
+            1145,
+            1122,
+            1179
+          ]
+        },
+        {
+          "n": 11,
+          "area": 2816,
+          "bbox": [
+            2095,
+            858,
+            2180,
+            906
+          ],
+          "note": "added by hand: diff threshold 18 (dark area), telescope eyepiece"
+        }
+      ]
+    },
+    "2": {
+      "input": "pass2-input.png",
+      "output": "pass2-1.png",
+      "labels": "2-labels.png",
+      "items": [
+        "paper-crane",
+        "binoculars",
+        "crumpled-draft",
+        "constellation-marble",
+        "reading-glasses",
+        "brass-bell"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 7107,
+          "bbox": [
+            1157,
+            1186,
+            1249,
+            1304
+          ]
+        },
+        {
+          "n": 2,
+          "area": 4109,
+          "bbox": [
+            21,
+            923,
+            127,
+            1011
+          ]
+        },
+        {
+          "n": 3,
+          "area": 3216,
+          "bbox": [
+            2491,
+            1146,
+            2548,
+            1235
+          ]
+        },
+        {
+          "n": 4,
+          "area": 3046,
+          "bbox": [
+            366,
+            1324,
+            444,
+            1378
+          ]
+        },
+        {
+          "n": 5,
+          "area": 2978,
+          "bbox": [
+            1281,
+            1122,
+            1385,
+            1168
+          ]
+        },
+        {
+          "n": 6,
+          "area": 4892,
+          "bbox": [
+            1970,
+            995,
+            2079,
+            1073
+          ],
+          "note": "added by hand: diff threshold 18 (dark area)"
+        }
+      ]
+    },
+    "fix-constellation-marble-1": {
+      "input": "fix-constellation-marble-1-input.png",
+      "output": "fix-constellation-marble-1.png",
+      "labels": "fix-constellation-marble-1-labels.png",
+      "items": [
+        "constellation-marble"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 2892,
+          "bbox": [
+            311,
+            1193,
+            366,
+            1263
+          ],
+          "note": "by hand: threshold 25 + disk (transparent glass)"
+        }
+      ]
+    },
+    "fix-blanket-1": {
+      "input": "fix-blanket-1-input.png",
+      "output": "fix-blanket-1.png",
+      "labels": "fix-blanket-1-labels.png",
+      "items": [
+        "blanket"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 10356,
+          "bbox": [
+            721,
+            1011,
+            898,
+            1112
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "focusing-prism": {
+      "pass": "1",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "speech-draft": {
+      "pass": "1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "star-chart": {
+      "pass": "1",
+      "regions": [
+        4
+      ],
+      "verified": true
+    },
+    "telescope-eyepiece": {
+      "pass": "1",
+      "regions": [
+        11
+      ],
+      "verified": true
+    },
+    "blanket": {
+      "pass": "fix-blanket-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "cold-tea": {
+      "pass": "1",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "paper-crane": {
+      "pass": "2",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "binoculars": {
+      "pass": "2",
+      "regions": [
+        6
+      ],
+      "verified": true
+    },
+    "constellation-marble": {
+      "pass": "fix-constellation-marble-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "reading-glasses": {
+      "pass": "2",
+      "regions": [
+        5
+      ],
+      "verified": true
+    },
+    "brass-bell": {
+      "pass": "2",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "crumpled-draft": {
+      "pass": "2",
+      "regions": [
+        4
+      ],
+      "verified": true
+    }
+  },
+  "cost": 0.3917,
+  "log": [
+    {
+      "key": "scene",
+      "file": "scene-1.png",
+      "inputs": [],
+      "cost": 0.054147
+    },
+    {
+      "key": "sheet-1",
+      "file": "sheet1-1.png",
+      "inputs": [],
+      "cost": 0.0544755
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-1.png",
+      "inputs": [],
+      "cost": 0.0540075
+    },
+    {
+      "key": "place-1",
+      "file": "pass1-1.png",
+      "inputs": [
+        "pass1-input.png",
+        "sheet1-1.png"
+      ],
+      "cost": 0.0588075
+    },
+    {
+      "key": "place-2",
+      "file": "pass2-1.png",
+      "inputs": [
+        "pass2-input.png",
+        "sheet2-1.png"
+      ],
+      "cost": 0.057585
+    },
+    {
+      "key": "fix-constellation-marble-1",
+      "file": "fix-constellation-marble-1.png",
+      "inputs": [
+        "fix-constellation-marble-1-input.png",
+        "fix-constellation-marble-1-sheet.png"
+      ],
+      "cost": 0.0562395
+    },
+    {
+      "key": "fix-blanket-1",
+      "file": "fix-blanket-1.png",
+      "inputs": [
+        "fix-blanket-1-input.png",
+        "fix-blanket-1-sheet.png"
+      ],
+      "cost": 0.056481
+    }
+  ],
+  "spots": {
+    "dark-corner": [
+      2250,
+      100,
+      2752,
+      1100
+    ]
+  }
+}

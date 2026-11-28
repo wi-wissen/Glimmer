@@ -33,3 +33,47 @@ describe('save', () => {
     expect(migrate(old, 'm1')).toMatchObject({ room: 1, inventory: [], shards: [] });
   });
 });
+
+import { defaultSettings, loadSettings, writeSettings, normalizeSettings } from '../../src/engine/save.js';
+
+describe('save: game fields', () => {
+  it('starts with empty interactions and mini-games', () => {
+    expect(emptySave('m1')).toMatchObject({ used: {}, minigames: [], seenScenes: [], inventory: [] });
+  });
+  it('fills new fields into older documents of the same version', () => {
+    const old = { version: SAVE_VERSION, missionId: 'm1', room: 1, found: { a: ['x'] }, inventory: [], shards: [], seenScenes: ['intro'] };
+    expect(migrate(old, 'm1')).toMatchObject({ room: 1, used: {}, minigames: [], seenScenes: ['intro'] });
+  });
+});
+
+describe('settings', () => {
+  function memoryStorage() {
+    const m = new Map();
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+  }
+  it('round-trips and keeps defaults for missing storage', () => {
+    const s = memoryStorage();
+    const settings = { ...defaultSettings(), music: 0.2, musicPause: 'long', muted: true };
+    expect(writeSettings(s, settings)).toBe(true);
+    expect(loadSettings(s)).toEqual(settings);
+    expect(loadSettings(undefined)).toEqual(defaultSettings());
+    expect(writeSettings(undefined, settings)).toBe(false);
+  });
+  it('repairs broken values', () => {
+    expect(normalizeSettings({ music: 4, voice: 'loud', sfx: -1, musicPause: 'forever', muted: 'yes', extra: 1 }))
+      .toEqual({ ...defaultSettings(), music: 1, sfx: 0 });
+    const s = memoryStorage();
+    s.setItem('glimmer:settings', '{oops');
+    expect(loadSettings(s)).toEqual(defaultSettings());
+  });
+});
+
+describe('save sanitizing', () => {
+  it('drops malformed parts instead of failing', () => {
+    const doc = migrate({ version: SAVE_VERSION, missionId: 'm1', room: -3, inventory: ['lodestone', { room: 'a', id: 'x' }], found: { a: ['x', 3] }, seenScenes: 'intro' }, 'm1');
+    expect(doc.room).toBe(0);
+    expect(doc.inventory).toEqual([{ room: 'a', id: 'x' }]);
+    expect(doc.found).toEqual({ a: ['x'] });
+    expect(doc.seenScenes).toEqual([]);
+  });
+});

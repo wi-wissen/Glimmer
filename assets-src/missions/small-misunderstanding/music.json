@@ -1,0 +1,23 @@
+{
+  "mission": "small-misunderstanding",
+  "model": "google/lyria-3-pro-preview",
+  "base": "Instrumental only, absolutely no vocals, no choir, no spoken words. Background music for a cozy, relaxing hidden-object game for adults aboard a vast, friendly, utopian starship: warm, whimsical, never dark or tense, calm and unhurried, unobtrusive under gameplay, no sudden loud hits, no heavy drums, consistent dynamics. About 2:30 long, gentle intro and a soft ending.",
+  "lufs": -22,
+  "tracks": [
+    {
+      "id": "aboard",
+      "summary": "Warm curiosity: Rhodes melody, celesta and music box, harp, synth pads, cello; 72 BPM, F major (lydian)",
+      "prompt": "Mood: quietly exploring a friendly starship, warm curiosity, gentle wonder, a little playful. Ambient chamber ensemble: warm analog synth pads, soft Rhodes piano carrying a simple singable melody, celesta and music-box answers, gentle harp arpeggios, low sustained cello, no drums. 72 BPM, F major with lydian colour. Form: [Intro] synth pads and harp arpeggios, [A] Rhodes melody, [B] celesta and music box answer the melody over the cello, [A'] Rhodes returns with a celesta counter-melody, [Outro] pads and harp alone."
+    },
+    {
+      "id": "drift",
+      "summary": "Dreamy arboretum: flute, nylon guitar, marimba, glassy bells, 3/4 waltz; 84 BPM, D major (lydian)",
+      "prompt": "Mood: drifting through a lush green arboretum inside the starship, dreamy, airy, softly glowing plants, content and peaceful. Light pastoral ensemble: wooden flute carrying a gentle melody, fingerpicked nylon-string guitar, soft marimba ostinato, glassy bells and chimes used sparingly, warm string pad underneath, no drums. 84 BPM, D major with lydian colour, 3/4 waltz feel. Form: [Intro] nylon guitar and marimba, [A] flute melody, [B] glassy bells and marimba answer, [A'] flute and guitar together over the string pad, [Outro] guitar and bells alone."
+    },
+    {
+      "id": "resonance",
+      "summary": "Towards the core: tender, slightly emotional but hopeful; strings, soft piano, shimmering pads; 66 BPM, A-flat major",
+      "prompt": "Mood: approaching the heart of the starship, tender and slightly emotional but warm and hopeful, a sense of understanding and reconciliation, never sad or dramatic. Intimate orchestral ambient: soft felt piano melody, warm string ensemble with gentle swells, solo cello and viola lines, shimmering ambient pads, occasional soft harp, no drums, no brass. 66 BPM, A-flat major with a brief turn to F minor that resolves back to major. Form: [Intro] shimmering pads and sparse piano, [A] piano melody over soft strings, [B] solo cello takes the melody with viola answers, [A'] piano and full strings together, gently glowing, [Outro] pads and a last piano phrase."
+    }
+  ]
+}

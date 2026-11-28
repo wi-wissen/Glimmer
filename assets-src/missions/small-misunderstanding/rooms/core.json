@@ -1,0 +1,928 @@
+{
+  "mission": "small-misunderstanding",
+  "room": "core",
+  "model": "google/gemini-nano-banana-2.1",
+  "prompts": {
+    "scene": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.\nEach room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.\n\nRoom: Close, symmetrical view into the heart of the ship: a warm chamber around a gently glowing crystalline core column, soft curved walls covered with keepsakes, pinned drawings and letters, small shelves with mementos. Amber, rose gold and warm cream. Light: the warm pulsing glow of the core itself. Deliberately not: windows, space view, workshop tools, plants.\n\nMake the room busy and richly detailed with lots of decor, as in a hidden-object game, but leave a number of free, uncluttered spots on shelves, surfaces and the floor where small objects could be added later. The room must clearly show these spots: the sticking round hatch at the side of the chamber; a small console at the base of the core column. IMPORTANT: none of the following objects may appear anywhere in the picture: lens mounting ring; old name plate; pip's prototype wing; child's drawing of the ship; thank-you letter; pebble from a far beach; toy rocket; folded map; origami star; polishing cloth.\nStrictly symmetrical, close frontal view centred on the core column. The round hatch at the side is a solid round metal door set in the curved wall, with a stuck latch and NO window or glass in it. No windows, no portholes, no glass panes of any kind anywhere. No plants, no flowers, no tools. The pinned drawings are abstract doodles and patterns, no rockets or spaceships drawn anywhere, no rocket models or toys. Palette: amber, rose gold and warm cream, lit only by the warm glow of the core.",
+    "sheet-1": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 5 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Close, symmetrical view into the heart of the ship: a warm chamber around a gently glowing crystalline core column, soft curved walls covered with keepsakes, pinned drawings and letters, small shelves with mementos. Amber, rose gold and warm cream. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Lens mounting ring: a sturdy ring-shaped lens mount\n2. Old name plate: a small tarnished metal plate (no readable text)\n3. Pip's prototype wing: a small mechanical drone wing\n4. Child's drawing of the ship: a crayon drawing of a spaceship (no text)\n5. Thank-you letter: a folded letter with a wax seal",
+    "sheet-2": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 5 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Close, symmetrical view into the heart of the ship: a warm chamber around a gently glowing crystalline core column, soft curved walls covered with keepsakes, pinned drawings and letters, small shelves with mementos. Amber, rose gold and warm cream. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Pebble from a far beach: a smooth striped pebble\n2. Toy rocket: a small red-and-white toy rocket\n3. Folded map: a folded paper map\n4. Origami star: a small folded paper star\n5. Polishing cloth: a soft folded yellow cloth",
+    "place-1": "Image 1 is a hidden-object game room, image 2 a sheet with 5 objects. Hide exactly these 5 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: lens mounting ring (a sturdy ring-shaped lens mount); old name plate (a small tarnished metal plate (no readable text)); pip's prototype wing (a small mechanical drone wing); child's drawing of the ship (a crayon drawing of a spaceship (no text)); thank-you letter (a folded letter with a wax seal). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "place-2": "Image 1 is a hidden-object game room, image 2 a sheet with 5 objects. Hide exactly these 5 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: pebble from a far beach (a smooth striped pebble); toy rocket (a small red-and-white toy rocket); folded map (a folded paper map); origami star (a small folded paper star); polishing cloth (a soft folded yellow cloth). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "fix-origami-star-1": "Image 1 is a hidden-object game room, image 2 shows one object: a small folded paper star. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, palm-sized, lying on a free spot of the upper small wall shelf left of the core column, not on the console at the base of the core, not overlapping any other object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-old-name-plate-1": "Image 1 is a hidden-object game room, image 2 shows one object: a small tarnished metal plate (no readable text). Hide exactly this one object in the room of image 1 in an EMPTY spot (small, about the size of a hand, lying flat on a free spot of the lower cabinet countertop on the left, in front of nothing, not covering any pinned paper or other object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-mounting-ring-1": "Image 1 is a hidden-object game room, image 2 shows one object: a sturdy ring-shaped lens mount. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, about the size of a saucer, lying on the bare floor in the middle-left part of the room near the foot of the left cabinets, not on the chest or any other object, not overlapping anything), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-thank-you-letter-1": "Image 1 is a hidden-object game room, image 2 shows one object: a folded letter with a wax seal. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, about the size of a postcard, tucked upright on a free spot of the right wall shelf beside the books, not covering any other paper or object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-folded-map-1": "Image 1 is a hidden-object game room, image 2 shows one object: a folded paper map. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, about the size of a book, lying on a free spot of the floor in front of the right lower open shelves, not covering any other object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-origami-star-2": "Image 1 is a hidden-object game room, image 2 shows one object: a small folded paper star. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, palm-sized, lying on the free cream countertop directly above the two white cabinet doors left of the core column, not touching any other object, not on any shelf with figurines, not on the console), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical."
+  },
+  "raw": {
+    "scene": "scene-2.png",
+    "exported": true
+  },
+  "sheets": [
+    {
+      "n": 1,
+      "file": "sheet1-1.png",
+      "items": [
+        "mounting-ring",
+        "old-name-plate",
+        "prototype-wing",
+        "childs-drawing",
+        "thank-you-letter"
+      ],
+      "boxes": {
+        "mounting-ring": [
+          197,
+          146,
+          824,
+          664
+        ],
+        "old-name-plate": [
+          1066,
+          281,
+          1686,
+          523
+        ],
+        "prototype-wing": [
+          1927,
+          101,
+          2610,
+          621
+        ],
+        "childs-drawing": [
+          175,
+          853,
+          936,
+          1403
+        ],
+        "thank-you-letter": [
+          1481,
+          830,
+          2262,
+          1399
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    },
+    {
+      "n": 2,
+      "file": "sheet2-1.png",
+      "items": [
+        "beach-pebble",
+        "toy-rocket",
+        "folded-map",
+        "origami-star",
+        "polishing-cloth"
+      ],
+      "boxes": {
+        "beach-pebble": [
+          619,
+          197,
+          1189,
+          614
+        ],
+        "toy-rocket": [
+          1595,
+          185,
+          2118,
+          686
+        ],
+        "folded-map": [
+          180,
+          806,
+          1062,
+          1385
+        ],
+        "origami-star": [
+          1226,
+          898,
+          1658,
+          1286
+        ],
+        "polishing-cloth": [
+          1864,
+          865,
+          2577,
+          1340
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    }
+  ],
+  "passes": {
+    "1": {
+      "input": "pass1-input.png",
+      "output": "pass1-1.png",
+      "labels": "1-labels.png",
+      "items": [
+        "mounting-ring",
+        "old-name-plate",
+        "prototype-wing",
+        "childs-drawing",
+        "thank-you-letter"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 25089,
+          "bbox": [
+            1921,
+            211,
+            2151,
+            421
+          ]
+        },
+        {
+          "n": 2,
+          "area": 18260,
+          "bbox": [
+            2429,
+            1281,
+            2672,
+            1447
+          ]
+        },
+        {
+          "n": 3,
+          "area": 15213,
+          "bbox": [
+            1646,
+            858,
+            1872,
+            973
+          ]
+        },
+        {
+          "n": 4,
+          "area": 14556,
+          "bbox": [
+            107,
+            1262,
+            394,
+            1468
+          ]
+        },
+        {
+          "n": 5,
+          "area": 11703,
+          "bbox": [
+            618,
+            202,
+            828,
+            344
+          ]
+        },
+        {
+          "n": 6,
+          "area": 1941,
+          "bbox": [
+            152,
+            1366,
+            243,
+            1416
+          ]
+        },
+        {
+          "n": 7,
+          "area": 1219,
+          "bbox": [
+            158,
+            1418,
+            221,
+            1460
+          ]
+        },
+        {
+          "n": 8,
+          "area": 910,
+          "bbox": [
+            2092,
+            197,
+            2143,
+            281
+          ]
+        },
+        {
+          "n": 9,
+          "area": 598,
+          "bbox": [
+            664,
+            699,
+            700,
+            727
+          ]
+        },
+        {
+          "n": 10,
+          "area": 467,
+          "bbox": [
+            274,
+            1393,
+            323,
+            1410
+          ]
+        }
+      ]
+    },
+    "2": {
+      "input": "pass2-input.png",
+      "output": "pass2-1.png",
+      "labels": "2-labels.png",
+      "items": [
+        "beach-pebble",
+        "toy-rocket",
+        "folded-map",
+        "origami-star",
+        "polishing-cloth"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 20044,
+          "bbox": [
+            406,
+            593,
+            685,
+            713
+          ]
+        },
+        {
+          "n": 2,
+          "area": 13354,
+          "bbox": [
+            1900,
+            1002,
+            2017,
+            1194
+          ]
+        },
+        {
+          "n": 3,
+          "area": 10044,
+          "bbox": [
+            933,
+            1023,
+            1112,
+            1117
+          ]
+        },
+        {
+          "n": 4,
+          "area": 4219,
+          "bbox": [
+            216,
+            1051,
+            385,
+            1121
+          ]
+        },
+        {
+          "n": 5,
+          "area": 2508,
+          "bbox": [
+            515,
+            699,
+            595,
+            761
+          ]
+        },
+        {
+          "n": 6,
+          "area": 2028,
+          "bbox": [
+            2455,
+            1068,
+            2525,
+            1115
+          ]
+        },
+        {
+          "n": 7,
+          "area": 2013,
+          "bbox": [
+            1317,
+            1089,
+            1399,
+            1172
+          ]
+        },
+        {
+          "n": 8,
+          "area": 1863,
+          "bbox": [
+            321,
+            1029,
+            391,
+            1082
+          ]
+        },
+        {
+          "n": 9,
+          "area": 840,
+          "bbox": [
+            1697,
+            887,
+            1782,
+            937
+          ]
+        },
+        {
+          "n": 10,
+          "area": 590,
+          "bbox": [
+            2534,
+            1116,
+            2591,
+            1137
+          ]
+        },
+        {
+          "n": 11,
+          "area": 472,
+          "bbox": [
+            2503,
+            1047,
+            2537,
+            1069
+          ]
+        },
+        {
+          "n": 12,
+          "area": 466,
+          "bbox": [
+            1651,
+            916,
+            1683,
+            945
+          ]
+        },
+        {
+          "n": 13,
+          "area": 457,
+          "bbox": [
+            666,
+            702,
+            702,
+            726
+          ]
+        }
+      ]
+    },
+    "fix-origami-star-1": {
+      "input": "fix-origami-star-1-input.png",
+      "output": "fix-origami-star-1.png",
+      "labels": "fix-origami-star-1-labels.png",
+      "items": [
+        "origami-star"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 13032,
+          "bbox": [
+            864,
+            595,
+            1111,
+            688
+          ]
+        },
+        {
+          "n": 2,
+          "area": 792,
+          "bbox": [
+            665,
+            694,
+            704,
+            726
+          ]
+        },
+        {
+          "n": 3,
+          "area": 642,
+          "bbox": [
+            1711,
+            879,
+            1744,
+            912
+          ]
+        },
+        {
+          "n": 4,
+          "area": 618,
+          "bbox": [
+            1647,
+            906,
+            1696,
+            954
+          ]
+        }
+      ]
+    },
+    "fix-old-name-plate-1": {
+      "input": "fix-old-name-plate-1-input.png",
+      "output": "fix-old-name-plate-1.png",
+      "labels": "fix-old-name-plate-1-labels.png",
+      "items": [
+        "old-name-plate"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 4734,
+          "bbox": [
+            141,
+            1137,
+            283,
+            1232
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1815,
+          "bbox": [
+            1647,
+            915,
+            1734,
+            966
+          ]
+        },
+        {
+          "n": 3,
+          "area": 745,
+          "bbox": [
+            1710,
+            879,
+            1745,
+            911
+          ]
+        },
+        {
+          "n": 4,
+          "area": 582,
+          "bbox": [
+            670,
+            703,
+            703,
+            735
+          ]
+        },
+        {
+          "n": 5,
+          "area": 550,
+          "bbox": [
+            1792,
+            728,
+            1829,
+            759
+          ]
+        },
+        {
+          "n": 6,
+          "area": 418,
+          "bbox": [
+            120,
+            1192,
+            152,
+            1231
+          ]
+        }
+      ]
+    },
+    "fix-mounting-ring-1": {
+      "input": "fix-mounting-ring-1-input.png",
+      "output": "fix-mounting-ring-1.png",
+      "labels": "fix-mounting-ring-1-labels.png",
+      "items": [
+        "mounting-ring"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 24341,
+          "bbox": [
+            731,
+            1215,
+            977,
+            1342
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1294,
+          "bbox": [
+            1647,
+            911,
+            1736,
+            964
+          ]
+        },
+        {
+          "n": 3,
+          "area": 737,
+          "bbox": [
+            1709,
+            882,
+            1746,
+            912
+          ]
+        },
+        {
+          "n": 4,
+          "area": 483,
+          "bbox": [
+            668,
+            699,
+            702,
+            725
+          ]
+        },
+        {
+          "n": 5,
+          "area": 451,
+          "bbox": [
+            1739,
+            869,
+            1784,
+            930
+          ]
+        }
+      ]
+    },
+    "fix-thank-you-letter-1": {
+      "input": "fix-thank-you-letter-1-input.png",
+      "output": "fix-thank-you-letter-1.png",
+      "labels": "fix-thank-you-letter-1-labels.png",
+      "items": [
+        "thank-you-letter"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 8778,
+          "bbox": [
+            2424,
+            988,
+            2539,
+            1100
+          ]
+        },
+        {
+          "n": 2,
+          "area": 674,
+          "bbox": [
+            1711,
+            879,
+            1746,
+            914
+          ]
+        },
+        {
+          "n": 3,
+          "area": 628,
+          "bbox": [
+            1652,
+            915,
+            1679,
+            965
+          ]
+        }
+      ]
+    },
+    "fix-folded-map-1": {
+      "input": "fix-folded-map-1-input.png",
+      "output": "fix-folded-map-1.png",
+      "labels": "fix-folded-map-1-labels.png",
+      "items": [
+        "folded-map"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 13723,
+          "bbox": [
+            1731,
+            1271,
+            1998,
+            1438
+          ]
+        },
+        {
+          "n": 2,
+          "area": 3437,
+          "bbox": [
+            1668,
+            1284,
+            1760,
+            1426
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1510,
+          "bbox": [
+            1647,
+            905,
+            1720,
+            965
+          ]
+        },
+        {
+          "n": 4,
+          "area": 920,
+          "bbox": [
+            1843,
+            1251,
+            1892,
+            1306
+          ]
+        },
+        {
+          "n": 5,
+          "area": 584,
+          "bbox": [
+            594,
+            678,
+            629,
+            712
+          ]
+        },
+        {
+          "n": 6,
+          "area": 513,
+          "bbox": [
+            665,
+            699,
+            699,
+            726
+          ]
+        },
+        {
+          "n": 7,
+          "area": 492,
+          "bbox": [
+            1709,
+            878,
+            1743,
+            909
+          ]
+        }
+      ]
+    },
+    "fix-origami-star-2": {
+      "input": "fix-origami-star-2-input.png",
+      "output": "fix-origami-star-2.png",
+      "labels": "fix-origami-star-2-labels.png",
+      "items": [
+        "origami-star"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 2399,
+          "bbox": [
+            952,
+            937,
+            1039,
+            984
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1161,
+          "bbox": [
+            1653,
+            905,
+            1738,
+            954
+          ]
+        },
+        {
+          "n": 3,
+          "area": 738,
+          "bbox": [
+            1708,
+            879,
+            1745,
+            908
+          ]
+        },
+        {
+          "n": 4,
+          "area": 645,
+          "bbox": [
+            585,
+            682,
+            633,
+            708
+          ]
+        },
+        {
+          "n": 5,
+          "area": 515,
+          "bbox": [
+            766,
+            1282,
+            806,
+            1316
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "mounting-ring": {
+      "pass": "fix-mounting-ring-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "old-name-plate": {
+      "pass": "fix-old-name-plate-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "prototype-wing": {
+      "pass": "1",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "childs-drawing": {
+      "pass": "1",
+      "regions": [
+        1,
+        8
+      ],
+      "verified": true
+    },
+    "thank-you-letter": {
+      "pass": "fix-thank-you-letter-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "beach-pebble": {
+      "pass": "2",
+      "regions": [
+        4,
+        8
+      ],
+      "verified": true
+    },
+    "toy-rocket": {
+      "pass": "2",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "folded-map": {
+      "pass": "fix-folded-map-1",
+      "regions": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    "origami-star": {
+      "pass": "fix-origami-star-2",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "polishing-cloth": {
+      "pass": "2",
+      "regions": [
+        3
+      ],
+      "verified": true
+    }
+  },
+  "cost": 0.6717,
+  "log": [
+    {
+      "key": "scene",
+      "file": "scene-1.png",
+      "inputs": [],
+      "cost": 0.053988
+    },
+    {
+      "key": "scene",
+      "file": "scene-2.png",
+      "inputs": [],
+      "cost": 0.054456
+    },
+    {
+      "key": "sheet-1",
+      "file": "sheet1-1.png",
+      "inputs": [],
+      "cost": 0.0544755
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-1.png",
+      "inputs": [],
+      "cost": 0.0535755
+    },
+    {
+      "key": "place-1",
+      "file": "pass1-1.png",
+      "inputs": [
+        "pass1-input.png",
+        "sheet1-1.png"
+      ],
+      "cost": 0.0587175
+    },
+    {
+      "key": "place-2",
+      "file": "pass2-1.png",
+      "inputs": [
+        "pass2-input.png",
+        "sheet2-1.png"
+      ],
+      "cost": 0.0572175
+    },
+    {
+      "key": "fix-origami-star-1",
+      "file": "fix-origami-star-1.png",
+      "inputs": [
+        "fix-origami-star-1-input.png",
+        "fix-origami-star-1-sheet.png"
+      ],
+      "cost": 0.056445
+    },
+    {
+      "key": "fix-old-name-plate-1",
+      "file": "fix-old-name-plate-1.png",
+      "inputs": [
+        "fix-old-name-plate-1-input.png",
+        "fix-old-name-plate-1-sheet.png"
+      ],
+      "cost": 0.056802
+    },
+    {
+      "key": "fix-mounting-ring-1",
+      "file": "fix-mounting-ring-1.png",
+      "inputs": [
+        "fix-mounting-ring-1-input.png",
+        "fix-mounting-ring-1-sheet.png"
+      ],
+      "cost": 0.0572565
+    },
+    {
+      "key": "fix-thank-you-letter-1",
+      "file": "fix-thank-you-letter-1.png",
+      "inputs": [
+        "fix-thank-you-letter-1-input.png",
+        "fix-thank-you-letter-1-sheet.png"
+      ],
+      "cost": 0.0563985
+    },
+    {
+      "key": "fix-folded-map-1",
+      "file": "fix-folded-map-1.png",
+      "inputs": [
+        "fix-folded-map-1-input.png",
+        "fix-folded-map-1-sheet.png"
+      ],
+      "cost": 0.056169
+    },
+    {
+      "key": "fix-origami-star-2",
+      "file": "fix-origami-star-2.png",
+      "inputs": [
+        "fix-origami-star-2-input.png",
+        "fix-origami-star-2-sheet.png"
+      ],
+      "cost": 0.0560745
+    }
+  ],
+  "spots": {
+    "core-door": [
+      2020,
+      510,
+      2420,
+      1230
+    ],
+    "song-console": [
+      1265,
+      1095,
+      1485,
+      1340
+    ]
+  }
+}

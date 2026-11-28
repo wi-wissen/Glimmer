@@ -34,8 +34,9 @@ describe.each(missionIds)('mission %s', (id) => {
       for (const f of ROOM_FILES) referenced.add(`rooms/${r}/${f}`);
       for (const item of room.items) for (const f of ITEM_FILES) referenced.add(`rooms/${r}/items/${item.id}/${f}`);
     }
-    if (strict) {
-      for (const l of LANGS) for (const lineId of Object.keys(texts[l].lines)) {
+    if (strict) expect([...mission.voices].sort(), 'a playable mission is voiced in every language').toEqual([...LANGS].sort());
+    for (const l of mission.voices) {
+      for (const lineId of Object.keys(texts[l].lines)) {
         referenced.add(`audio/voice/${l}/${lineId}.mp3`);
         referenced.add(`audio/voice/${l}/${lineId}.words.json`);
       }
@@ -45,9 +46,8 @@ describe.each(missionIds)('mission %s', (id) => {
   });
 
   it('has no unused files', () => {
-    const optionalVoice = (f) => !strict && f.startsWith('audio/voice/');
     const unused = listFiles(dir).map((f) => path.relative(dir, f).split(path.sep).join('/'))
-      .filter((f) => !referenced.has(f) && !optionalVoice(f));
+      .filter((f) => !referenced.has(f));
     expect(unused).toEqual([]);
   });
 

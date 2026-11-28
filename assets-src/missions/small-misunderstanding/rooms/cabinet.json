@@ -1,0 +1,866 @@
+{
+  "mission": "small-misunderstanding",
+  "room": "cabinet",
+  "model": "google/gemini-nano-banana-2.1",
+  "prompts": {
+    "scene": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.\nEach room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.\n\nRoom: Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Light: hanging oil-style lamps, warm and golden. Deliberately not: windows, plants dominating, space view.\n\nMake the room busy and richly detailed with lots of decor, as in a hidden-object game, but leave a number of free, uncluttered spots on shelves, surfaces and the floor where small objects could be added later. IMPORTANT: none of the following objects may appear anywhere in the picture: brass bezel; lodestone; silver tuning fork; pressed starflower; clockwork beetle; monocle; fossil shell; pocket orrery; ivory chess knight; music box key; tiny ship in a bottle; feathered quill.",
+    "sheet-1": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Brass bezel: a thin brass ring with fine engravings, sitting as one ring of the orrery\n2. Lodestone: a dark grey magnetic stone with iron filings clinging to it\n3. Silver tuning fork: a slim silver tuning fork\n4. Pressed starflower: a pressed five-petalled blue flower behind a small glass frame\n5. Clockwork beetle: a small brass beetle with visible gears\n6. Monocle: a monocle on a thin chain",
+    "sheet-2": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Fossil shell: a spiral fossil shell in pale stone\n2. Pocket orrery: a palm-sized brass orrery with tiny planets\n3. Ivory chess knight: a cream-coloured chess knight piece\n4. Music box key: a small butterfly-shaped winding key\n5. Tiny ship in a bottle: a little starship model inside a glass bottle\n6. Feathered quill: a long feather quill pen",
+    "place-1": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: brass bezel (a thin brass ring with fine engravings, sitting as one ring of the orrery); lodestone (a dark grey magnetic stone with iron filings clinging to it); silver tuning fork (a slim silver tuning fork); pressed starflower (a pressed five-petalled blue flower behind a small glass frame); clockwork beetle (a small brass beetle with visible gears); monocle (a monocle on a thin chain). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "place-2": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: fossil shell (a spiral fossil shell in pale stone); pocket orrery (a palm-sized brass orrery with tiny planets); ivory chess knight (a cream-coloured chess knight piece); music box key (a small butterfly-shaped winding key); tiny ship in a bottle (a little starship model inside a glass bottle); feathered quill (a long feather quill pen). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "fix-fossil-shell-1": "Image 1 is a hidden-object game room, image 2 shows one object: a spiral fossil shell in pale stone. Hide exactly this one object in the room of image 1 in an EMPTY spot (for example on the floor or rug, or on a free spot of the bottom bookshelf), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-music-box-key-1": "Image 1 is a hidden-object game room, image 2 shows one object: a small butterfly-shaped winding key. Hide exactly this one object in the room of image 1 in an EMPTY spot (for example lying on top of one of the wooden drawer cabinets or on a free shelf spot, not overlapping any other object), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-tuning-fork-1": "Image 1 is a hidden-object game room, image 2 shows one object: a slim silver tuning fork. Hide exactly this one object in the room of image 1 in an EMPTY spot (fully visible, not covered by anything, e.g. leaning against something on a free bookshelf spot or lying on the floor; its two prongs must be clearly visible; about as long as a pen), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-pocket-orrery-1": "Image 1 is a hidden-object game room, image 2 shows one object: a palm-sized brass orrery with tiny planets. Hide exactly this one object in the room of image 1 in an EMPTY spot (small, only palm-sized: about the size of the clockwork beetle or a pocket watch, never bigger than a teacup; on a free spot of a bookshelf or display shelf away from the other added objects), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-tuning-fork-2": "Image 1 is a hidden-object game room, image 2 shows one object: a slim silver tuning fork. Hide exactly this one object in the room of image 1 in an EMPTY spot (lying on the bare wooden floor near the foot of the tall drawer cabinets on the left, where there is nothing else; its two prongs clearly visible; about as long as a pen), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical."
+  },
+  "raw": {
+    "scene": "scene-1.png",
+    "exported": true
+  },
+  "sheets": [
+    {
+      "n": 1,
+      "file": "sheet1-1.png",
+      "items": [
+        "brass-bezel",
+        "lodestone",
+        "tuning-fork",
+        "starflower",
+        "clockwork-beetle",
+        "monocle"
+      ],
+      "boxes": {
+        "brass-bezel": [
+          252,
+          207,
+          733,
+          562
+        ],
+        "lodestone": [
+          1151,
+          197,
+          1609,
+          576
+        ],
+        "tuning-fork": [
+          1961,
+          169,
+          2523,
+          603
+        ],
+        "starflower": [
+          238,
+          841,
+          750,
+          1387
+        ],
+        "clockwork-beetle": [
+          1143,
+          936,
+          1604,
+          1314
+        ],
+        "monocle": [
+          1913,
+          867,
+          2513,
+          1355
+        ]
+      },
+      "bg": [
+        215,
+        215,
+        215
+      ]
+    },
+    {
+      "n": 2,
+      "file": "sheet2-1.png",
+      "items": [
+        "fossil-shell",
+        "pocket-orrery",
+        "chess-knight",
+        "music-box-key",
+        "ship-in-bottle",
+        "quill"
+      ],
+      "boxes": {
+        "fossil-shell": [
+          190,
+          142,
+          773,
+          649
+        ],
+        "pocket-orrery": [
+          1126,
+          130,
+          1679,
+          660
+        ],
+        "chess-knight": [
+          2158,
+          121,
+          2429,
+          673
+        ],
+        "music-box-key": [
+          276,
+          921,
+          682,
+          1340
+        ],
+        "ship-in-bottle": [
+          1053,
+          975,
+          1736,
+          1325
+        ],
+        "quill": [
+          2038,
+          825,
+          2571,
+          1418
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    }
+  ],
+  "passes": {
+    "1": {
+      "input": "pass1-input.png",
+      "output": "pass1-1.png",
+      "labels": "1-labels.png",
+      "items": [
+        "brass-bezel",
+        "lodestone",
+        "tuning-fork",
+        "starflower",
+        "clockwork-beetle",
+        "monocle"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 8466,
+          "bbox": [
+            2229,
+            515,
+            2326,
+            642
+          ]
+        },
+        {
+          "n": 2,
+          "area": 6182,
+          "bbox": [
+            1625,
+            756,
+            1736,
+            851
+          ]
+        },
+        {
+          "n": 3,
+          "area": 5084,
+          "bbox": [
+            2155,
+            995,
+            2380,
+            1040
+          ]
+        },
+        {
+          "n": 4,
+          "area": 3258,
+          "bbox": [
+            2241,
+            1078,
+            2330,
+            1137
+          ]
+        },
+        {
+          "n": 5,
+          "area": 2797,
+          "bbox": [
+            475,
+            784,
+            543,
+            844
+          ]
+        },
+        {
+          "n": 6,
+          "area": 2399,
+          "bbox": [
+            1091,
+            547,
+            1149,
+            626
+          ]
+        },
+        {
+          "n": 7,
+          "area": 1574,
+          "bbox": [
+            1033,
+            629,
+            1126,
+            678
+          ]
+        },
+        {
+          "n": 8,
+          "area": 924,
+          "bbox": [
+            1405,
+            931,
+            1450,
+            969
+          ]
+        },
+        {
+          "n": 9,
+          "area": 536,
+          "bbox": [
+            1646,
+            422,
+            1667,
+            473
+          ]
+        }
+      ]
+    },
+    "2": {
+      "input": "pass2-input.png",
+      "output": "pass2-1.png",
+      "labels": "2-labels.png",
+      "items": [
+        "fossil-shell",
+        "pocket-orrery",
+        "chess-knight",
+        "music-box-key",
+        "ship-in-bottle",
+        "quill"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 15628,
+          "bbox": [
+            572,
+            763,
+            724,
+            929
+          ]
+        },
+        {
+          "n": 2,
+          "area": 15385,
+          "bbox": [
+            1611,
+            708,
+            1765,
+            850
+          ]
+        },
+        {
+          "n": 3,
+          "area": 14322,
+          "bbox": [
+            2312,
+            940,
+            2525,
+            1055
+          ]
+        },
+        {
+          "n": 4,
+          "area": 11598,
+          "bbox": [
+            2046,
+            812,
+            2149,
+            988
+          ]
+        },
+        {
+          "n": 5,
+          "area": 5779,
+          "bbox": [
+            2238,
+            791,
+            2349,
+            913
+          ]
+        },
+        {
+          "n": 6,
+          "area": 1050,
+          "bbox": [
+            228,
+            774,
+            274,
+            832
+          ]
+        },
+        {
+          "n": 7,
+          "area": 836,
+          "bbox": [
+            479,
+            789,
+            515,
+            831
+          ]
+        },
+        {
+          "n": 8,
+          "area": 643,
+          "bbox": [
+            2218,
+            839,
+            2232,
+            907
+          ]
+        },
+        {
+          "n": 9,
+          "area": 589,
+          "bbox": [
+            1407,
+            929,
+            1444,
+            965
+          ]
+        },
+        {
+          "n": 10,
+          "area": 465,
+          "bbox": [
+            2410,
+            784,
+            2438,
+            811
+          ]
+        }
+      ]
+    },
+    "fix-fossil-shell-1": {
+      "input": "fix-fossil-shell-1-input.png",
+      "output": "fix-fossil-shell-1.png",
+      "labels": "fix-fossil-shell-1-labels.png",
+      "items": [
+        "fossil-shell"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 32598,
+          "bbox": [
+            1413,
+            1277,
+            1653,
+            1457
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1187,
+          "bbox": [
+            480,
+            790,
+            539,
+            829
+          ]
+        },
+        {
+          "n": 3,
+          "area": 468,
+          "bbox": [
+            2410,
+            784,
+            2442,
+            810
+          ]
+        },
+        {
+          "n": 4,
+          "area": 467,
+          "bbox": [
+            1409,
+            930,
+            1448,
+            965
+          ]
+        },
+        {
+          "n": 5,
+          "area": 446,
+          "bbox": [
+            663,
+            788,
+            686,
+            830
+          ]
+        }
+      ]
+    },
+    "fix-music-box-key-1": {
+      "input": "fix-music-box-key-1-input.png",
+      "output": "fix-music-box-key-1.png",
+      "labels": "fix-music-box-key-1-labels.png",
+      "items": [
+        "music-box-key"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 3503,
+          "bbox": [
+            364,
+            783,
+            466,
+            849
+          ]
+        },
+        {
+          "n": 2,
+          "area": 656,
+          "bbox": [
+            663,
+            779,
+            696,
+            829
+          ]
+        },
+        {
+          "n": 3,
+          "area": 633,
+          "bbox": [
+            2295,
+            735,
+            2339,
+            771
+          ]
+        },
+        {
+          "n": 4,
+          "area": 586,
+          "bbox": [
+            478,
+            792,
+            518,
+            818
+          ]
+        },
+        {
+          "n": 5,
+          "area": 571,
+          "bbox": [
+            1404,
+            930,
+            1444,
+            968
+          ]
+        }
+      ]
+    },
+    "fix-tuning-fork-1": {
+      "input": "fix-tuning-fork-1-input.png",
+      "output": "fix-tuning-fork-1.png",
+      "labels": "fix-tuning-fork-1-labels.png",
+      "items": [
+        "tuning-fork"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 2562,
+          "bbox": [
+            1468,
+            929,
+            1596,
+            993
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1000,
+          "bbox": [
+            399,
+            793,
+            457,
+            836
+          ]
+        },
+        {
+          "n": 3,
+          "area": 945,
+          "bbox": [
+            480,
+            788,
+            539,
+            829
+          ]
+        },
+        {
+          "n": 4,
+          "area": 825,
+          "bbox": [
+            2295,
+            728,
+            2332,
+            771
+          ]
+        },
+        {
+          "n": 5,
+          "area": 753,
+          "bbox": [
+            650,
+            785,
+            690,
+            833
+          ]
+        },
+        {
+          "n": 6,
+          "area": 525,
+          "bbox": [
+            2410,
+            756,
+            2447,
+            810
+          ]
+        },
+        {
+          "n": 7,
+          "area": 504,
+          "bbox": [
+            1403,
+            929,
+            1443,
+            960
+          ]
+        },
+        {
+          "n": 8,
+          "area": 411,
+          "bbox": [
+            2552,
+            767,
+            2573,
+            803
+          ]
+        }
+      ]
+    },
+    "fix-pocket-orrery-1": {
+      "input": "fix-pocket-orrery-1-input.png",
+      "output": "fix-pocket-orrery-1.png",
+      "labels": "fix-pocket-orrery-1-labels.png",
+      "items": [
+        "pocket-orrery"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 6556,
+          "bbox": [
+            1739,
+            721,
+            1865,
+            840
+          ]
+        },
+        {
+          "n": 2,
+          "area": 780,
+          "bbox": [
+            476,
+            787,
+            517,
+            819
+          ]
+        },
+        {
+          "n": 3,
+          "area": 710,
+          "bbox": [
+            1405,
+            929,
+            1442,
+            967
+          ]
+        },
+        {
+          "n": 4,
+          "area": 656,
+          "bbox": [
+            2297,
+            730,
+            2337,
+            770
+          ]
+        },
+        {
+          "n": 5,
+          "area": 604,
+          "bbox": [
+            417,
+            805,
+            455,
+            836
+          ]
+        }
+      ]
+    },
+    "fix-tuning-fork-2": {
+      "input": "fix-tuning-fork-2-input.png",
+      "output": "fix-tuning-fork-2.png",
+      "labels": "fix-tuning-fork-2-labels.png",
+      "items": [
+        "tuning-fork"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 5664,
+          "bbox": [
+            593,
+            1397,
+            778,
+            1496
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1806,
+          "bbox": [
+            376,
+            786,
+            456,
+            841
+          ]
+        },
+        {
+          "n": 3,
+          "area": 930,
+          "bbox": [
+            479,
+            789,
+            525,
+            824
+          ]
+        },
+        {
+          "n": 4,
+          "area": 874,
+          "bbox": [
+            1389,
+            931,
+            1451,
+            975
+          ]
+        },
+        {
+          "n": 5,
+          "area": 616,
+          "bbox": [
+            2295,
+            731,
+            2331,
+            768
+          ]
+        },
+        {
+          "n": 6,
+          "area": 504,
+          "bbox": [
+            2546,
+            768,
+            2573,
+            807
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "brass-bezel": {
+      "pass": "1",
+      "regions": [
+        6,
+        7
+      ],
+      "verified": true
+    },
+    "lodestone": {
+      "pass": "1",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "tuning-fork": {
+      "pass": "fix-tuning-fork-2",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "starflower": {
+      "pass": "1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "clockwork-beetle": {
+      "pass": "1",
+      "regions": [
+        5
+      ],
+      "verified": true
+    },
+    "monocle": {
+      "pass": "1",
+      "regions": [
+        4
+      ],
+      "verified": true
+    },
+    "fossil-shell": {
+      "pass": "fix-fossil-shell-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "pocket-orrery": {
+      "pass": "fix-pocket-orrery-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "chess-knight": {
+      "pass": "2",
+      "regions": [
+        4
+      ],
+      "verified": true
+    },
+    "music-box-key": {
+      "pass": "fix-music-box-key-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "ship-in-bottle": {
+      "pass": "2",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "quill": {
+      "pass": "2",
+      "regions": [
+        5
+      ],
+      "verified": true
+    }
+  },
+  "cost": 0.5603,
+  "log": [
+    {
+      "key": "scene",
+      "file": "scene-1.png",
+      "inputs": [],
+      "cost": 0.054105
+    },
+    {
+      "key": "sheet-1",
+      "file": "sheet1-1.png",
+      "inputs": [],
+      "cost": 0.0540945
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-1.png",
+      "inputs": [],
+      "cost": 0.053997
+    },
+    {
+      "key": "place-1",
+      "file": "pass1-1.png",
+      "inputs": [
+        "pass1-input.png",
+        "sheet1-1.png"
+      ],
+      "cost": 0.058893
+    },
+    {
+      "key": "place-2",
+      "file": "pass2-1.png",
+      "inputs": [
+        "pass2-input.png",
+        "sheet2-1.png"
+      ],
+      "cost": 0.057678
+    },
+    {
+      "key": "fix-fossil-shell-1",
+      "file": "fix-fossil-shell-1.png",
+      "inputs": [
+        "fix-fossil-shell-1-input.png",
+        "fix-fossil-shell-1-sheet.png"
+      ],
+      "cost": 0.0559725
+    },
+    {
+      "key": "fix-music-box-key-1",
+      "file": "fix-music-box-key-1.png",
+      "inputs": [
+        "fix-music-box-key-1-input.png",
+        "fix-music-box-key-1-sheet.png"
+      ],
+      "cost": 0.0561405
+    },
+    {
+      "key": "fix-tuning-fork-1",
+      "file": "fix-tuning-fork-1.png",
+      "inputs": [
+        "fix-tuning-fork-1-input.png",
+        "fix-tuning-fork-1-sheet.png"
+      ],
+      "cost": 0.0563505
+    },
+    {
+      "key": "fix-pocket-orrery-1",
+      "file": "fix-pocket-orrery-1.png",
+      "inputs": [
+        "fix-pocket-orrery-1-input.png",
+        "fix-pocket-orrery-1-sheet.png"
+      ],
+      "cost": 0.0567075
+    },
+    {
+      "key": "fix-tuning-fork-2",
+      "file": "fix-tuning-fork-2.png",
+      "inputs": [
+        "fix-tuning-fork-2-input.png",
+        "fix-tuning-fork-2-sheet.png"
+      ],
+      "cost": 0.056322
+    }
+  ]
+}

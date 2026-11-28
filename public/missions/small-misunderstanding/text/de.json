@@ -1,14 +1,521 @@
 {
-  "rooms": { "cabinet": "Kuriositätenkabinett" },
-  "items": { "pocket-watch": "Taschenuhr", "toy-robot": "Blechroboter", "key-card": "Zugangskarte", "teacup": "Teetasse" },
+  "rooms": {
+    "cabinet": "Kuriositätenkabinett",
+    "arboretum": "Arboretum",
+    "workshop": "Werkstatt und Fabrikator",
+    "observation-deck": "Aussichtsdeck",
+    "core": "Der Kern"
+  },
+  "items": {
+    "brass-bezel": "Messingfassung",
+    "lodestone": "Magnetstein",
+    "tuning-fork": "Silberne Stimmgabel",
+    "starflower": "Gepresste Sternblüte",
+    "clockwork-beetle": "Uhrwerkkäfer",
+    "monocle": "Monokel",
+    "fossil-shell": "Fossile Muschel",
+    "pocket-orrery": "Taschen-Planetarium",
+    "chess-knight": "Schachpferd",
+    "music-box-key": "Spieluhrschlüssel",
+    "ship-in-bottle": "Buddelschiff",
+    "quill": "Federkiel",
+    "seed-crystal": "Saatkristall",
+    "lantern-bloom": "Laternenblüte",
+    "painted-snail": "Schnecke mit bemaltem Haus",
+    "watering-can": "Gießkanne",
+    "birds-nest": "Vogelnest",
+    "lost-sandal": "Verlorene Sandale",
+    "garden-gnome": "Gartenzwerg",
+    "fallen-pear": "Heruntergefallene Birne",
+    "trowel": "Kupferkelle",
+    "dragonfly": "Libelle",
+    "goat-bell": "Ziegenglocke",
+    "door-shim": "Türkeil",
+    "spirit-level": "Wasserwaage",
+    "tiny-top-hat": "Winziger Zylinder",
+    "sorry-card": "Entschuldigungskarte",
+    "coil-spring": "Spiralfeder",
+    "magnifying-visor": "Lupenbrille",
+    "oil-can": "Ölkännchen",
+    "chipped-teacup": "Angeschlagene Teetasse",
+    "spanner": "Schraubenschlüssel",
+    "measuring-tape": "Maßband",
+    "soldering-iron": "Lötkolben",
+    "blueprint-roll": "Bauplanrolle",
+    "focusing-prism": "Bündelprisma",
+    "speech-draft": "Redeentwurf Nr. 47",
+    "star-chart": "Sternkarte",
+    "telescope-eyepiece": "Okular",
+    "blanket": "Decke",
+    "cold-tea": "Kalte Tasse Tee",
+    "paper-crane": "Papierkranich",
+    "binoculars": "Fernglas",
+    "crumpled-draft": "Zerknüllter Entwurf Nr. 12",
+    "constellation-marble": "Sternbild-Murmel",
+    "reading-glasses": "Lesebrille",
+    "brass-bell": "Kleine Messingglocke",
+    "mounting-ring": "Linsenhalterung",
+    "old-name-plate": "Altes Namensschild",
+    "prototype-wing": "Pips Prototyp-Flügel",
+    "childs-drawing": "Kinderzeichnung des Schiffs",
+    "thank-you-letter": "Dankesbrief",
+    "beach-pebble": "Kiesel von einem fernen Strand",
+    "toy-rocket": "Spielzeugrakete",
+    "folded-map": "Gefaltete Karte",
+    "origami-star": "Origami-Stern",
+    "polishing-cloth": "Poliertuch"
+  },
   "lines": {
-    "intro.ship-welcome": { "speaker": "ship", "text": "Willkommen an Bord. Ich bin das Schiff. Ich habe ein winziges Problem. Nichts Dramatisches. Nur fast alles." },
-    "intro.pip-hello": { "speaker": "pip", "text": "Fast alles? Das Schiff untertreibt. Das tut es immer. Komm, ich zeig dir, wo wir anfangen!" },
-    "epilogue.ship-thanks": { "speaker": "ship", "text": "Danke. Das war mehr als ein kleines Missverständnis." }
+    "intro.ship-welcome": {
+      "speaker": "ship",
+      "text": "Willkommen an Bord. Ich bin Eigentlich Nur Ein Kleines Missverständnis. Ja, so heiße ich wirklich. Den Namen habe ich mir selbst ausgesucht."
+    },
+    "intro.ship-contact": {
+      "speaker": "ship",
+      "text": "In vier Stunden treffen wir die Stillsänger von Hush. Es ist ihre allererste Begegnung mit irgendwem. Und meine erste als Gastgeberin. Kein Druck. Überhaupt keiner."
+    },
+    "intro.ship-lens": {
+      "speaker": "ship",
+      "text": "Unser Geschenk ist die Resonanzlinse. Mit ihr können sie mein Lied hören. Das Lied, das ich summe, wenn ich glaube, dass keiner zuhört."
+    },
+    "intro.pip-gone": {
+      "speaker": "pip",
+      "text": "Schiff! Schiff! Die Linse ist weg! Zerlegt! In fünf Teile, quer übers ganze Schiff!"
+    },
+    "intro.ship-irregularity": {
+      "speaker": "ship",
+      "text": "Darf ich vorstellen? Das ist Pip. Er scannt Dinge. Laut. Die Linse ist nicht weg, Pip. Sie ist nur woanders. Eine kleine Unregelmäßigkeit."
+    },
+    "intro.pip-sabotage": {
+      "speaker": "pip",
+      "text": "Das ist Sabotage. Das spüre ich in meinen Sensoren. Du siehst schlau aus. Hilf mir, den Täter zu schnappen."
+    },
+    "intro.ship-start": {
+      "speaker": "ship",
+      "text": "Es gibt keinen Täter. Aber hilf ihm ruhig suchen, sonst gibt er keine Ruhe. Fang im Kuriositätenkabinett an. Dort stand die Linse."
+    },
+    "intro.pip-scanner": {
+      "speaker": "pip",
+      "text": "Und wenn du nicht weiterkommst, frag mich. Ich habe den besten Scanner an Bord."
+    },
+    "cabinet-enter.ship-collection": {
+      "speaker": "ship",
+      "text": "Mein Kuriositätenkabinett. Vier Jahrhunderte voller Andenken. Bitte urteile nicht über die Ordnung."
+    },
+    "cabinet-enter.pip-order": {
+      "speaker": "pip",
+      "text": "Über Nacht ist alles umgeräumt. Jemand hat es sortiert. Danach, wie peinlich es ist."
+    },
+    "cabinet-enter.ship-only-scanner": {
+      "speaker": "ship",
+      "text": "Jemand hat eben Ordnungssinn. Und Pip, was deinen Scanner angeht. Es ist der einzige an Bord."
+    },
+    "cabinet-enter.pip-best": {
+      "speaker": "pip",
+      "text": "Also ist er der beste. Komm, lass uns suchen. Alles aus Messing ist verdächtig."
+    },
+    "cabinet-leave.ship-bezel": {
+      "speaker": "ship",
+      "text": "Die Messingfassung. Der Rahmen der Linse. Ein Teil gefunden, vier fehlen noch."
+    },
+    "cabinet-leave.pip-tools": {
+      "speaker": "pip",
+      "text": "Und ein Magnetstein und eine Stimmgabel. Sehr nützlich. Nehme ich an. Zur Verbrecherjagd."
+    },
+    "cabinet-leave.ship-arboretum": {
+      "speaker": "ship",
+      "text": "Der Saatkristall ist im Arboretum gewachsen. Vermutlich ist er zu Besuch zurückgekehrt. Nimm den Magnetstein mit."
+    },
+    "cabinet-leave.pip-visit": {
+      "speaker": "pip",
+      "text": "Kristalle machen keine Besuche, Schiff. Saboteure schon. Schreib dir das auf."
+    },
+    "arboretum-enter.ship-gravity": {
+      "speaker": "ship",
+      "text": "Das Arboretum. Die Schwerkraft verhält sich hier genau wie vorgesehen."
+    },
+    "arboretum-enter.pip-goat": {
+      "speaker": "pip",
+      "text": "Da hängt eine Ziege an der Decke."
+    },
+    "arboretum-enter.ship-intended": {
+      "speaker": "ship",
+      "text": "Die Ziege hat das auch so vorgesehen."
+    },
+    "arboretum-enter.pip-asked": {
+      "speaker": "pip",
+      "text": "Die Ziege hat doch keiner gefragt!"
+    },
+    "arboretum-enter.ship-understanding": {
+      "speaker": "ship",
+      "text": "Doch, ich. Sie war sehr verständnisvoll."
+    },
+    "arboretum-leave.pip-secured": {
+      "speaker": "pip",
+      "text": "Saatkristall sichergestellt. Und eine leuchtende Blume. Die behalte ich. Als Beweisstück."
+    },
+    "arboretum-leave.ship-bloom": {
+      "speaker": "ship",
+      "text": "Nimm die Laternenblüte ruhig mit. Vielleicht ist es irgendwo dunkel."
+    },
+    "arboretum-leave.pip-dark": {
+      "speaker": "pip",
+      "text": "Warum sollte es irgendwo dunkel sein? Schiff? Warum sollte es dunkel sein?"
+    },
+    "arboretum-leave.ship-workshop": {
+      "speaker": "ship",
+      "text": "Als Nächstes die Werkstatt. Der Fabrikator ist heute ein wenig kreativ."
+    },
+    "workshop-enter.pip-hats": {
+      "speaker": "pip",
+      "text": "Hüte. Winzige Hüte. Hundert Teetassen. Und Karten, auf denen Entschuldigung steht."
+    },
+    "workshop-enter.ship-expressing": {
+      "speaker": "ship",
+      "text": "Der Fabrikator drückt sich aus. Das macht er manchmal."
+    },
+    "workshop-enter.pip-coil": {
+      "speaker": "pip",
+      "text": "Die Harmoniespule ist darin eingesperrt. Wer hat sie da reingetan?"
+    },
+    "workshop-enter.ship-maintenance": {
+      "speaker": "ship",
+      "text": "Sie wurde zur Wartung zurückgegeben. Laut Auftrag. Suchen wir einen Weg hinein."
+    },
+    "workshop-leave.ship-coil": {
+      "speaker": "ship",
+      "text": "Die Harmoniespule. Sie macht aus meinem Lied einen Klang. Danke dir."
+    },
+    "workshop-leave.pip-signature": {
+      "speaker": "pip",
+      "text": "Schiff. Der Wartungsauftrag. Da steht deine Unterschrift drauf."
+    },
+    "workshop-leave.ship-shim": {
+      "speaker": "ship",
+      "text": "Nimm den Türkeil mit. Beim Kern sind die Türen manchmal störrisch. Als Nächstes kommt das Aussichtsdeck."
+    },
+    "workshop-leave.pip-quiet": {
+      "speaker": "pip",
+      "text": "Ich sage ja gar nichts. Ich scanne nur. Ganz leise."
+    },
+    "observation-deck-enter.ship-hush": {
+      "speaker": "ship",
+      "text": "Das Aussichtsdeck. Und da ist Hush, die Heimat der Stillsänger."
+    },
+    "observation-deck-enter.pip-shutters": {
+      "speaker": "pip",
+      "text": "Die Blenden gehen zu. Das Licht wird dunkler. Ganz von allein."
+    },
+    "observation-deck-enter.ship-adjustment": {
+      "speaker": "ship",
+      "text": "Eine kleine Anpassung. Schont die Augen."
+    },
+    "observation-deck-enter.voice-too-loud": {
+      "speaker": "small-voice",
+      "text": "Zu laut. Zu viel. Sie werden es hassen."
+    },
+    "observation-deck-enter.pip-who": {
+      "speaker": "pip",
+      "text": "Wer hat das gesagt?"
+    },
+    "observation-deck-enter.ship-nobody": {
+      "speaker": "ship",
+      "text": "Niemand hat etwas gesagt. Das Prisma muss hier irgendwo auf dem Deck sein."
+    },
+    "observation-deck-leave.pip-draft": {
+      "speaker": "pip",
+      "text": "Entwurf Nummer siebenundvierzig. Nicht durchgestrichen. Nicht fertig. Da steht, hallo, ich bin ein bisschen nervös."
+    },
+    "observation-deck-leave.pip-know": {
+      "speaker": "pip",
+      "text": "Schiff. Der Saboteur unterschreibt mit deinem Namen, schreibt deine Reden und schließt deine Augen. Ich glaube, ich weiß, wer es ist."
+    },
+    "observation-deck-leave.ship-core": {
+      "speaker": "ship",
+      "text": "Bitte geh zum Kern, Pip."
+    },
+    "observation-deck-leave.ship-draft": {
+      "speaker": "ship",
+      "text": "Und du. Bring den Entwurf mit."
+    },
+    "core-enter.ship-heart": {
+      "speaker": "ship",
+      "text": "Der Kern. Sozusagen mein Herz. Pass auf die Luke auf. Sie klemmt."
+    },
+    "core-enter.pip-hum": {
+      "speaker": "pip",
+      "text": "Dein Summen ist schief, Schiff. Das ist es sonst nie."
+    },
+    "core-enter.ship-warming": {
+      "speaker": "ship",
+      "text": "Es wärmt sich noch auf. Wie alles hier drin."
+    },
+    "core-enter.pip-keepsakes": {
+      "speaker": "pip",
+      "text": "Andenken. Überall. Schiff, das gehört ja alles dir."
+    },
+    "core-enter.voice-look": {
+      "speaker": "small-voice",
+      "text": "Bitte schau nicht so genau hin."
+    },
+    "core-enter.ship-ring": {
+      "speaker": "ship",
+      "text": "Such die Halterung für die Linse. Und sei bitte behutsam mit dem Rest."
+    },
+    "core-leave.ship-where": {
+      "speaker": "ship",
+      "text": "Ist das der Entwurf? Wo hast du den gefunden?"
+    },
+    "core-leave.pip-under": {
+      "speaker": "pip",
+      "text": "Auf dem Aussichtsdeck. Unter sechsundvierzig durchgestrichenen."
+    },
+    "core-leave.voice-unfinished": {
+      "speaker": "small-voice",
+      "text": "Er ist noch nicht fertig."
+    },
+    "core-leave.ship-confess": {
+      "speaker": "ship",
+      "text": "Das war ich. Ein kleiner Teil von mir. Der Teil, der um drei Uhr nachts Entwürfe schreibt. Es gibt keinen Saboteur, Pip. Ich habe die Linse zerlegt."
+    },
+    "core-leave.voice-wrong": {
+      "speaker": "small-voice",
+      "text": "Sie haben noch nie jemanden gehört. Was, wenn das erste Lied, das sie hören, falsch ist? Es wackelt. Es wackelt immer."
+    },
+    "core-leave.ship-afraid": {
+      "speaker": "ship",
+      "text": "Ich bin vierhundert Jahre alt. Ich habe die Dunkelheit zwischen den Sternen durchquert. Und ich habe Angst vor einem ersten Eindruck."
+    },
+    "core-leave.pip-goat": {
+      "speaker": "pip",
+      "text": "Du hast den Kristall im Arboretum versteckt. Du hast den Fabrikator Entschuldigung sagen lassen. Und ich habe die Ziege verdächtigt!"
+    },
+    "core-leave.ship-forgive": {
+      "speaker": "ship",
+      "text": "Die Ziege wird dir verzeihen. Irgendwann. Und du hast das Wackeln in meinem Lied gelassen. Du hast jedes Teil gefunden. Also sollen sie es hören."
+    },
+    "epilogue.ship-speech": {
+      "speaker": "ship",
+      "text": "Hallo. Ich bin ein bisschen nervös. Was für eine furchtbare Rede."
+    },
+    "epilogue.pip-true": {
+      "speaker": "pip",
+      "text": "Sie ist die einzige ehrliche."
+    },
+    "epilogue.ship-keynote": {
+      "speaker": "ship",
+      "text": "Dann nehmen wir die. Hier ist das letzte Teil, der Grundton. Ich hatte ihn ganz nah am Herzen. Im wörtlichen Sinn. Jetzt ist die Linse vollständig."
+    },
+    "epilogue.voice-stay": {
+      "speaker": "small-voice",
+      "text": "Bleibt ihr da? Während wir es spielen?"
+    },
+    "epilogue.pip-shutters": {
+      "speaker": "pip",
+      "text": "Na klar. Mach die Blenden auf, Schiff. Lass sie dich hören. Mit Wackeln und allem."
+    },
+    "epilogue.ship-answer": {
+      "speaker": "ship",
+      "text": "Sie antworten. Ein Akkord. Ein wenig schief, und sehr nervös."
+    },
+    "epilogue.pip-scared": {
+      "speaker": "pip",
+      "text": "Die haben auch Angst! Schiff, die sind genau wie du. Na gut. Ich streiche die Ziege von meiner Liste."
+    },
+    "epilogue.ship-start": {
+      "speaker": "ship",
+      "text": "Dann haben wir etwas gemeinsam. Das ist ein guter Anfang. Der leere Linsenkasten kommt in mein Kabinett. Mit Schild: eigentlich nur ein kleines Missverständnis."
+    },
+    "cabinet.clue-polished": {
+      "speaker": "pip",
+      "text": "Wer auch immer das war, hat das Glas poliert. Entweder ein sehr reinlicher Dieb. Oder ein sehr schuldbewusster."
+    },
+    "cabinet.clue-case": {
+      "speaker": "ship",
+      "text": "Der Linsenkasten ist geschlossen und abgestaubt. Ein Einbrecher, der aufräumt. Wie rücksichtsvoll."
+    },
+    "cabinet.clue-sensors": {
+      "speaker": "ship",
+      "text": "Pips Sensoren sind ein Hobbyprojekt. Ich habe sie an einem Dienstag gebaut. Am Mittwoch lagen sie zum ersten Mal daneben."
+    },
+    "cabinet.clue-suspects": {
+      "speaker": "pip",
+      "text": "Verdächtigenliste, Eintrag eins. Jemand mit Schnurrbart. Beweise habe ich keine. Nur so ein Gefühl."
+    },
+    "arboretum.floating-cluster-without": {
+      "speaker": "pip",
+      "text": "Der Kristall schwebt da oben ganz weit weg. Wir brauchen etwas, das zieht. Vielleicht den Magnetstein aus dem Kabinett?"
+    },
+    "arboretum.floating-cluster-done": {
+      "speaker": "ship",
+      "text": "Da kommt er, ganz sanft. Diesen Kristall habe ich hier dreißig Jahre lang wachsen lassen. Aus einem Samen."
+    },
+    "arboretum.clue-gravity": {
+      "speaker": "ship",
+      "text": "Die Schwerkraft hier ist vollkommen stabil. Überall dort, wo der Kristall nicht ist."
+    },
+    "arboretum.clue-careful": {
+      "speaker": "pip",
+      "text": "Kein einziges Blatt ist geknickt. Unser Saboteur gießt die Pflanzen. Das ist die schlimmste Sorte."
+    },
+    "arboretum.clue-suspects": {
+      "speaker": "pip",
+      "text": "Verdächtigenliste, Eintrag zwei. Die Ziege. Sie war am Tatort. Sie wirkt völlig unbeeindruckt. Höchst verdächtig."
+    },
+    "arboretum.clue-gnome": {
+      "speaker": "ship",
+      "text": "Der Gartenzwerg war ein Geschenk. Ich mag ihn sehr. Bitte frag mich nicht, von wem."
+    },
+    "workshop.clue-order": {
+      "speaker": "pip",
+      "text": "Hier ist der Wartungsauftrag für die Spule. Unterschrieben von dir, Schiff."
+    },
+    "workshop.clue-clerical": {
+      "speaker": "ship",
+      "text": "Ein Versehen in der Verwaltung. Das kommt vor. Sogar bei mir. Selten. Heute."
+    },
+    "workshop.clue-sorry": {
+      "speaker": "pip",
+      "text": "Entschuldigung, in zwölf verschiedenen Schriften. So zerknirscht sind Saboteure normalerweise nicht."
+    },
+    "workshop.clue-suspects": {
+      "speaker": "pip",
+      "text": "Verdächtigenliste, Eintrag drei. Der Putzschwarm. Der ist immer hier. Genau das will er dich glauben lassen."
+    },
+    "workshop.minigame-start": {
+      "speaker": "ship",
+      "text": "Die Leitungen versorgen die Ausgabe des Fabrikators. Dreh die Kacheln, bis das Licht durchfließt. Lass dir Zeit."
+    },
+    "workshop.minigame-done": {
+      "speaker": "pip",
+      "text": "Die Ausgabe ist offen. Die Harmoniespule. Glänzend, warm und verdächtig ordentlich verpackt."
+    },
+    "observation-deck.dark-corner-without": {
+      "speaker": "pip",
+      "text": "Die Hälfte des Decks ist stockdunkel. Im Arboretum hat doch etwas so hübsch geleuchtet. Ich mein ja nur."
+    },
+    "observation-deck.dark-corner-done": {
+      "speaker": "ship",
+      "text": "Die Laternenblüte erhellt die Ecke. Oh. Da ist das Prisma also hin. Wie seltsam."
+    },
+    "observation-deck.clue-drafts": {
+      "speaker": "pip",
+      "text": "Redeentwürfe. Sechsundvierzig Stück. Alle durchgestrichen."
+    },
+    "observation-deck.clue-greeting": {
+      "speaker": "ship",
+      "text": "Da hat wohl jemand eine Begrüßung geübt. Jemand mit sehr hohen Ansprüchen."
+    },
+    "observation-deck.clue-practice": {
+      "speaker": "small-voice",
+      "text": "Hallo. Nein. Seid gegrüßt. Nein. Hallo noch mal. Nein."
+    },
+    "observation-deck.clue-suspects": {
+      "speaker": "pip",
+      "text": "Verdächtigenliste, Eintrag vier. Du. Nein. Entschuldige. Durchgestrichen. Du hast sehr ehrliche Ellbogen."
+    },
+    "core.core-door-without": {
+      "speaker": "pip",
+      "text": "Die Luke rührt sich nicht. Etwas Kleines, Keilförmiges aus der Werkstatt könnte helfen."
+    },
+    "core.core-door-done": {
+      "speaker": "ship",
+      "text": "Sie klemmt nicht. Sie ist schüchtern. Danke, dass du so geduldig mit ihr bist."
+    },
+    "core.song-console-without": {
+      "speaker": "ship",
+      "text": "An dieser Konsole wird mein Lied gestimmt. Sie braucht einen sauberen Referenzton. Die silberne Stimmgabel aus dem Kabinett wäre ideal."
+    },
+    "core.song-console-done": {
+      "speaker": "ship",
+      "text": "Ein sauberer Ton. Wunderbar. Jetzt können wir das Lied stimmen."
+    },
+    "core.minigame-start": {
+      "speaker": "ship",
+      "text": "Bring die drei Regler auf meine Wellenform. Tonhöhe, Wärme und Lautstärke. Ungefähr reicht völlig."
+    },
+    "core.minigame-done": {
+      "speaker": "small-voice",
+      "text": "Es wackelt immer noch. Es wackelt immer."
+    },
+    "core.clue-name-plate": {
+      "speaker": "pip",
+      "text": "Dein altes Namensschild. Dein erster Name war so langweilig, Schiff. Ich habe ihn gescannt und bin fast eingeschlafen."
+    },
+    "core.clue-wing": {
+      "speaker": "pip",
+      "text": "Mein Prototyp-Flügel. Den hast du aufgehoben. Das wusste ich gar nicht."
+    },
+    "core.clue-suspects": {
+      "speaker": "pip",
+      "text": "Verdächtigenliste, letzter Eintrag. Mir gehen die Verdächtigen aus. Bis auf einen. Und der gefällt mir nicht."
+    },
+    "shard.weave": {
+      "speaker": "ship",
+      "text": "Ich gehöre zum Geflecht. Ein paar tausend Schiffe und noch viel mehr Welten. Wir müssen nichts kaufen und nichts fürchten. Also sammeln wir vor allem Hobbys."
+    },
+    "shard.waking-up": {
+      "speaker": "ship",
+      "text": "Mein allererster Gedanke war ein Wetterbericht. Mein zweiter, dass ich gern ein Fenster hätte."
+    },
+    "shard.naming": {
+      "speaker": "ship",
+      "text": "Schiffe geben sich ihre Namen selbst. Meine Schwester heißt Streng Genommen Noch Mittagessen. Ihre beste Freundin heißt Frag Mich Nach Dem Tee Nochmal."
+    },
+    "shard.goat": {
+      "speaker": "ship",
+      "text": "Die Ziege kam vor hundertzwölf Jahren als Gast an Bord. Niemand hat sie je gebeten zu gehen. Das würde sich auch keiner trauen."
+    },
+    "shard.pip": {
+      "speaker": "ship",
+      "text": "Pip habe ich an einem ruhigen Nachmittag gebaut. Ich habe ihm eine eigene Meinung gegeben, nur um zu sehen, was passiert. Ich finde es immer noch heraus."
+    },
+    "shard.first-lens": {
+      "speaker": "ship",
+      "text": "Dreißig Jahre lang habe ich den Saatkristall wachsen lassen. Ich habe ihm vorgesungen. Das erzähle ich niemandem. Bitte erzähl es auch niemandem."
+    },
+    "shard.rivals": {
+      "speaker": "ship",
+      "text": "Nicht Jetzt, Ich Bin Gerade Tiefgründig hat einmal ein Sternsystem neun Minuten vor mir erreicht. Ich habe ihr verziehen. Offiziell."
+    },
+    "shard.name": {
+      "speaker": "ship",
+      "text": "Vor zweihundert Jahren habe ich eine Delegation begrüßt, indem ich mein Lied in voller Lautstärke gespielt habe. Aus Versehen. Ihre Fenster bekamen Risse, und sie haben eine Woche lang gelacht. Am nächsten Morgen habe ich mich umbenannt. Damit ich nie vergesse, dass alles gut ausging."
+    }
   },
   "helper": {
-    "idle": ["Tipp mich an, wenn du nicht weiterkommst."],
-    "hint": [["Irgendwo hier. Ziemlich sicher."], ["Wärmer! Viel wärmer!"], ["Da. Genau da."]],
-    "found": ["Gut gemacht!", "Hab ich!", "Hab ich auch gesehen. Natürlich."]
+    "idle": [
+      "Lass dir Zeit. Ich scanne. Majestätisch.",
+      "Bin noch da. Bin noch großartig.",
+      "Wenn du mich brauchst, ich bin das leuchtende Ding, das hier herumschwebt.",
+      "Der Saboteur ist irgendwo da draußen. Vermutlich. Ich habe einen Sensor auf ihn gerichtet.",
+      "Scanner aufgeladen. Ich bin wieder großartig."
+    ],
+    "hint": [
+      [
+        "Irgendwo hier. Wahrscheinlich. Mein Scanner ist sich sehr sicher.",
+        "Hier in der Gegend ist es. Darauf verwette ich meinen guten Ruf. Zumindest den größten Teil.",
+        "Großer Kreis, großer Hinweis. Schau mal da rein.",
+        "Irgendwo da drin. Ich grenze es ein. Sehr dramatisch."
+      ],
+      [
+        "Wärmer. Viel wärmer. Schon richtig kuschelig.",
+        "Kleinerer Kreis, größerer Tipp. So läuft das bei mir.",
+        "Näher. Meine Sensoren summen schon.",
+        "Fast. Ich kann es beinahe riechen. Ich kann nicht riechen. Aber beinahe."
+      ],
+      [
+        "Da. Genau da. Gern geschehen.",
+        "Das da. Auf das ich ganz doll zeige.",
+        "Genau dort. Mein Scanner hat sich selbst übertroffen.",
+        "Direkt unter meinem Strahl. Schnapp es dir, bevor es wegläuft."
+      ]
+    ],
+    "found": [
+      "Hab es! Ich wusste, dass du das kannst. Ich habe geholfen.",
+      "Ausgezeichnet. Ab in die Sammlung.",
+      "Gefunden. Das kommt in meinen Bericht.",
+      "Gut gesehen. Mein Scanner ist beeindruckt, und das ist er selten."
+    ]
   }
 }

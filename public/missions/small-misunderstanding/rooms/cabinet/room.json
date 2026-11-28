@@ -6,73 +6,211 @@
   },
   "items": [
     {
-      "id": "pocket-watch",
+      "id": "brass-bezel",
       "bbox": [
-        558,
-        941,
-        758,
-        1030
+        1033,
+        547,
+        1149,
+        678
       ],
       "patch": [
-        546,
-        929,
-        770,
-        1042
+        1021,
+        535,
+        1161,
+        690
+      ],
+      "inventory": false,
+      "key": true
+    },
+    {
+      "id": "lodestone",
+      "bbox": [
+        1625,
+        756,
+        1736,
+        851
+      ],
+      "patch": [
+        1613,
+        744,
+        1748,
+        863
+      ],
+      "inventory": true,
+      "key": false
+    },
+    {
+      "id": "tuning-fork",
+      "bbox": [
+        593,
+        1397,
+        778,
+        1496
+      ],
+      "patch": [
+        581,
+        1385,
+        790,
+        1508
+      ],
+      "inventory": true,
+      "key": false
+    },
+    {
+      "id": "starflower",
+      "bbox": [
+        2229,
+        515,
+        2326,
+        642
+      ],
+      "patch": [
+        2217,
+        503,
+        2338,
+        654
       ],
       "inventory": false,
       "key": false
     },
     {
-      "id": "toy-robot",
+      "id": "clockwork-beetle",
       "bbox": [
-        97,
-        546,
-        231,
-        713
+        475,
+        784,
+        543,
+        844
       ],
       "patch": [
-        85,
-        534,
-        243,
-        725
+        463,
+        772,
+        555,
+        856
       ],
       "inventory": false,
       "key": false
     },
     {
-      "id": "key-card",
+      "id": "monocle",
       "bbox": [
-        1814,
-        1127,
-        1977,
-        1187
+        2241,
+        1078,
+        2330,
+        1137
       ],
       "patch": [
-        1802,
-        1115,
-        1989,
-        1199
+        2229,
+        1066,
+        2342,
+        1149
       ],
       "inventory": false,
       "key": false
     },
     {
-      "id": "teacup",
+      "id": "fossil-shell",
       "bbox": [
-        1071,
-        1083,
-        1209,
-        1176
+        1413,
+        1277,
+        1653,
+        1457
       ],
       "patch": [
-        1059,
-        1071,
-        1221,
-        1188
+        1401,
+        1265,
+        1665,
+        1469
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "pocket-orrery",
+      "bbox": [
+        1739,
+        721,
+        1865,
+        840
+      ],
+      "patch": [
+        1727,
+        709,
+        1877,
+        852
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "chess-knight",
+      "bbox": [
+        2046,
+        812,
+        2149,
+        988
+      ],
+      "patch": [
+        2034,
+        800,
+        2161,
+        1000
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "music-box-key",
+      "bbox": [
+        364,
+        783,
+        466,
+        849
+      ],
+      "patch": [
+        352,
+        771,
+        478,
+        861
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "ship-in-bottle",
+      "bbox": [
+        2312,
+        940,
+        2525,
+        1055
+      ],
+      "patch": [
+        2300,
+        928,
+        2537,
+        1067
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "quill",
+      "bbox": [
+        2238,
+        791,
+        2349,
+        913
+      ],
+      "patch": [
+        2226,
+        779,
+        2361,
+        925
       ],
       "inventory": false,
       "key": false
     }
   ],
-  "interactions": []
+  "interactions": [],
+  "enter": "cabinet-enter",
+  "leave": "cabinet-leave"
 }

@@ -1,0 +1,230 @@
+{
+  "id": "observation-deck",
+  "scene": {
+    "width": 2752,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "focusing-prism",
+      "bbox": [
+        2571,
+        594,
+        2714,
+        694
+      ],
+      "patch": [
+        2559,
+        582,
+        2726,
+        706
+      ],
+      "inventory": false,
+      "key": true
+    },
+    {
+      "id": "speech-draft",
+      "bbox": [
+        1087,
+        1208,
+        1314,
+        1321
+      ],
+      "patch": [
+        1075,
+        1196,
+        1326,
+        1333
+      ],
+      "inventory": true,
+      "key": false
+    },
+    {
+      "id": "star-chart",
+      "bbox": [
+        1272,
+        856,
+        1410,
+        925
+      ],
+      "patch": [
+        1260,
+        844,
+        1422,
+        937
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "telescope-eyepiece",
+      "bbox": [
+        2095,
+        858,
+        2180,
+        906
+      ],
+      "patch": [
+        2083,
+        846,
+        2192,
+        918
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "blanket",
+      "bbox": [
+        721,
+        1011,
+        898,
+        1112
+      ],
+      "patch": [
+        709,
+        999,
+        910,
+        1124
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "cold-tea",
+      "bbox": [
+        1042,
+        1297,
+        1140,
+        1409
+      ],
+      "patch": [
+        1030,
+        1285,
+        1152,
+        1421
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "paper-crane",
+      "bbox": [
+        21,
+        923,
+        127,
+        1011
+      ],
+      "patch": [
+        9,
+        911,
+        139,
+        1023
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "binoculars",
+      "bbox": [
+        1970,
+        995,
+        2079,
+        1073
+      ],
+      "patch": [
+        1958,
+        983,
+        2091,
+        1085
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "crumpled-draft",
+      "bbox": [
+        366,
+        1324,
+        444,
+        1378
+      ],
+      "patch": [
+        354,
+        1312,
+        456,
+        1390
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "constellation-marble",
+      "bbox": [
+        311,
+        1193,
+        366,
+        1263
+      ],
+      "patch": [
+        299,
+        1181,
+        378,
+        1275
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "reading-glasses",
+      "bbox": [
+        1281,
+        1122,
+        1385,
+        1168
+      ],
+      "patch": [
+        1269,
+        1110,
+        1397,
+        1180
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "brass-bell",
+      "bbox": [
+        2491,
+        1146,
+        2548,
+        1235
+      ],
+      "patch": [
+        2479,
+        1134,
+        2560,
+        1247
+      ],
+      "inventory": false,
+      "key": false
+    }
+  ],
+  "interactions": [
+    {
+      "id": "dark-corner",
+      "bbox": [
+        2250,
+        100,
+        2752,
+        1100
+      ],
+      "needs": "lantern-bloom",
+      "unlocks": "focusing-prism",
+      "lineWithout": "observation-deck.dark-corner-without",
+      "lineDone": "observation-deck.dark-corner-done"
+    }
+  ],
+  "enter": "observation-deck-enter",
+  "leave": "observation-deck-leave"
+}

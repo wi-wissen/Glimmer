@@ -2,39 +2,227 @@
   "id": "small-misunderstanding",
   "order": 1,
   "status": "draft",
-  "title": { "en": "Merely A Small Misunderstanding", "de": "Eigentlich Nur Ein Kleines Missverständnis" },
+  "title": {
+    "en": "Merely A Small Misunderstanding",
+    "de": "Eigentlich Nur Ein Kleines Missverständnis"
+  },
   "tagline": {
-    "en": "A vast, friendly ship. A first contact in a few hours. And a gift that has fallen apart.",
-    "de": "Ein riesiges, freundliches Schiff. In wenigen Stunden der erste Kontakt. Und ein Geschenk, das in Einzelteilen liegt."
+    "en": "A vast, friendly ship. A first contact in four hours. And a gift that has fallen to pieces.",
+    "de": "Ein riesiges, freundliches Schiff. In vier Stunden der erste Kontakt. Und ein Geschenk, das in Einzelteilen liegt."
   },
   "description": {
-    "en": "Come aboard a starship that named itself Merely A Small Misunderstanding. Its welcome gift for a young civilisation has been taken apart and scattered across five rooms. The ship insists everything is fine. Pip, its cheeky scanner drone, does not believe a word.",
-    "de": "Komm an Bord eines Raumschiffs, das sich selbst Eigentlich Nur Ein Kleines Missverständnis nennt. Sein Willkommensgeschenk für eine junge Zivilisation liegt zerlegt in fünf Räumen. Das Schiff behauptet, alles sei in Ordnung. Pip, seine vorlaute Scanner-Drohne, glaubt kein Wort."
+    "en": "Come aboard a starship that named itself Merely A Small Misunderstanding. Her welcome gift for a young people, the Resonance Lens, has been taken apart and hidden across five rooms. The ship insists everything is fine. Pip, her boastful little scanner drone, suspects sabotage. Both are wrong.",
+    "de": "Komm an Bord eines Raumschiffs, das sich selbst Eigentlich Nur Ein Kleines Missverständnis nennt. Sein Willkommensgeschenk für ein junges Volk, die Resonanzlinse, liegt zerlegt und versteckt in fünf Räumen. Das Schiff behauptet, alles sei in Ordnung. Pip, seine großspurige kleine Scanner-Drohne, wittert Sabotage. Beide liegen falsch."
   },
-  "genre": { "en": "Science fiction", "de": "Science-Fiction" },
+  "genre": {
+    "en": "Science fiction",
+    "de": "Science-Fiction"
+  },
   "theme": {
     "colors": {
-      "background": "#101628", "surface": "#19223C", "text": "#E8ECF7", "muted": "#96A2C4",
-      "accent": "#5FD4C8", "primary": "#5FD4C8", "onPrimary": "#081E22", "line": "#344268"
+      "background": "#101628",
+      "surface": "#19223C",
+      "text": "#E8ECF7",
+      "muted": "#96A2C4",
+      "accent": "#5FD4C8",
+      "primary": "#5FD4C8",
+      "onPrimary": "#081E22",
+      "line": "#344268"
     },
     "fonts": {
-      "display": { "family": "Exo 2", "weights": [500, 700] },
-      "body": { "family": "Atkinson Hyperlegible", "weights": [400, 700] }
+      "display": {
+        "family": "Exo 2",
+        "weights": [
+          500,
+          700
+        ]
+      },
+      "body": {
+        "family": "Atkinson Hyperlegible",
+        "weights": [
+          400,
+          700
+        ]
+      }
     },
     "radius": "sm",
     "buttonRadius": "sm"
   },
-  "helper": { "name": { "en": "Pip", "de": "Pip" }, "image": "helper.svg", "voice": "pip" },
-  "cast": {
-    "ship": { "name": { "en": "The Ship", "de": "Das Schiff" }, "voice": "ship" },
-    "pip": { "name": { "en": "Pip", "de": "Pip" }, "voice": "pip" }
+  "helper": {
+    "name": {
+      "en": "Pip",
+      "de": "Pip"
+    },
+    "image": "helper.svg",
+    "voice": "pip"
   },
-  "rooms": ["cabinet"],
+  "cast": {
+    "ship": {
+      "name": {
+        "en": "The Ship",
+        "de": "Das Schiff"
+      },
+      "voice": "ship"
+    },
+    "pip": {
+      "name": {
+        "en": "Pip",
+        "de": "Pip"
+      },
+      "voice": "pip"
+    },
+    "small-voice": {
+      "name": {
+        "en": "A Small Voice",
+        "de": "Eine leise Stimme"
+      },
+      "voice": "ship"
+    }
+  },
+  "rooms": [
+    "cabinet",
+    "arboretum",
+    "workshop",
+    "observation-deck",
+    "core"
+  ],
   "cutscenes": {
-    "intro": { "background": "rooms/cabinet/scene-1376.webp", "lines": ["intro.ship-welcome", "intro.pip-hello"] },
-    "epilogue": { "background": "rooms/cabinet/scene-1376.webp", "lines": ["epilogue.ship-thanks"] }
+    "intro": {
+      "background": "rooms/cabinet/scene-1376.webp",
+      "lines": [
+        "intro.ship-welcome",
+        "intro.ship-contact",
+        "intro.ship-lens",
+        "intro.pip-gone",
+        "intro.ship-irregularity",
+        "intro.pip-sabotage",
+        "intro.ship-start",
+        "intro.pip-scanner"
+      ]
+    },
+    "cabinet-enter": {
+      "background": "rooms/cabinet/scene-1376.webp",
+      "lines": [
+        "cabinet-enter.ship-collection",
+        "cabinet-enter.pip-order",
+        "cabinet-enter.ship-only-scanner",
+        "cabinet-enter.pip-best"
+      ]
+    },
+    "cabinet-leave": {
+      "background": "rooms/cabinet/scene-1376.webp",
+      "lines": [
+        "cabinet-leave.ship-bezel",
+        "cabinet-leave.pip-tools",
+        "cabinet-leave.ship-arboretum",
+        "cabinet-leave.pip-visit"
+      ]
+    },
+    "arboretum-enter": {
+      "background": "rooms/arboretum/scene-1376.webp",
+      "lines": [
+        "arboretum-enter.ship-gravity",
+        "arboretum-enter.pip-goat",
+        "arboretum-enter.ship-intended",
+        "arboretum-enter.pip-asked",
+        "arboretum-enter.ship-understanding"
+      ]
+    },
+    "arboretum-leave": {
+      "background": "rooms/arboretum/scene-1376.webp",
+      "lines": [
+        "arboretum-leave.pip-secured",
+        "arboretum-leave.ship-bloom",
+        "arboretum-leave.pip-dark",
+        "arboretum-leave.ship-workshop"
+      ]
+    },
+    "workshop-enter": {
+      "background": "rooms/workshop/scene-1376.webp",
+      "lines": [
+        "workshop-enter.pip-hats",
+        "workshop-enter.ship-expressing",
+        "workshop-enter.pip-coil",
+        "workshop-enter.ship-maintenance"
+      ]
+    },
+    "workshop-leave": {
+      "background": "rooms/workshop/scene-1376.webp",
+      "lines": [
+        "workshop-leave.ship-coil",
+        "workshop-leave.pip-signature",
+        "workshop-leave.ship-shim",
+        "workshop-leave.pip-quiet"
+      ]
+    },
+    "observation-deck-enter": {
+      "background": "rooms/observation-deck/scene-1376.webp",
+      "lines": [
+        "observation-deck-enter.ship-hush",
+        "observation-deck-enter.pip-shutters",
+        "observation-deck-enter.ship-adjustment",
+        "observation-deck-enter.voice-too-loud",
+        "observation-deck-enter.pip-who",
+        "observation-deck-enter.ship-nobody"
+      ]
+    },
+    "observation-deck-leave": {
+      "background": "rooms/observation-deck/scene-1376.webp",
+      "lines": [
+        "observation-deck-leave.pip-draft",
+        "observation-deck-leave.pip-know",
+        "observation-deck-leave.ship-core",
+        "observation-deck-leave.ship-draft"
+      ]
+    },
+    "core-enter": {
+      "background": "rooms/core/scene-1376.webp",
+      "lines": [
+        "core-enter.ship-heart",
+        "core-enter.pip-hum",
+        "core-enter.ship-warming",
+        "core-enter.pip-keepsakes",
+        "core-enter.voice-look",
+        "core-enter.ship-ring"
+      ]
+    },
+    "core-leave": {
+      "background": "rooms/core/scene-1376.webp",
+      "lines": [
+        "core-leave.ship-where",
+        "core-leave.pip-under",
+        "core-leave.voice-unfinished",
+        "core-leave.ship-confess",
+        "core-leave.voice-wrong",
+        "core-leave.ship-afraid",
+        "core-leave.pip-goat",
+        "core-leave.ship-forgive"
+      ]
+    },
+    "epilogue": {
+      "background": "rooms/core/scene-1376.webp",
+      "lines": [
+        "epilogue.ship-speech",
+        "epilogue.pip-true",
+        "epilogue.ship-keynote",
+        "epilogue.voice-stay",
+        "epilogue.pip-shutters",
+        "epilogue.ship-answer",
+        "epilogue.pip-scared",
+        "epilogue.ship-start"
+      ]
+    }
   },
   "intro": "intro",
   "outro": "epilogue",
-  "music": { "tracks": ["aboard"] }
+  "music": {
+    "tracks": [
+      "aboard",
+      "drift",
+      "resonance",
+      "aboard-alt",
+      "drift-alt",
+      "resonance-alt"
+    ]
+  }
 }

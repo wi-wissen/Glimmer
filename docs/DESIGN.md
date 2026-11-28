@@ -52,3 +52,35 @@ small there and the game would need a different interaction model.
 
 No store library. `src/engine/save.js` holds the versioned save game (with migrations); the game uses a small
 reactive module around it. Islands on static pages read the save game directly.
+
+## Game
+
+The game is one Vue island (`src/game/Game.vue`, mounted client-only on `/play/<id>/`). It fetches
+`mission.json`, `text/<lang>.json` and each `room.json` at runtime from `/missions/<id>/`, applies the mission
+theme to its root and loads the mission fonts from fonts.bunny.net once.
+
+- **Stage**: a 16:9 stage, letterboxed on black, scales with the window; all sizes are in `em` of the stage
+  font size. Below 600 px width only a "turn your device / larger screen" note is shown.
+- **Flow** (rules in `engine/progress.js`): mission map → intro → per room: enter cutscene → find items →
+  mini-game → leave cutscene → next room → outro → epilogue. Rooms are locked until the previous one is done.
+- **Room**: the scene sits above a bar with helper, item list (two rows), inventory and counter; the side strips
+  hold menu and settings. Clicks are tested against the item masks (screen-pixel tolerance: mouse 10 px,
+  touch 18 px). Found items fade in their patch and the sprite flies to the list. An item that an interaction
+  unlocks cannot be collected before the interaction was used (select the inventory item, then click the spot).
+- **Helper**: three levels on the same target, then recharge (`engine/hints.js`). Target: the item selected in
+  the list, else the first collectable one, else the next open interaction spot.
+- **Cutscenes and lines**: word-level highlighting when `audio/voice/<lang>/<line>.words.json` and `.mp3`
+  exist; otherwise the full text. Lines move on after the spoken length or a reading time from the text length
+  (`engine/subtitles.js`); audio never decides game logic. Next and Skip are always available.
+- **Mini-games**: `conduits` (rotate tiles, generator guarantees a solvable start) and `tuning` (three sliders
+  match a target wave). Config comes from `room.json` `minigame.config`; an empty config uses defaults. Both can
+  be skipped after 20 seconds.
+  - conduits: `rows` (3–7, default 4), `cols` (3–9, default 6), optional `seed`, `source`, `target` (row index).
+  - tuning: optional `target` and `start` (`pitch`, `warmth`, `volume`, each 0–1), `tolerance` (default 0.06).
+- **Audio** (`engine/audio.js` + `game/audioPlayer.js`): starts after the first click or key press. Music tracks
+  play in random order without immediate repeats, with a pause between them (off 2–4 s, short 20–45 s,
+  normal 60–120 s, long 150–300 s). Volume curve v², music ducked under voices. Sound effects are synthesized
+  chimes. Missing files are skipped silently.
+- **Saves**: `game/store.js` writes the save (`engine/save.js`) on every change: current room, found items,
+  inventory, used interactions, finished mini-games, seen cutscenes. Settings (volumes, music pause, mute) are
+  stored once for all missions under `glimmer:settings`.

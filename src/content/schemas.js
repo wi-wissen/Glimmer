@@ -57,6 +57,8 @@ export const Mission = z.object({
   /** Cutscene ids played before the first room and after the last one. */
   intro: Id,
   outro: Id,
+  /** Languages with recorded voices (audio/voice/<lang>/); the game asks for voice files only for these. */
+  voices: z.array(z.enum(['en', 'de'])).default([]),
   music: z.object({
     /** Track ids; each has audio/music/<id>.mp3. Played one after another with pauses. */
     tracks: z.array(Id).min(1),

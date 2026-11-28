@@ -7,8 +7,18 @@ export const SAVE_VERSION = 1;
 /** Migrations from an older version to the next one: MIGRATIONS[n] turns version n into n + 1. */
 const MIGRATIONS = {};
 
+/**
+ * One mission's progress.
+ * - room: index of the current room in mission.rooms (= number of finished rooms; rooms.length when done)
+ * - found: room id → item ids found there
+ * - inventory: items carried to later rooms, as { room, id }; removed again when used
+ * - used: room id → interaction ids already used there
+ * - minigames: room ids whose mini-game is finished (solved or skipped)
+ * - seenScenes: cutscene ids watched (or skipped)
+ * New fields are added here with a default; migrate() fills them in for older documents of the same version.
+ */
 export function emptySave(missionId) {
-  return { version: SAVE_VERSION, missionId, room: 0, found: {}, inventory: [], shards: [], seenScenes: [] };
+  return { version: SAVE_VERSION, missionId, room: 0, found: {}, inventory: [], shards: [], seenScenes: [], used: {}, minigames: [] };
 }
 
 /** Bring a stored document to the current version; unknown or broken data yields a fresh save. */
@@ -22,7 +32,26 @@ export function migrate(data, missionId) {
     if (!step) return emptySave(missionId);
     doc = step(doc);
   }
-  return doc.version === SAVE_VERSION ? { ...emptySave(missionId), ...doc } : emptySave(missionId);
+  if (doc.version !== SAVE_VERSION) return emptySave(missionId);
+  return sanitize({ ...emptySave(missionId), ...doc });
+}
+
+/** Drop malformed parts of a stored save (edited by hand or written by an old build) instead of crashing the game. */
+function sanitize(doc) {
+  const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []);
+  const map = (o) => (o && typeof o === 'object' && !Array.isArray(o)
+    ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strings(v)])) : {});
+  return {
+    ...doc,
+    room: Number.isInteger(doc.room) && doc.room >= 0 ? doc.room : 0,
+    found: map(doc.found),
+    used: map(doc.used),
+    inventory: Array.isArray(doc.inventory)
+      ? doc.inventory.filter((e) => e && typeof e.id === 'string' && typeof e.room === 'string') : [],
+    shards: strings(doc.shards),
+    seenScenes: strings(doc.seenScenes),
+    minigames: strings(doc.minigames),
+  };
 }
 
 const key = (missionId) => `glimmer:save:${missionId}`;
@@ -41,6 +70,48 @@ export function loadSave(storage, missionId) {
 export function writeSave(storage, save) {
   try {
     storage?.setItem(key(save.missionId), JSON.stringify(save));
+    return Boolean(storage);
+  } catch {
+    return false;
+  }
+}
+
+/** Player settings, shared by all missions. Volumes are linear 0…1 (the audio rules apply the curve). */
+export const MUSIC_PAUSES = ['off', 'short', 'normal', 'long'];
+export function defaultSettings() {
+  return { music: 0.6, voice: 1, sfx: 0.8, musicPause: 'normal', muted: false };
+}
+
+const SETTINGS_KEY = 'glimmer:settings';
+const clamp01 = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : d);
+
+/** Clean up stored settings: unknown fields are dropped, broken values fall back to the defaults. */
+export function normalizeSettings(data) {
+  const d = defaultSettings();
+  if (!data || typeof data !== 'object') return d;
+  return {
+    music: clamp01(data.music, d.music),
+    voice: clamp01(data.voice, d.voice),
+    sfx: clamp01(data.sfx, d.sfx),
+    musicPause: MUSIC_PAUSES.includes(data.musicPause) ? data.musicPause : d.musicPause,
+    muted: typeof data.muted === 'boolean' ? data.muted : d.muted,
+  };
+}
+
+/** @param {Storage|undefined} storage */
+export function loadSettings(storage) {
+  try {
+    const raw = storage?.getItem(SETTINGS_KEY);
+    return normalizeSettings(raw ? JSON.parse(raw) : null);
+  } catch {
+    return defaultSettings();
+  }
+}
+
+/** @returns {boolean} whether the settings were written */
+export function writeSettings(storage, settings) {
+  try {
+    storage?.setItem(SETTINGS_KEY, JSON.stringify(normalizeSettings(settings)));
     return Boolean(storage);
   } catch {
     return false;

@@ -1,0 +1,1179 @@
+{
+  "mission": "small-misunderstanding",
+  "room": "workshop",
+  "model": "google/gemini-nano-banana-2.1",
+  "prompts": {
+    "scene": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.\nEach room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.\n\nRoom: Low angle from floor level into a busy workshop: workbenches, pegboards full of tools, a big rounded fabricator machine with a closed tray in the centre, cables, a shelf with a hundred identical teacups. Cool steel blue and slate with warm orange accents from glowing conduits. Light: bright work lamps and glowing orange energy conduits. Deliberately not: windows, plants, brass display cases.\n\nMake the room busy and richly detailed with lots of decor, as in a hidden-object game, but leave a number of free, uncluttered spots on shelves, surfaces and the floor where small objects could be added later. IMPORTANT: none of the following objects may appear anywhere in the picture: door shim; spirit level; tiny top hat; sorry card; coil spring; magnifying visor; oil can; chipped teacup; spanner; measuring tape; soldering iron; blueprint roll.\n\nCamera and composition, strictly: the camera sits very low, just above the floor, looking slightly UP into the workshop, so the floor fills the bottom of the picture in steep perspective and the workbenches and the fabricator tower above the viewer. The big rounded fabricator machine stands in the centre; its tray is fully CLOSED and flush with the machine (a shut hatch, nothing sticking out). A long shelf on one wall holds about a hundred identical plain white teacups in neat rows, all exactly the same. Pegboards hold only screwdrivers, pliers, hammers and files (no spanners or wrenches anywhere, no loose tools lying on the floor). The room is enclosed: no windows, no round portholes, no circular openings, no plants, no glass display cases, no brass.",
+    "sheet-1": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Cool steel blue and slate with warm orange accents from glowing conduits. Light: bright work lamps and glowing orange energy conduits. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Door shim: a small wooden wedge\n2. Spirit level: a spirit level with a green bubble\n3. Tiny top hat: a doll-sized black top hat\n4. Sorry card: a small folded greeting card with a heart on it\n5. Coil spring: a shiny metal coil spring\n6. Magnifying visor: a headband visor with flip-down lenses",
+    "sheet-2": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Cool steel blue and slate with warm orange accents from glowing conduits. Light: bright work lamps and glowing orange energy conduits. Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Oil can: a small oil can with a long spout\n2. Chipped teacup: a plain white porcelain teacup without any pattern, with a small visible chip broken out of its rim\n3. Spanner: a steel spanner\n4. Measuring tape: a yellow retractable measuring tape\n5. Soldering iron: a soldering iron in its stand\n6. Blueprint roll: a rolled-up blue blueprint",
+    "place-1": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: door shim (a small wooden wedge); spirit level (a spirit level with a green bubble); tiny top hat (a doll-sized black top hat); sorry card (a small folded greeting card with a heart on it); coil spring (a shiny metal coil spring); magnifying visor (a headband visor with flip-down lenses). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "place-2": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: oil can (a small oil can with a long spout); chipped teacup (one teacup with a visible chip among identical cups); spanner (a steel spanner); measuring tape (a yellow retractable measuring tape); soldering iron (a soldering iron in its stand); blueprint roll (a rolled-up blue blueprint). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "fix-tiny-top-hat-1": "Image 1 is a hidden-object game room, image 2 shows one object: a doll-sized black top hat. Hide exactly this one object in the room of image 1 in an EMPTY spot (a small doll-sized hat, sitting on top of the cardboard box on the top shelf at the upper left, fully visible, about half the size of a teacup), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-chipped-teacup-1": "Image 1 is a hidden-object game room, image 2 shows one object: one teacup with a visible chip among identical cups. Hide exactly this one object in the room of image 1 in an EMPTY spot (standing at the front edge of the lower teacup shelf as one more cup in the front row of identical cups, exactly the same size, shape, plain white colour and orientation as its neighbours; the only difference is a clearly visible chip broken out of its rim), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-chipped-teacup-2": "Image 1 is a hidden-object game room, image 2 shows one object: one teacup with a visible chip among identical cups. Hide exactly this one object in the room of image 1 in an EMPTY spot (on the free spot at the far left end of the top teacup shelf, standing upright right next to the stacks: one cup of exactly the same small size, straight-sided shape and plain white colour as the neighbouring cups, so it looks like one of them; the only difference is a clearly visible V-shaped chip missing from its rim), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-measuring-tape-1": "Image 1 is a hidden-object game room, image 2 shows one object: a yellow retractable measuring tape. Hide exactly this one object in the room of image 1 in an EMPTY spot (lying flat on the bare grey floor in the right foreground, in front of the right foot of the fabricator, away from all other objects; small, about as big as a fist), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-coil-spring-1": "Image 1 is a hidden-object game room, image 2 shows one object: a shiny metal coil spring. Hide exactly this one object in the room of image 1 in an EMPTY spot (lying on the bare grey floor in the middle, just in front of the left foot of the fabricator; small, about as long as a finger), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical."
+  },
+  "raw": {
+    "scene": "scene-2.png",
+    "exported": true
+  },
+  "sheets": [
+    {
+      "n": 1,
+      "file": "sheet1-1.png",
+      "items": [
+        "door-shim",
+        "spirit-level",
+        "tiny-top-hat",
+        "sorry-card",
+        "coil-spring",
+        "magnifying-visor"
+      ],
+      "boxes": {
+        "door-shim": [
+          234,
+          215,
+          741,
+          550
+        ],
+        "spirit-level": [
+          1085,
+          193,
+          1704,
+          579
+        ],
+        "tiny-top-hat": [
+          2086,
+          189,
+          2493,
+          567
+        ],
+        "sorry-card": [
+          316,
+          858,
+          656,
+          1356
+        ],
+        "coil-spring": [
+          1174,
+          890,
+          1595,
+          1323
+        ],
+        "magnifying-visor": [
+          1993,
+          897,
+          2586,
+          1340
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    },
+    {
+      "n": 2,
+      "file": "sheet2-2.png",
+      "items": [
+        "oil-can",
+        "chipped-teacup",
+        "spanner",
+        "measuring-tape",
+        "soldering-iron",
+        "blueprint-roll"
+      ],
+      "boxes": {
+        "oil-can": [
+          285,
+          155,
+          822,
+          622
+        ],
+        "chipped-teacup": [
+          1158,
+          250,
+          1632,
+          596
+        ],
+        "spanner": [
+          1971,
+          202,
+          2565,
+          624
+        ],
+        "measuring-tape": [
+          246,
+          904,
+          803,
+          1352
+        ],
+        "soldering-iron": [
+          1111,
+          829,
+          1688,
+          1360
+        ],
+        "blueprint-roll": [
+          1975,
+          880,
+          2579,
+          1350
+        ]
+      },
+      "bg": [
+        213,
+        213,
+        213
+      ]
+    }
+  ],
+  "passes": {
+    "1": {
+      "input": "pass1-input.png",
+      "output": "pass1-1.png",
+      "labels": "1-labels.png",
+      "items": [
+        "door-shim",
+        "spirit-level",
+        "tiny-top-hat",
+        "sorry-card",
+        "coil-spring",
+        "magnifying-visor"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 47631,
+          "bbox": [
+            588,
+            1352,
+            967,
+            1531
+          ]
+        },
+        {
+          "n": 2,
+          "area": 19280,
+          "bbox": [
+            754,
+            475,
+            1044,
+            660
+          ]
+        },
+        {
+          "n": 3,
+          "area": 12572,
+          "bbox": [
+            2187,
+            1181,
+            2334,
+            1293
+          ]
+        },
+        {
+          "n": 4,
+          "area": 10774,
+          "bbox": [
+            385,
+            1230,
+            587,
+            1333
+          ]
+        },
+        {
+          "n": 5,
+          "area": 9918,
+          "bbox": [
+            2405,
+            692,
+            2614,
+            798
+          ]
+        },
+        {
+          "n": 6,
+          "area": 1185,
+          "bbox": [
+            295,
+            518,
+            316,
+            601
+          ]
+        },
+        {
+          "n": 7,
+          "area": 898,
+          "bbox": [
+            919,
+            1143,
+            955,
+            1201
+          ]
+        },
+        {
+          "n": 8,
+          "area": 580,
+          "bbox": [
+            883,
+            1185,
+            921,
+            1213
+          ]
+        },
+        {
+          "n": 9,
+          "area": 517,
+          "bbox": [
+            845,
+            1187,
+            874,
+            1215
+          ]
+        }
+      ]
+    },
+    "2": {
+      "input": "pass2-input.png",
+      "output": "pass2-1.png",
+      "labels": "2-labels.png",
+      "items": [
+        "oil-can",
+        "chipped-teacup",
+        "spanner",
+        "measuring-tape",
+        "soldering-iron",
+        "blueprint-roll"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 22662,
+          "bbox": [
+            2248,
+            631,
+            2478,
+            836
+          ]
+        },
+        {
+          "n": 2,
+          "area": 17317,
+          "bbox": [
+            2187,
+            1177,
+            2395,
+            1324
+          ]
+        },
+        {
+          "n": 3,
+          "area": 11316,
+          "bbox": [
+            2074,
+            179,
+            2287,
+            366
+          ]
+        },
+        {
+          "n": 4,
+          "area": 5297,
+          "bbox": [
+            511,
+            446,
+            631,
+            525
+          ]
+        },
+        {
+          "n": 5,
+          "area": 4692,
+          "bbox": [
+            409,
+            1009,
+            559,
+            1093
+          ]
+        },
+        {
+          "n": 6,
+          "area": 4335,
+          "bbox": [
+            340,
+            671,
+            423,
+            811
+          ]
+        },
+        {
+          "n": 7,
+          "area": 3576,
+          "bbox": [
+            936,
+            958,
+            1102,
+            1015
+          ]
+        },
+        {
+          "n": 8,
+          "area": 2106,
+          "bbox": [
+            415,
+            704,
+            509,
+            819
+          ]
+        },
+        {
+          "n": 9,
+          "area": 881,
+          "bbox": [
+            2552,
+            712,
+            2620,
+            757
+          ]
+        },
+        {
+          "n": 10,
+          "area": 743,
+          "bbox": [
+            898,
+            537,
+            954,
+            579
+          ]
+        },
+        {
+          "n": 11,
+          "area": 502,
+          "bbox": [
+            858,
+            1435,
+            880,
+            1477
+          ]
+        }
+      ]
+    },
+    "fix-tiny-top-hat-1": {
+      "input": "fix-tiny-top-hat-1-input.png",
+      "output": "fix-tiny-top-hat-1.png",
+      "labels": "fix-tiny-top-hat-1-labels.png",
+      "items": [
+        "tiny-top-hat"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 7532,
+          "bbox": [
+            777,
+            45,
+            898,
+            162
+          ]
+        },
+        {
+          "n": 2,
+          "area": 4649,
+          "bbox": [
+            2257,
+            687,
+            2377,
+            812
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1584,
+          "bbox": [
+            2388,
+            731,
+            2449,
+            798
+          ]
+        },
+        {
+          "n": 4,
+          "area": 968,
+          "bbox": [
+            225,
+            500,
+            252,
+            574
+          ]
+        },
+        {
+          "n": 5,
+          "area": 692,
+          "bbox": [
+            907,
+            554,
+            967,
+            578
+          ]
+        },
+        {
+          "n": 6,
+          "area": 652,
+          "bbox": [
+            2336,
+            1295,
+            2394,
+            1314
+          ]
+        },
+        {
+          "n": 7,
+          "area": 648,
+          "bbox": [
+            2566,
+            715,
+            2607,
+            748
+          ]
+        },
+        {
+          "n": 8,
+          "area": 577,
+          "bbox": [
+            369,
+            712,
+            392,
+            748
+          ]
+        },
+        {
+          "n": 9,
+          "area": 572,
+          "bbox": [
+            295,
+            556,
+            317,
+            595
+          ]
+        },
+        {
+          "n": 10,
+          "area": 486,
+          "bbox": [
+            857,
+            1436,
+            879,
+            1478
+          ]
+        },
+        {
+          "n": 11,
+          "area": 441,
+          "bbox": [
+            822,
+            530,
+            846,
+            558
+          ]
+        }
+      ]
+    },
+    "fix-chipped-teacup-1": {
+      "input": "fix-chipped-teacup-1-input.png",
+      "output": "fix-chipped-teacup-1.png",
+      "labels": "fix-chipped-teacup-1-labels.png",
+      "items": [
+        "chipped-teacup"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 3595,
+          "bbox": [
+            682,
+            748,
+            763,
+            818
+          ]
+        },
+        {
+          "n": 2,
+          "area": 3517,
+          "bbox": [
+            2260,
+            708,
+            2362,
+            808
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1533,
+          "bbox": [
+            617,
+            741,
+            666,
+            811
+          ]
+        },
+        {
+          "n": 4,
+          "area": 1402,
+          "bbox": [
+            905,
+            546,
+            1038,
+            614
+          ]
+        },
+        {
+          "n": 5,
+          "area": 688,
+          "bbox": [
+            2404,
+            730,
+            2445,
+            765
+          ]
+        },
+        {
+          "n": 6,
+          "area": 658,
+          "bbox": [
+            225,
+            539,
+            257,
+            575
+          ]
+        },
+        {
+          "n": 7,
+          "area": 620,
+          "bbox": [
+            441,
+            717,
+            487,
+            745
+          ]
+        },
+        {
+          "n": 8,
+          "area": 485,
+          "bbox": [
+            2347,
+            1298,
+            2394,
+            1315
+          ]
+        },
+        {
+          "n": 9,
+          "area": 479,
+          "bbox": [
+            2504,
+            693,
+            2543,
+            729
+          ]
+        },
+        {
+          "n": 10,
+          "area": 475,
+          "bbox": [
+            2564,
+            714,
+            2608,
+            748
+          ]
+        },
+        {
+          "n": 11,
+          "area": 466,
+          "bbox": [
+            823,
+            529,
+            846,
+            559
+          ]
+        },
+        {
+          "n": 12,
+          "area": 428,
+          "bbox": [
+            782,
+            472,
+            815,
+            500
+          ]
+        },
+        {
+          "n": 13,
+          "area": 426,
+          "bbox": [
+            369,
+            722,
+            393,
+            742
+          ]
+        },
+        {
+          "n": 14,
+          "area": 424,
+          "bbox": [
+            863,
+            1435,
+            880,
+            1477
+          ]
+        },
+        {
+          "n": 15,
+          "area": 413,
+          "bbox": [
+            2152,
+            765,
+            2178,
+            803
+          ]
+        }
+      ]
+    },
+    "fix-chipped-teacup-2": {
+      "input": "fix-chipped-teacup-2-input.png",
+      "output": "fix-chipped-teacup-2.png",
+      "labels": "fix-chipped-teacup-2-labels.png",
+      "items": [
+        "chipped-teacup"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 10208,
+          "bbox": [
+            497,
+            430,
+            657,
+            527
+          ]
+        },
+        {
+          "n": 2,
+          "area": 5253,
+          "bbox": [
+            2254,
+            713,
+            2413,
+            812
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1481,
+          "bbox": [
+            888,
+            533,
+            1003,
+            597
+          ]
+        },
+        {
+          "n": 4,
+          "area": 1025,
+          "bbox": [
+            2404,
+            718,
+            2472,
+            761
+          ]
+        },
+        {
+          "n": 5,
+          "area": 586,
+          "bbox": [
+            857,
+            1434,
+            879,
+            1479
+          ]
+        },
+        {
+          "n": 6,
+          "area": 580,
+          "bbox": [
+            295,
+            544,
+            318,
+            604
+          ]
+        },
+        {
+          "n": 7,
+          "area": 505,
+          "bbox": [
+            227,
+            500,
+            250,
+            556
+          ]
+        },
+        {
+          "n": 8,
+          "area": 488,
+          "bbox": [
+            368,
+            720,
+            393,
+            745
+          ]
+        },
+        {
+          "n": 9,
+          "area": 466,
+          "bbox": [
+            2348,
+            1296,
+            2396,
+            1314
+          ]
+        },
+        {
+          "n": 10,
+          "area": 456,
+          "bbox": [
+            2564,
+            715,
+            2607,
+            750
+          ]
+        },
+        {
+          "n": 11,
+          "area": 454,
+          "bbox": [
+            458,
+            712,
+            490,
+            741
+          ]
+        }
+      ]
+    },
+    "fix-measuring-tape-1": {
+      "input": "fix-measuring-tape-1-input.png",
+      "output": "fix-measuring-tape-1.png",
+      "labels": "fix-measuring-tape-1-labels.png",
+      "items": [
+        "measuring-tape"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 18112,
+          "bbox": [
+            2037,
+            1295,
+            2239,
+            1449
+          ]
+        },
+        {
+          "n": 2,
+          "area": 3724,
+          "bbox": [
+            2256,
+            708,
+            2363,
+            808
+          ]
+        },
+        {
+          "n": 3,
+          "area": 869,
+          "bbox": [
+            2406,
+            753,
+            2449,
+            792
+          ]
+        },
+        {
+          "n": 4,
+          "area": 798,
+          "bbox": [
+            894,
+            538,
+            961,
+            576
+          ]
+        },
+        {
+          "n": 5,
+          "area": 555,
+          "bbox": [
+            2150,
+            765,
+            2180,
+            818
+          ]
+        },
+        {
+          "n": 6,
+          "area": 481,
+          "bbox": [
+            2560,
+            713,
+            2610,
+            752
+          ]
+        },
+        {
+          "n": 7,
+          "area": 449,
+          "bbox": [
+            368,
+            720,
+            393,
+            744
+          ]
+        },
+        {
+          "n": 8,
+          "area": 443,
+          "bbox": [
+            800,
+            1362,
+            838,
+            1409
+          ]
+        },
+        {
+          "n": 9,
+          "area": 436,
+          "bbox": [
+            295,
+            560,
+            315,
+            598
+          ]
+        },
+        {
+          "n": 10,
+          "area": 420,
+          "bbox": [
+            467,
+            718,
+            490,
+            760
+          ]
+        }
+      ]
+    },
+    "fix-coil-spring-1": {
+      "input": "fix-coil-spring-1-input.png",
+      "output": "fix-coil-spring-1.png",
+      "labels": "fix-coil-spring-1-labels.png",
+      "items": [
+        "coil-spring"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 25039,
+          "bbox": [
+            1259,
+            1249,
+            1490,
+            1424
+          ]
+        },
+        {
+          "n": 2,
+          "area": 3771,
+          "bbox": [
+            2256,
+            709,
+            2365,
+            808
+          ]
+        },
+        {
+          "n": 3,
+          "area": 973,
+          "bbox": [
+            2343,
+            777,
+            2420,
+            811
+          ]
+        },
+        {
+          "n": 4,
+          "area": 837,
+          "bbox": [
+            2406,
+            730,
+            2448,
+            770
+          ]
+        },
+        {
+          "n": 5,
+          "area": 776,
+          "bbox": [
+            851,
+            1434,
+            880,
+            1477
+          ]
+        },
+        {
+          "n": 6,
+          "area": 753,
+          "bbox": [
+            226,
+            500,
+            250,
+            575
+          ]
+        },
+        {
+          "n": 7,
+          "area": 748,
+          "bbox": [
+            2193,
+            1409,
+            2233,
+            1437
+          ]
+        },
+        {
+          "n": 8,
+          "area": 585,
+          "bbox": [
+            902,
+            548,
+            946,
+            575
+          ]
+        },
+        {
+          "n": 9,
+          "area": 514,
+          "bbox": [
+            2573,
+            713,
+            2618,
+            748
+          ]
+        },
+        {
+          "n": 10,
+          "area": 458,
+          "bbox": [
+            766,
+            731,
+            787,
+            770
+          ]
+        },
+        {
+          "n": 11,
+          "area": 416,
+          "bbox": [
+            2103,
+            1313,
+            2132,
+            1352
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "door-shim": {
+      "pass": "1",
+      "regions": [
+        4
+      ],
+      "verified": true
+    },
+    "spirit-level": {
+      "pass": "1",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "tiny-top-hat": {
+      "pass": "fix-tiny-top-hat-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "sorry-card": {
+      "pass": "1",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "coil-spring": {
+      "pass": "fix-coil-spring-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "magnifying-visor": {
+      "pass": "1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "oil-can": {
+      "pass": "2",
+      "regions": [
+        6,
+        8
+      ],
+      "verified": true
+    },
+    "chipped-teacup": {
+      "pass": "fix-chipped-teacup-1",
+      "regions": [
+        1,
+        3
+      ],
+      "verified": true
+    },
+    "spanner": {
+      "pass": "2",
+      "regions": [
+        7
+      ],
+      "verified": true
+    },
+    "measuring-tape": {
+      "pass": "fix-measuring-tape-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "soldering-iron": {
+      "pass": "2",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "blueprint-roll": {
+      "pass": "2",
+      "regions": [
+        3
+      ],
+      "verified": true
+    }
+  },
+  "cost": 0.6681,
+  "log": [
+    {
+      "key": "scene",
+      "file": "scene-1.png",
+      "inputs": [],
+      "cost": 0.054078
+    },
+    {
+      "key": "scene",
+      "file": "scene-2.png",
+      "inputs": [],
+      "cost": 0.0544665
+    },
+    {
+      "key": "sheet-1",
+      "file": "sheet1-1.png",
+      "inputs": [],
+      "cost": 0.0543195
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-1.png",
+      "inputs": [],
+      "cost": 0.054948
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-2.png",
+      "inputs": [],
+      "cost": 0.053583
+    },
+    {
+      "key": "place-1",
+      "file": "pass1-1.png",
+      "inputs": [
+        "pass1-input.png",
+        "sheet1-1.png"
+      ],
+      "cost": 0.0573015
+    },
+    {
+      "key": "place-2",
+      "file": "pass2-1.png",
+      "inputs": [
+        "pass2-input.png",
+        "sheet2-2.png"
+      ],
+      "cost": 0.0576585
+    },
+    {
+      "key": "fix-tiny-top-hat-1",
+      "file": "fix-tiny-top-hat-1.png",
+      "inputs": [
+        "fix-tiny-top-hat-1-input.png",
+        "fix-tiny-top-hat-1-sheet.png"
+      ],
+      "cost": 0.0564405
+    },
+    {
+      "key": "fix-chipped-teacup-1",
+      "file": "fix-chipped-teacup-1.png",
+      "inputs": [
+        "fix-chipped-teacup-1-input.png",
+        "fix-chipped-teacup-1-sheet.png"
+      ],
+      "cost": 0.056457
+    },
+    {
+      "key": "fix-chipped-teacup-2",
+      "file": "fix-chipped-teacup-2.png",
+      "inputs": [
+        "fix-chipped-teacup-2-input.png",
+        "fix-chipped-teacup-2-sheet.png"
+      ],
+      "cost": 0.05649
+    },
+    {
+      "key": "fix-measuring-tape-1",
+      "file": "fix-measuring-tape-1.png",
+      "inputs": [
+        "fix-measuring-tape-1-input.png",
+        "fix-measuring-tape-1-sheet.png"
+      ],
+      "cost": 0.056487
+    },
+    {
+      "key": "fix-coil-spring-1",
+      "file": "fix-coil-spring-1.png",
+      "inputs": [
+        "fix-coil-spring-1-input.png",
+        "fix-coil-spring-1-sheet.png"
+      ],
+      "cost": 0.0557715
+    }
+  ]
+}

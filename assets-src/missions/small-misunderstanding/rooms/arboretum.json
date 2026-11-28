@@ -1,0 +1,788 @@
+{
+  "mission": "small-misunderstanding",
+  "room": "arboretum",
+  "model": "google/gemini-nano-banana-2.1",
+  "prompts": {
+    "scene": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.\nEach room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.\n\nRoom: High viewpoint looking down into a lush indoor arboretum: winding paths, ferns, fruit trees, a pond that hangs in the air like a wobbling jelly, leaves drifting upward, a small goat grazing on a hanging platform. Greens, moss and soft yellow. Light: diffuse daylight from a high glass ceiling grid (not visible as a window to space). Deliberately not: space view, brass cabinets.\n\nMake the room busy and richly detailed with lots of decor, as in a hidden-object game, but leave a number of free, uncluttered spots on shelves, surfaces and the floor where small objects could be added later. The room must clearly show these spots: the floating crystal cluster high in the canopy. IMPORTANT: none of the following objects may appear anywhere in the picture: seed crystal; lantern bloom; snail with a painted shell; watering can; bird's nest; lost sandal; garden gnome; fallen pear; copper trowel; dragonfly; goat bell.",
+    "sheet-1": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 6 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Greens, moss and soft yellow. Light: diffuse daylight from a high glass ceiling grid (not visible as a window to space). Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Seed crystal: a pale violet crystal cluster floating among the leaves high up\n2. Lantern bloom: a bell-shaped flower glowing softly like a lantern\n3. Snail with a painted shell: a snail whose shell is painted with stripes\n4. Watering can: a small copper watering can\n5. Bird's nest: a woven bird's nest with two speckled eggs\n6. Lost sandal: a single leather sandal",
+    "sheet-2": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture.\n\nAn item sheet: exactly 5 separate objects arranged in a 3x2 grid with lots of empty space between them, on a plain flat light-grey background (#DEDEDE). No shadows on the background, no frames, no labels, no text. Each object shown whole, in a three-quarter view, painted in the same soft painterly hidden-object style with warm lighting matching this room: Greens, moss and soft yellow. Light: diffuse daylight from a high glass ceiling grid (not visible as a window to space). Muted, natural colours, no glow.\nObjects, row by row from top left:\n1. Garden gnome: a small cheerful garden gnome\n2. Fallen pear: a ripe pear lying on the ground\n3. Copper trowel: a small copper garden trowel\n4. Dragonfly: a dragonfly with iridescent wings resting on a leaf\n5. Goat bell: a small brass bell on a leather strap",
+    "place-1": "Image 1 is a hidden-object game room, image 2 a sheet with 6 objects. Hide exactly these 6 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: seed crystal (a pale violet crystal cluster floating among the leaves high up); lantern bloom (a bell-shaped flower glowing softly like a lantern); snail with a painted shell (a snail whose shell is painted with stripes); watering can (a small copper watering can); bird's nest (a woven bird's nest with two speckled eggs); lost sandal (a single leather sandal). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "place-2": "Image 1 is a hidden-object game room, image 2 a sheet with 5 objects. Hide exactly these 5 objects from image 2 in the room of image 1, each object exactly once and each in a different EMPTY spot spread over the whole room: garden gnome (a small cheerful garden gnome); fallen pear (a ripe pear lying on the ground); copper trowel (a small copper garden trowel); dragonfly (a dragonfly with iridescent wings resting on a leaf); goat bell (a small brass bell on a leather strap). Give each a realistic size relative to the furniture, let each partly blend in with its surroundings but stay recognizable, and paint them in the same painted style and lighting as the room. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical: same composition, framing, colours and all other objects unchanged.",
+    "fix-watering-can-1": "Image 1 is a hidden-object game room, image 2 shows one object: a small copper watering can. Hide exactly this one object in the room of image 1 in an EMPTY spot (standing upright on the wooden boardwalk at the lower left, clearly visible against the planks), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical.",
+    "fix-lost-sandal-1": "Image 1 is a hidden-object game room, image 2 shows one object: a single leather sandal. Hide exactly this one object in the room of image 1 in an EMPTY spot (lying on the green moss beside the dirt path in the lower right, in front of the wooden fence, clearly visible), at a realistic size relative to the furniture, partly blending in but recognizable, in the same painted style and lighting. Do NOT remove, replace or alter any existing object. Keep everything else in image 1 identical."
+  },
+  "raw": {
+    "scene": "scene-1.png",
+    "exported": true
+  },
+  "sheets": [
+    {
+      "n": 1,
+      "file": "sheet1-1.png",
+      "items": [
+        "seed-crystal",
+        "lantern-bloom",
+        "painted-snail",
+        "watering-can",
+        "birds-nest",
+        "lost-sandal"
+      ],
+      "boxes": {
+        "seed-crystal": [
+          178,
+          121,
+          723,
+          675
+        ],
+        "lantern-bloom": [
+          1097,
+          83,
+          1639,
+          612
+        ],
+        "painted-snail": [
+          1945,
+          209,
+          2566,
+          600
+        ],
+        "watering-can": [
+          157,
+          866,
+          815,
+          1390
+        ],
+        "birds-nest": [
+          1032,
+          878,
+          1732,
+          1397
+        ],
+        "lost-sandal": [
+          1962,
+          922,
+          2601,
+          1376
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    },
+    {
+      "n": 2,
+      "file": "sheet2-1.png",
+      "items": [
+        "garden-gnome",
+        "fallen-pear",
+        "trowel",
+        "dragonfly",
+        "goat-bell"
+      ],
+      "boxes": {
+        "garden-gnome": [
+          339,
+          66,
+          667,
+          724
+        ],
+        "fallen-pear": [
+          1046,
+          212,
+          1651,
+          597
+        ],
+        "trowel": [
+          1878,
+          151,
+          2601,
+          628
+        ],
+        "dragonfly": [
+          206,
+          902,
+          1244,
+          1392
+        ],
+        "goat-bell": [
+          1622,
+          813,
+          1900,
+          1437
+        ]
+      },
+      "bg": [
+        217,
+        217,
+        217
+      ]
+    }
+  ],
+  "passes": {
+    "1": {
+      "input": "pass1-input.png",
+      "output": "pass1-1.png",
+      "labels": "1-labels.png",
+      "items": [
+        "seed-crystal",
+        "lantern-bloom",
+        "painted-snail",
+        "watering-can",
+        "birds-nest",
+        "lost-sandal"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 24648,
+          "bbox": [
+            2433,
+            731,
+            2653,
+            902
+          ]
+        },
+        {
+          "n": 2,
+          "area": 15985,
+          "bbox": [
+            561,
+            385,
+            706,
+            554
+          ]
+        },
+        {
+          "n": 3,
+          "area": 8147,
+          "bbox": [
+            1569,
+            82,
+            1677,
+            209
+          ]
+        },
+        {
+          "n": 4,
+          "area": 7984,
+          "bbox": [
+            591,
+            1272,
+            718,
+            1419
+          ]
+        },
+        {
+          "n": 5,
+          "area": 6823,
+          "bbox": [
+            725,
+            1238,
+            905,
+            1406
+          ]
+        },
+        {
+          "n": 6,
+          "area": 5138,
+          "bbox": [
+            626,
+            1183,
+            754,
+            1308
+          ]
+        },
+        {
+          "n": 7,
+          "area": 3370,
+          "bbox": [
+            2059,
+            1409,
+            2219,
+            1472
+          ]
+        },
+        {
+          "n": 8,
+          "area": 2858,
+          "bbox": [
+            2155,
+            1332,
+            2241,
+            1414
+          ]
+        },
+        {
+          "n": 9,
+          "area": 2814,
+          "bbox": [
+            559,
+            868,
+            629,
+            939
+          ]
+        },
+        {
+          "n": 10,
+          "area": 1330,
+          "bbox": [
+            527,
+            290,
+            611,
+            320
+          ]
+        },
+        {
+          "n": 11,
+          "area": 1058,
+          "bbox": [
+            2229,
+            1392,
+            2272,
+            1441
+          ]
+        },
+        {
+          "n": 12,
+          "area": 963,
+          "bbox": [
+            636,
+            1250,
+            693,
+            1283
+          ]
+        },
+        {
+          "n": 13,
+          "area": 961,
+          "bbox": [
+            506,
+            373,
+            562,
+            433
+          ]
+        },
+        {
+          "n": 14,
+          "area": 867,
+          "bbox": [
+            644,
+            1478,
+            710,
+            1511
+          ]
+        },
+        {
+          "n": 15,
+          "area": 608,
+          "bbox": [
+            686,
+            1368,
+            719,
+            1413
+          ]
+        },
+        {
+          "n": 16,
+          "area": 581,
+          "bbox": [
+            2063,
+            1482,
+            2117,
+            1503
+          ]
+        },
+        {
+          "n": 17,
+          "area": 546,
+          "bbox": [
+            544,
+            1251,
+            591,
+            1279
+          ]
+        },
+        {
+          "n": 18,
+          "area": 485,
+          "bbox": [
+            689,
+            334,
+            718,
+            373
+          ]
+        },
+        {
+          "n": 19,
+          "area": 423,
+          "bbox": [
+            2239,
+            1356,
+            2266,
+            1387
+          ]
+        },
+        {
+          "n": 20,
+          "area": 417,
+          "bbox": [
+            649,
+            280,
+            685,
+            305
+          ]
+        }
+      ]
+    },
+    "2": {
+      "input": "pass2-input.png",
+      "output": "pass2-1.png",
+      "labels": "2-labels.png",
+      "items": [
+        "garden-gnome",
+        "fallen-pear",
+        "trowel",
+        "dragonfly",
+        "goat-bell"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 26522,
+          "bbox": [
+            200,
+            870,
+            364,
+            1163
+          ]
+        },
+        {
+          "n": 2,
+          "area": 22893,
+          "bbox": [
+            549,
+            684,
+            790,
+            905
+          ]
+        },
+        {
+          "n": 3,
+          "area": 15883,
+          "bbox": [
+            877,
+            1376,
+            1064,
+            1517
+          ]
+        },
+        {
+          "n": 4,
+          "area": 13554,
+          "bbox": [
+            2451,
+            744,
+            2744,
+            916
+          ]
+        },
+        {
+          "n": 5,
+          "area": 12741,
+          "bbox": [
+            2385,
+            333,
+            2632,
+            494
+          ]
+        },
+        {
+          "n": 6,
+          "area": 7318,
+          "bbox": [
+            2279,
+            858,
+            2367,
+            1059
+          ]
+        },
+        {
+          "n": 7,
+          "area": 3858,
+          "bbox": [
+            840,
+            812,
+            944,
+            885
+          ]
+        },
+        {
+          "n": 8,
+          "area": 756,
+          "bbox": [
+            949,
+            778,
+            1004,
+            806
+          ]
+        },
+        {
+          "n": 9,
+          "area": 633,
+          "bbox": [
+            2452,
+            751,
+            2494,
+            788
+          ]
+        },
+        {
+          "n": 10,
+          "area": 559,
+          "bbox": [
+            1587,
+            159,
+            1629,
+            208
+          ]
+        },
+        {
+          "n": 11,
+          "area": 555,
+          "bbox": [
+            1643,
+            99,
+            1679,
+            135
+          ]
+        },
+        {
+          "n": 12,
+          "area": 517,
+          "bbox": [
+            1638,
+            148,
+            1669,
+            186
+          ]
+        }
+      ]
+    },
+    "fix-watering-can-1": {
+      "input": "fix-watering-can-1-input.png",
+      "output": "fix-watering-can-1.png",
+      "labels": "fix-watering-can-1-labels.png",
+      "items": [
+        "watering-can"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 25584,
+          "bbox": [
+            552,
+            1150,
+            836,
+            1402
+          ]
+        },
+        {
+          "n": 2,
+          "area": 1547,
+          "bbox": [
+            2446,
+            751,
+            2529,
+            837
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1353,
+          "bbox": [
+            2535,
+            802,
+            2612,
+            849
+          ]
+        },
+        {
+          "n": 4,
+          "area": 706,
+          "bbox": [
+            2510,
+            742,
+            2585,
+            763
+          ]
+        },
+        {
+          "n": 5,
+          "area": 432,
+          "bbox": [
+            1639,
+            152,
+            1673,
+            183
+          ]
+        },
+        {
+          "n": 6,
+          "area": 429,
+          "bbox": [
+            1591,
+            159,
+            1614,
+            204
+          ]
+        },
+        {
+          "n": 7,
+          "area": 416,
+          "bbox": [
+            1649,
+            96,
+            1676,
+            127
+          ]
+        }
+      ]
+    },
+    "fix-lost-sandal-1": {
+      "input": "fix-lost-sandal-1-input.png",
+      "output": "fix-lost-sandal-1.png",
+      "labels": "fix-lost-sandal-1-labels.png",
+      "items": [
+        "lost-sandal"
+      ],
+      "regions": [
+        {
+          "n": 1,
+          "area": 18807,
+          "bbox": [
+            1934,
+            1290,
+            2188,
+            1476
+          ]
+        },
+        {
+          "n": 2,
+          "area": 2014,
+          "bbox": [
+            2449,
+            749,
+            2534,
+            860
+          ]
+        },
+        {
+          "n": 3,
+          "area": 1778,
+          "bbox": [
+            2536,
+            752,
+            2614,
+            843
+          ]
+        },
+        {
+          "n": 4,
+          "area": 983,
+          "bbox": [
+            1624,
+            146,
+            1671,
+            201
+          ]
+        },
+        {
+          "n": 5,
+          "area": 624,
+          "bbox": [
+            1642,
+            95,
+            1675,
+            136
+          ]
+        },
+        {
+          "n": 6,
+          "area": 562,
+          "bbox": [
+            635,
+            772,
+            678,
+            812
+          ]
+        },
+        {
+          "n": 7,
+          "area": 552,
+          "bbox": [
+            1590,
+            151,
+            1616,
+            193
+          ]
+        },
+        {
+          "n": 8,
+          "area": 443,
+          "bbox": [
+            804,
+            1192,
+            831,
+            1226
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "seed-crystal": {
+      "pass": "1",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "lantern-bloom": {
+      "pass": "1",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "painted-snail": {
+      "pass": "1",
+      "regions": [
+        9
+      ],
+      "verified": true
+    },
+    "watering-can": {
+      "pass": "fix-watering-can-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "birds-nest": {
+      "pass": "1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "lost-sandal": {
+      "pass": "fix-lost-sandal-1",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "garden-gnome": {
+      "pass": "2",
+      "regions": [
+        1
+      ],
+      "verified": true
+    },
+    "fallen-pear": {
+      "pass": "2",
+      "regions": [
+        3
+      ],
+      "verified": true
+    },
+    "trowel": {
+      "pass": "2",
+      "regions": [
+        5
+      ],
+      "verified": true
+    },
+    "dragonfly": {
+      "pass": "2",
+      "regions": [
+        2
+      ],
+      "verified": true
+    },
+    "goat-bell": {
+      "pass": "2",
+      "regions": [
+        6
+      ],
+      "verified": true
+    }
+  },
+  "cost": 0.3971,
+  "log": [
+    {
+      "key": "scene",
+      "file": "scene-1.png",
+      "inputs": [],
+      "cost": 0.0544545
+    },
+    {
+      "key": "sheet-1",
+      "file": "sheet1-1.png",
+      "inputs": [],
+      "cost": 0.054609
+    },
+    {
+      "key": "sheet-2",
+      "file": "sheet2-1.png",
+      "inputs": [],
+      "cost": 0.0548565
+    },
+    {
+      "key": "place-1",
+      "file": "pass1-1.png",
+      "inputs": [
+        "pass1-input.png",
+        "sheet1-1.png"
+      ],
+      "cost": 0.0630705
+    },
+    {
+      "key": "place-2",
+      "file": "pass2-1.png",
+      "inputs": [
+        "pass2-input.png",
+        "sheet2-1.png"
+      ],
+      "cost": 0.0575775
+    },
+    {
+      "key": "fix-watering-can-1",
+      "file": "fix-watering-can-1.png",
+      "inputs": [
+        "fix-watering-can-1-input.png",
+        "fix-watering-can-1-sheet.png"
+      ],
+      "cost": 0.0562305
+    },
+    {
+      "key": "fix-lost-sandal-1",
+      "file": "fix-lost-sandal-1.png",
+      "inputs": [
+        "fix-lost-sandal-1-input.png",
+        "fix-lost-sandal-1-sheet.png"
+      ],
+      "cost": 0.0562395
+    }
+  ],
+  "spots": {
+    "floating-cluster": [
+      1560,
+      70,
+      1960,
+      340
+    ]
+  }
+}

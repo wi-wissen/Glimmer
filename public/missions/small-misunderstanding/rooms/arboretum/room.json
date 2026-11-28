@@ -1,0 +1,213 @@
+{
+  "id": "arboretum",
+  "scene": {
+    "width": 2752,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "seed-crystal",
+      "bbox": [
+        1569,
+        82,
+        1677,
+        209
+      ],
+      "patch": [
+        1557,
+        70,
+        1689,
+        221
+      ],
+      "inventory": false,
+      "key": true
+    },
+    {
+      "id": "lantern-bloom",
+      "bbox": [
+        561,
+        385,
+        706,
+        554
+      ],
+      "patch": [
+        549,
+        373,
+        718,
+        566
+      ],
+      "inventory": true,
+      "key": false
+    },
+    {
+      "id": "painted-snail",
+      "bbox": [
+        559,
+        868,
+        629,
+        939
+      ],
+      "patch": [
+        547,
+        856,
+        641,
+        951
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "watering-can",
+      "bbox": [
+        552,
+        1150,
+        836,
+        1402
+      ],
+      "patch": [
+        540,
+        1138,
+        848,
+        1414
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "birds-nest",
+      "bbox": [
+        2433,
+        731,
+        2653,
+        902
+      ],
+      "patch": [
+        2421,
+        719,
+        2665,
+        914
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "lost-sandal",
+      "bbox": [
+        1934,
+        1290,
+        2188,
+        1476
+      ],
+      "patch": [
+        1922,
+        1278,
+        2200,
+        1488
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "garden-gnome",
+      "bbox": [
+        200,
+        870,
+        364,
+        1163
+      ],
+      "patch": [
+        188,
+        858,
+        376,
+        1175
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "fallen-pear",
+      "bbox": [
+        877,
+        1376,
+        1064,
+        1517
+      ],
+      "patch": [
+        865,
+        1364,
+        1076,
+        1529
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "trowel",
+      "bbox": [
+        2385,
+        333,
+        2632,
+        494
+      ],
+      "patch": [
+        2373,
+        321,
+        2644,
+        506
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "dragonfly",
+      "bbox": [
+        549,
+        684,
+        790,
+        905
+      ],
+      "patch": [
+        537,
+        672,
+        802,
+        917
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "goat-bell",
+      "bbox": [
+        2279,
+        858,
+        2367,
+        1059
+      ],
+      "patch": [
+        2267,
+        846,
+        2379,
+        1071
+      ],
+      "inventory": false,
+      "key": false
+    }
+  ],
+  "interactions": [
+    {
+      "id": "floating-cluster",
+      "bbox": [
+        1560,
+        70,
+        1960,
+        340
+      ],
+      "needs": "lodestone",
+      "unlocks": "seed-crystal",
+      "lineWithout": "arboretum.floating-cluster-without",
+      "lineDone": "arboretum.floating-cluster-done"
+    }
+  ],
+  "enter": "arboretum-enter",
+  "leave": "arboretum-leave"
+}
