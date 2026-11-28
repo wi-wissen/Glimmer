@@ -7,7 +7,7 @@
     "core": "The Core"
   },
   "items": {
-    "brass-bezel": "Brass ring",
+    "brass-bezel": "Engraved brass arc",
     "lodestone": "Lodestone",
     "tuning-fork": "Silver tuning fork",
     "starflower": "Pressed flower",
@@ -116,7 +116,7 @@
     },
     "cabinet-leave.ship-bezel": {
       "speaker": "ship",
-      "text": "The brass ring. The frame of the lens, hidden as a ring of my armillary sphere. One piece found, four to go."
+      "text": "The engraved brass arc. The frame of the lens, hidden as an arc of my armillary sphere. One piece found, four to go."
     },
     "cabinet-leave.pip-tools": {
       "speaker": "pip",

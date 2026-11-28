@@ -7,7 +7,7 @@
     "core": "Der Kern"
   },
   "items": {
-    "brass-bezel": "Messingring",
+    "brass-bezel": "Gravierter Messingbogen",
     "lodestone": "Magnetstein",
     "tuning-fork": "Silberne Stimmgabel",
     "starflower": "Gepresste Blume",
@@ -116,7 +116,7 @@
     },
     "cabinet-leave.ship-bezel": {
       "speaker": "ship",
-      "text": "Der Messingring. Der Rahmen der Linse, versteckt als Ring meiner Armillarsphäre. Ein Teil gefunden, vier fehlen noch."
+      "text": "Der gravierte Messingbogen. Der Rahmen der Linse, versteckt als Bogen meiner Armillarsphäre. Ein Teil gefunden, vier fehlen noch."
     },
     "cabinet-leave.pip-tools": {
       "speaker": "pip",

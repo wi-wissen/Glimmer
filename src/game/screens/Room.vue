@@ -14,6 +14,9 @@
       <img v-for="it in room.items" :key="'p-' + it.id" :src="itemAsset(it.id, 'patch.webp')" alt="" draggable="false"
         class="glimmer-patch pointer-events-none absolute" :class="{ on: isFound(it.id) }" :style="boxStyle(it.patch)" />
       <!-- A used interaction spot stays lit (e.g. the lantern bloom brightening a dark corner). -->
+      <!-- Using an item frees another one: it lifts and shimmers, so the change is visible in the picture. -->
+      <img v-if="revealItem" :key="'r-' + revealItem.id" :src="itemAsset(revealItem.id, 'sprite.webp')" alt="" draggable="false"
+        class="glimmer-reveal pointer-events-none absolute" :style="boxStyle(revealItem.bbox)" />
       <div v-for="sp in litSpots" :key="'l-' + sp.id" class="glimmer-light pointer-events-none absolute" :style="boxStyle(sp.bbox)"></div>
       <!-- The spot where the selected inventory item belongs. -->
       <div v-if="targetSpot" :key="'t-' + targetSpot.id" class="glimmer-target pointer-events-none absolute" :style="boxStyle(targetSpot.bbox)"></div>
@@ -113,7 +116,7 @@ export default {
   data() {
     return {
       masks: {}, selectedItem: null, selectedInv: null, hint: null, lastHintAt: null, now: Date.now(),
-      bark: '', toast: '', misses: [], bubble: null, pointerType: 'mouse', completing: false,
+      bark: '', toast: '', revealed: null, misses: [], bubble: null, pointerType: 'mouse', completing: false,
     };
   },
   computed: {
@@ -142,6 +145,10 @@ export default {
     targetSpot() {
       if (!this.selectedInv) return null;
       return (this.room.interactions ?? []).find((i) => i.needs === this.selectedInv && !this.used.includes(i.id)) ?? null;
+    },
+    revealItem() {
+      if (!this.revealed || this.isFound(this.revealed)) return null;
+      return this.room.items.find((it) => it.id === this.revealed) ?? null;
     },
     litSpots() { return (this.room.interactions ?? []).filter((i) => this.used.includes(i.id)); },
     roomName() { return this.game.roomName(this.room.id); },
@@ -179,6 +186,7 @@ export default {
   beforeUnmount() {
     clearInterval(this.clock);
     clearTimeout(this.toastTimer);
+    clearTimeout(this.revealTimer);
     clearTimeout(this.completeTimer);
     clearTimeout(this.bubbleTimer);
     this.bubbleSpeech?.stop();
@@ -243,6 +251,11 @@ export default {
         this.store.useInteraction(this.room.id, spot);
         this.selectedInv = null;
         this.showToast('', 0);
+        if (spot.unlocks) {
+          this.revealed = spot.unlocks;
+          clearTimeout(this.revealTimer);
+          this.revealTimer = setTimeout(() => { this.revealed = null; }, 7000);
+        }
         this.game.audio?.sfx('use');
         if (this.hint?.key === `int:${spot.id}`) this.hint = null;
         this.say(spot.lineDone);
@@ -373,6 +386,12 @@ export default {
 /* Warm light over a used interaction spot; screen blending brightens dark areas, fades in once. */
 .glimmer-light { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-glow) 55%, transparent), transparent 70%); mix-blend-mode: screen; animation: glimmer-light-in 1.6s ease-out both; }
 @keyframes glimmer-light-in { from { opacity: 0; } to { opacity: 1; } }
+.glimmer-reveal { animation: glimmer-reveal-kf 1.75s ease-in-out 4 both; }
+@keyframes glimmer-reveal-kf {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 .2em color-mix(in srgb, var(--c-glow) 50%, transparent)); }
+  50% { transform: translateY(-4%); filter: drop-shadow(0 0 1em var(--c-glow)) brightness(1.25); }
+}
+@media (prefers-reduced-motion: reduce) { .glimmer-reveal { animation: none; filter: drop-shadow(0 0 .8em var(--c-glow)); } }
 .glimmer-patch { opacity: 0; transition: opacity .6s ease-out; }
 .glimmer-patch.on { opacity: 1; }
 .glimmer-hint {

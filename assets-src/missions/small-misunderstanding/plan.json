@@ -18,8 +18,8 @@
       "items": [
         {
           "id": "brass-bezel",
-          "en": "Brass bezel",
-          "de": "Messingfassung",
+          "en": "Engraved brass arc",
+          "de": "Gravierter Messingbogen",
           "key": true,
           "look": "a thin brass ring with fine engravings, sitting as one ring of the orrery"
         },
