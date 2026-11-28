@@ -1,7 +1,10 @@
 <template>
   <section class="absolute inset-0 flex" :class="side ? 'flex-row' : 'flex-col'">
     <!-- The scene at its full size (engine/layout.js); the bar sits directly at its bottom or right edge. -->
-    <div class="relative shrink-0 overflow-hidden bg-black" :style="sceneStyle">
+    <!-- Scene column: the picture centred; any leftover space shows a blurred extension instead of black. -->
+    <div class="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-black">
+    <img :src="sceneSmall" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" draggable="false" />
+    <div class="relative shrink-0 overflow-hidden" :style="sceneStyle">
     <!-- The full picture; when the layout crops item-free edges (instead of black margins), it is shifted inside the view. -->
     <div ref="scene" class="glimmer-scene absolute left-0" :style="imageStyle"
       :class="{ 'cursor-crosshair': selectedInv }" role="application" :aria-label="game.ui('game.scene')"
@@ -26,11 +29,12 @@
       </Transition>
     </div>
 
+    </div>
     <!-- Bar: controls · helper · items · inventory (below the scene: one row; beside it: a column that may scroll). -->
     <!-- Side bar on the left (the menu sits where reading starts); only the item list scrolls, the rest stays put. -->
-    <div class="glimmer-bar relative z-10 flex min-h-0 min-w-0 flex-1 overflow-hidden bg-bg"
+    <div class="glimmer-bar relative z-10 flex min-h-0 min-w-0 shrink-0 overflow-hidden bg-bg" :style="barStyle"
       :class="side ? 'order-first flex-col gap-[.9em] border-r border-line p-[.9em]' : 'items-stretch gap-[1em] border-t border-line px-[1em] py-[.6em]'">
-      <div class="flex shrink-0 gap-[.6em]" :class="side ? 'order-first items-center justify-between' : 'order-last flex-col justify-center'">
+      <div class="flex shrink-0 gap-[.6em]" :class="side ? 'order-first flex-col' : 'order-last flex-col justify-center'">
         <div class="flex gap-[.35em]" :class="side ? '' : 'justify-end'">
           <GameButton variant="bar" :label="game.ui('game.menu')" @click="$emit('menu')"><Menu class="h-[1.25em] w-[1.25em]" aria-hidden="true" /></GameButton>
           <GameButton variant="bar" :label="game.ui('game.settings')" @click="$emit('settings')"><Settings class="h-[1.25em] w-[1.25em]" aria-hidden="true" /></GameButton>
@@ -38,8 +42,8 @@
             <component :is="game.fullscreen ? 'Minimize' : 'Maximize'" class="h-[1.25em] w-[1.25em]" aria-hidden="true" />
           </GameButton>
         </div>
-        <div class="grid min-w-0 text-right">
-          <p class="line-clamp-2 text-[.8em] leading-tight text-muted" :class="side ? 'max-w-[10em]' : 'max-w-[9.5em] justify-self-end'" :title="roomName">{{ roomName }}</p>
+        <div class="grid min-w-0" :class="side ? 'text-left' : 'text-right'">
+          <p class="text-[.8em] leading-tight text-muted" :class="side ? '' : 'line-clamp-2 max-w-[9.5em] justify-self-end'" :title="roomName">{{ roomName }}</p>
           <p class="whitespace-nowrap"><span class="font-display text-[1.6em] font-bold leading-none tabular-nums">{{ found.length }}/{{ room.items.length }}</span>
             <span class="ml-[.3em] text-[.8em] text-muted">{{ game.ui('game.found') }}</span></p>
         </div>
@@ -117,6 +121,7 @@ export default {
     layout() { return this.game.layout; },
     side() { return this.layout.mode === 'side'; },
     sceneStyle() { return { width: `${this.layout.sceneW}px`, height: `${this.layout.sceneH}px` }; },
+    barStyle() { return this.side ? { width: `${this.layout.barW}px` } : { height: `${this.layout.barH}px` }; },
     imageStyle() {
       const l = this.layout;
       return { width: `${l.imgW ?? l.sceneW}px`, height: `${l.imgH ?? l.sceneH}px`, top: `${-(l.offsetY ?? 0)}px`, left: `${-(l.offsetX ?? 0)}px` };

@@ -54,7 +54,7 @@
   "game.room.done": "Done",
   "game.room.current": "Up next",
   "game.room.enter": "Enter",
-  "game.menu": "Rooms",
+  "game.menu": "Menu",
   "game.settings": "Settings",
   "game.fullscreen": "Fullscreen",
   "game.fullscreenExit": "Leave fullscreen",
@@ -103,9 +103,12 @@
   "game.settings.pause.long": "Long",
   "game.settings.mute": "Mute everything",
   "game.settings.close": "Close",
-  "game.settings.reset": "Restart this mission",
-  "game.settings.resetConfirm": "Really restart? Your progress in this mission will be lost.",
-  "game.settings.restartRoom": "Restart this room",
   "game.inventoryHere": "Use the {name} on the glowing spot in the picture.",
-  "game.inventoryLater": "You will need the {name} in another room. Keep it for later."
+  "game.inventoryLater": "You will need the {name} in another room. Keep it for later.",
+  "game.restartMission": "Start over",
+  "game.restartMissionConfirm": "Start the whole mission again? Your progress in it is lost.",
+  "game.restartMissionYes": "Yes, start over",
+  "game.cancel": "Cancel",
+  "game.room.replay": "Play again",
+  "game.room.restart": "Restart room"
 }

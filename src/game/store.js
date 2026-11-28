@@ -3,7 +3,7 @@
  * right away; without storage the game still runs (progress is then lost on reload).
  */
 import { reactive } from 'vue';
-import { loadSave, writeSave, emptySave, resetRoom, loadSettings, writeSettings, normalizeSettings } from '../engine/save.js';
+import { loadSave, writeSave, emptySave, resetRoom, replayRoom, loadSettings, writeSettings, normalizeSettings } from '../engine/save.js';
 
 function storage() {
   try { return window.localStorage; } catch { return undefined; }
@@ -29,7 +29,8 @@ export function createStore(missionId) {
       const ids = list(state.save.found, roomId);
       if (ids.includes(item.id)) return;
       ids.push(item.id);
-      if (item.inventory && !state.save.inventory.some((e) => e.id === item.id)) state.save.inventory.push({ room: roomId, id: item.id });
+      const known = state.save.inventory.some((e) => e.id === item.id) || state.save.consumed.some((e) => e.id === item.id);
+      if (item.inventory && !known) state.save.inventory.push({ room: roomId, id: item.id });
       persist();
     },
     /** Use an interaction with the inventory item it needs; the item leaves the inventory. */
@@ -57,6 +58,10 @@ export function createStore(missionId) {
     /** Start one room again (found items, used spots and its mini-game are forgotten). */
     resetRoom(roomId) {
       state.save = resetRoom(state.save, roomId);
+      persist();
+    },
+    replayRoom(roomId) {
+      state.save = replayRoom(state.save, roomId);
       persist();
     },
     reset() {

@@ -1,5 +1,9 @@
 {
   "id": "small-misunderstanding",
+  "slug": {
+    "en": "merely-a-small-misunderstanding",
+    "de": "eigentlich-nur-ein-kleines-missverstaendnis"
+  },
   "order": 1,
   "status": "draft",
   "title": {

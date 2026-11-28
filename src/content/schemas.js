@@ -39,6 +39,8 @@ export const Cutscene = z.object({
 
 export const Mission = z.object({
   id: Id,
+  /** URL segment per language (the German page gets a German address); defaults to the id. */
+  slug: z.object({ en: Id, de: Id }).strict().optional(),
   /** Position in the collection. */
   order: z.number().int().min(1),
   /** draft: in the works, not listed as playable; playable: complete and checked strictly. */

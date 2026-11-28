@@ -54,7 +54,7 @@
   "game.room.done": "Geschafft",
   "game.room.current": "Als Nächstes",
   "game.room.enter": "Betreten",
-  "game.menu": "Räume",
+  "game.menu": "Menü",
   "game.settings": "Einstellungen",
   "game.fullscreen": "Vollbild",
   "game.fullscreenExit": "Vollbild beenden",
@@ -103,9 +103,12 @@
   "game.settings.pause.long": "Lang",
   "game.settings.mute": "Alles stumm",
   "game.settings.close": "Schließen",
-  "game.settings.reset": "Mission neu beginnen",
-  "game.settings.resetConfirm": "Wirklich neu beginnen? Dein Fortschritt in dieser Mission geht verloren.",
-  "game.settings.restartRoom": "Diesen Raum neu starten",
   "game.inventoryHere": "Benutze {name} an der leuchtenden Stelle im Bild.",
-  "game.inventoryLater": "{name} brauchst du in einem anderen Raum. Heb es dir auf."
+  "game.inventoryLater": "{name} brauchst du in einem anderen Raum. Heb es dir auf.",
+  "game.restartMission": "Neu beginnen",
+  "game.restartMissionConfirm": "Die ganze Mission neu beginnen? Dein Fortschritt darin geht verloren.",
+  "game.restartMissionYes": "Ja, neu beginnen",
+  "game.cancel": "Abbrechen",
+  "game.room.replay": "Nochmal spielen",
+  "game.room.restart": "Raum neu starten"
 }

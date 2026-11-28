@@ -1,6 +1,7 @@
 /**
  * Layout of the room screen: the 16:9 scene as large as the window allows, with the item bar directly at
- * one of its edges. The bar goes below the scene, unless the window is so wide that a bar on the side leaves
+ * one of its edges. The stage always fills the window: what the picture cannot cover (items too close to its edge
+ * to crop further) is filled by a blurred extension of the picture in the room screen. The bar goes below the scene, unless the window is so wide that a bar on the side leaves
  * a larger scene. All game sizes are in em of one font size, derived from the scene width.
  */
 
@@ -11,8 +12,6 @@ export const MIN_FONT_PX = 10;
 /** Bar thickness in em (below: height, side: width), and in px on touch screens (two rows of 44 px targets). */
 export const BAR_EM = { bottom: 8, side: 16 };
 export const BAR_TOUCH_PX = { bottom: 124, side: 220 };
-/** Spare room may widen the bar up to this factor before black margins appear. */
-export const BAR_GROW = 1.35;
 
 const fontFor = (sceneW) => Math.max(MIN_FONT_PX, sceneW / EM_PER_SCENE);
 
@@ -71,15 +70,16 @@ export function roomLayout(w, h, { coarse = false, crop = {} } = {}) {
   const fontPx = fontFor(Math.min(sceneW, sceneH * SCENE_RATIO));
   const base = barBase(mode, sceneW, coarse);
   if (mode === 'bottom') {
-    const barH = Math.floor(Math.min(base * BAR_GROW, Math.max(base, h - sceneH)));
-    return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW: sceneW, barH, stageW: sceneW, stageH: sceneH + barH, fontPx };
+    // The bar takes all remaining height, so nothing is left black above or below.
+    const barH = Math.floor(Math.max(base, h - sceneH));
+    return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW: Math.floor(w), barH, stageW: Math.floor(w), stageH: Math.max(Math.floor(h), sceneH + barH), fontPx };
   }
-  const barW = Math.floor(Math.min(base * BAR_GROW, Math.max(base, w - sceneW)));
-  return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW, barH: sceneH, stageW: sceneW + barW, stageH: sceneH, fontPx };
+  const barW = Math.floor(Math.max(base, w - sceneW));
+  return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW, barH: Math.floor(h), stageW: Math.max(Math.floor(w), sceneW + barW), stageH: Math.floor(h), fontPx };
 }
 
-/** The other screens: the largest 16:9 stage in the window. */
+/** The other screens: the whole window. */
 export function stageLayout(w, h) {
-  const stageW = Math.floor(Math.min(w, h * SCENE_RATIO));
-  return { stageW, stageH: Math.floor(stageW / SCENE_RATIO), fontPx: fontFor(stageW) };
+  // Map, cutscenes and mini-games adapt to any shape: they fill the whole window (no black bands).
+  return { stageW: Math.floor(w), stageH: Math.floor(h), fontPx: fontFor(Math.min(w, h * SCENE_RATIO)) };
 }

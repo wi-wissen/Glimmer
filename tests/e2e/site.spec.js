@@ -24,7 +24,7 @@ test('pages load without errors in both languages', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  for (const path of ['/', '/de/', '/how-to-play/', '/so-wird-gespielt/', `/missions/${MISSION}/`, `/missionen/${MISSION}/`]) {
+  for (const path of ['/', '/de/', '/how-to-play/', '/so-wird-gespielt/', '/missions/merely-a-small-misunderstanding/', '/missionen/eigentlich-nur-ein-kleines-missverstaendnis/']) {
     await page.goto(path);
   }
   expect(errors).toEqual([]);

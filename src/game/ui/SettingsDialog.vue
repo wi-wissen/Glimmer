@@ -22,15 +22,7 @@
         <input type="checkbox" class="h-[1.4em] w-[1.4em]" style="accent-color: var(--c-accent)" :checked="settings.muted" @change="set({ muted: $event.target.checked })" />
         {{ game.ui('game.settings.mute') }}
       </label>
-      <div class="flex flex-wrap items-center justify-between gap-[.8em] border-t border-line pt-[1em]">
-        <div class="flex flex-wrap items-center gap-[.6em]">
-          <button v-if="inRoom && !confirmReset" type="button" class="tap btn btn-ghost !py-[.35em] text-[.9em]" @click="$emit('restart-room')">{{ game.ui('game.settings.restartRoom') }}</button>
-          <button v-if="!confirmReset" type="button" class="tap text-[.9em] text-muted underline" @click="confirmReset = true">{{ game.ui('game.settings.reset') }}</button>
-          <template v-else>
-            <span class="max-w-[16em] text-[.85em] text-muted">{{ game.ui('game.settings.resetConfirm') }}</span>
-            <button type="button" class="tap btn btn-ghost !py-[.35em] text-[.9em]" @click="confirmReset = false; $emit('reset')">{{ game.ui('game.settings.reset') }}</button>
-          </template>
-        </div>
+      <div class="flex justify-end border-t border-line pt-[1em]">
         <button type="submit" class="tap btn btn-primary">{{ game.ui('game.settings.close') }}</button>
       </div>
     </form>
@@ -42,15 +34,15 @@
 export default {
   name: 'SettingsDialog',
   inject: ['game'],
-  props: { open: { type: Boolean, default: false }, inRoom: { type: Boolean, default: false } },
-  emits: ['close', 'reset', 'restart-room'],
-  data() { return { channels: ['music', 'voice', 'sfx'], pauses: ['off', 'short', 'normal', 'long'], confirmReset: false }; },
+  props: { open: { type: Boolean, default: false } },
+  emits: ['close'],
+  data() { return { channels: ['music', 'voice', 'sfx'], pauses: ['off', 'short', 'normal', 'long']}; },
   computed: { settings() { return this.game.store?.state.settings ?? null; } },
   watch: {
     open(v) {
       const d = this.$refs.dlg;
       if (!d) return;
-      if (v && !d.open) { this.confirmReset = false; d.showModal(); }
+      if (v && !d.open) { d.showModal(); }
       if (!v && d.open) d.close();
     },
   },

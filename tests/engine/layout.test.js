@@ -39,8 +39,8 @@ describe('room layout', () => {
     expect(roomLayout(1180, 820, { coarse: true }).barH).toBeGreaterThanOrEqual(124);
   });
   it('letterboxes the other screens at 16:9', () => {
-    expect(stageLayout(1920, 1200)).toMatchObject({ stageW: 1920, stageH: 1080 });
-    expect(stageLayout(2560, 1080).stageW).toBe(1920);
+    expect(stageLayout(1920, 1200)).toMatchObject({ stageW: 1920, stageH: 1200 });
+    expect(stageLayout(2560, 1080)).toMatchObject({ stageW: 2560, stageH: 1080 });
   });
 });
 

@@ -19,16 +19,25 @@
       <p class="text-[.85em] font-bold uppercase tracking-[.14em] text-muted">{{ genre }}</p>
       <h1 class="font-display text-[2.6em] font-bold leading-[1.05]">{{ title }}</h1>
       <p class="max-w-[46em] text-[1.05em] text-muted">{{ tagline }}</p>
-      <div class="mt-[.5em] flex gap-[.8em]">
+      <div class="mt-[.5em] flex flex-wrap items-center gap-[.8em]">
         <GameButton variant="primary" class="text-[1.1em]" @click="$emit('start')">{{ game.ui(started ? 'game.continue' : 'game.start') }}</GameButton>
+        <template v-if="started">
+          <GameButton v-if="!confirmRestart" @click="confirmRestart = true"><RotateCcw class="h-[1.1em] w-[1.1em]" aria-hidden="true" />{{ game.ui('game.restartMission') }}</GameButton>
+          <template v-else>
+            <span class="text-[.9em] text-muted">{{ game.ui('game.restartMissionConfirm') }}</span>
+            <GameButton @click="confirmRestart = false; $emit('restart')">{{ game.ui('game.restartMissionYes') }}</GameButton>
+            <GameButton @click="confirmRestart = false">{{ game.ui('game.cancel') }}</GameButton>
+          </template>
+        </template>
       </div>
     </div>
 
     <div class="relative grid content-end gap-[1em] px-[3em] pb-[2.2em]">
       <h2 class="font-display text-[1.2em] font-bold">{{ game.ui('game.map') }}</h2>
       <ol class="grid gap-[1em]" :style="{ gridTemplateColumns: `repeat(${Math.max(3, rooms.length)}, minmax(0, 1fr))` }">
-        <li v-for="(r, i) in rooms" :key="r.id" class="grid overflow-hidden rounded-theme border bg-surface"
-          :class="r.state === 'current' ? 'border-accent shadow-[0_0_1.2em_color-mix(in_srgb,var(--c-accent)_30%,transparent)]' : 'border-line'">
+        <li v-for="(r, i) in rooms" :key="r.id" class="relative grid overflow-hidden rounded-theme border bg-surface transition"
+          :class="[r.state === 'current' ? 'border-accent shadow-[0_0_1.2em_color-mix(in_srgb,var(--c-accent)_30%,transparent)]' : 'border-line',
+                   r.state !== 'locked' ? 'cursor-pointer hover:-translate-y-[2px] hover:border-accent' : '']">
           <div class="relative aspect-video">
             <div class="absolute inset-0 bg-raised"></div>
             <img :src="r.thumb" alt="" class="relative h-full w-full object-cover" :class="{ 'opacity-30 grayscale': r.state === 'locked' }" draggable="false" @error="hide" />
@@ -38,6 +47,11 @@
             <p class="text-[.8em] tabular-nums text-muted">{{ game.ui('game.roomOf', { n: i + 1, total: rooms.length }) }}</p>
             <h3 class="font-display text-[1.05em] font-bold leading-tight">{{ r.name }}</h3>
             <p class="text-[.85em]" :class="r.state === 'current' ? 'text-accent' : 'text-muted'">{{ game.ui('game.room.' + r.state) }}</p>
+            <!-- Whole card is the button: done rooms can be played again, the current one continues. -->
+            <button v-if="r.state !== 'locked'" type="button" class="tap absolute inset-0 rounded-theme" :aria-label="`${r.name}: ${game.ui(r.state === 'done' ? 'game.room.replay' : 'game.continue')}`"
+              @click="r.state === 'done' ? $emit('replay', i) : $emit('start')"></button>
+            <span v-if="r.state === 'done'" class="inline-flex items-center gap-[.3em] text-[.85em] font-bold text-accent"><RotateCcw class="h-[1em] w-[1em]" aria-hidden="true" />{{ game.ui('game.room.replay') }}</span>
+            <button v-if="r.state === 'current' && r.found > 0" type="button" class="tap relative z-10 justify-self-start text-[.85em] text-muted underline" @click.stop="$emit('replay', i)">{{ game.ui('game.room.restart') }}</button>
           </div>
         </li>
       </ol>
@@ -47,15 +61,16 @@
 
 <script>
 import { isRoomFinished, isRoomUnlocked, foundCount } from '../../engine/progress.js';
-import { Settings, Maximize, Minimize } from 'lucide-vue-next';
+import { Settings, Maximize, Minimize, RotateCcw } from 'lucide-vue-next';
 import GameButton from '../ui/GameButton.vue';
 
 /** Mission start screen: title, rooms in order (locked until the previous one is done), start/continue. */
 export default {
   name: 'MissionMap',
-  components: { GameButton, Settings, Maximize, Minimize },
+  components: { GameButton, Settings, Maximize, Minimize, RotateCcw },
   inject: ['game'],
-  emits: ['start', 'settings'],
+  emits: ['start', 'settings', 'replay', 'restart'],
+  data() { return { confirmRestart: false }; },
   methods: {
     /** Missing images (content still in the works) disappear instead of showing a broken icon. */
     hide(e) { e.target.style.visibility = 'hidden'; },
@@ -74,6 +89,7 @@ export default {
         name: this.game.roomName(id),
         thumb: this.game.asset(`rooms/${id}/thumb.webp`),
         state: isRoomFinished(this.save, i) ? 'done' : isRoomUnlocked(this.save, i) ? 'current' : 'locked',
+        found: (this.save.found[id] ?? []).length,
       }));
     },
   },

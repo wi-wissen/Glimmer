@@ -42,6 +42,15 @@ export function resetRoom(save, roomId) {
   };
 }
 
+/**
+ * Play a room again: only its found items and its mini-game are forgotten. Used spots, inventory and progress
+ * stay, so a finished room can be replayed without breaking the rooms after it.
+ */
+export function replayRoom(save, roomId) {
+  const found = { ...save.found }; delete found[roomId];
+  return { ...save, found, minigames: save.minigames.filter((r) => r !== roomId) };
+}
+
 export function migrate(data, missionId) {
   if (!data || typeof data !== 'object' || data.missionId !== missionId || !Number.isInteger(data.version)) {
     return emptySave(missionId);

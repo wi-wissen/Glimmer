@@ -13,7 +13,7 @@ export function saveAt(room, extra = {}) {
 export async function openRoom(page, save, lang = 'de') {
   await page.goto(lang === 'de' ? '/de/' : '/');
   await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [`glimmer:save:${MISSION}`, save]);
-  await page.goto(lang === 'de' ? `/spielen/${MISSION}/` : `/play/${MISSION}/`);
+  await page.goto(lang === 'de' ? '/spielen/eigentlich-nur-ein-kleines-missverstaendnis/' : '/play/merely-a-small-misunderstanding/');
   await page.getByRole('button', { name: lang === 'de' ? /Weiterspielen|Los geht/ : /Continue|Let's go/ }).first().click();
   await page.locator('.glimmer-scene').waitFor();
   await page.waitForTimeout(400);

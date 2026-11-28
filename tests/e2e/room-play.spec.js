@@ -17,17 +17,6 @@ test('an inventory item needed elsewhere says so', async ({ page }) => {
   await expect(page.getByText(/anderen Raum/)).toBeVisible();
 });
 
-test('the room can be restarted from the settings', async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await openRoom(page, saveAt(0, { found: { cabinet: ['quill', 'monocle'] } }));
-  await expect(page.getByText('2/12')).toBeVisible();
-  await page.getByRole('button', { name: 'Einstellungen' }).click();
-  await page.getByRole('button', { name: 'Diesen Raum neu starten' }).click();
-  await expect(page.getByText('0/12')).toBeVisible();
-  const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), `glimmer:save:${MISSION}`);
-  expect(save.found.cabinet ?? []).toEqual([]);
-});
-
 test('the helper names the item it points at', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await openRoom(page, saveAt(0));

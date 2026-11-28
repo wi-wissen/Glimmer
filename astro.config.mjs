@@ -3,7 +3,11 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
-import { LANGS, localizedPath, routeOf } from './src/i18n/routes.js';
+import fs from 'node:fs';
+import { LANGS, localizedPath, routeOf, registerMissions } from './src/i18n/routes.js';
+
+// The config runs outside Vite: register the mission slugs for the sitemap by reading the manifests.
+registerMissions(fs.readdirSync('./public/missions').map((d) => JSON.parse(fs.readFileSync(`./public/missions/${d}/mission.json`, 'utf8'))));
 
 const SITE = 'https://playglimmer.de';
 

@@ -12,7 +12,7 @@
         </div>
       </div>
       <template v-else>
-        <MissionMap v-if="screen === 'map'" @start="start" @settings="settingsOpen = true" />
+        <MissionMap v-if="screen === 'map'" @start="start" @replay="replay" @restart="resetMission" @settings="settingsOpen = true" />
         <Cutscene v-else-if="screen === 'cutscene' && scene" :key="scene.key" :cutscene="scene.data" @done="onSceneDone" />
         <Room v-else-if="screen === 'room' && room" :key="room.id + '-' + (roomKey ?? 0)" :room="room" :index="roomIndex"
           @complete="continueRoom" @menu="screen = 'map'" @settings="settingsOpen = true" />
@@ -22,7 +22,7 @@
           <svg class="spark glimmer-pulse text-accent"><use href="#spark" /></svg>
         </div>
       </template>
-      <SettingsDialog :open="settingsOpen" :in-room="screen === 'room'" @close="settingsOpen = false" @reset="resetMission" @restart-room="restartRoom" />
+      <SettingsDialog :open="settingsOpen" @close="settingsOpen = false" />
     </div>
   </div>
 </template>
@@ -62,7 +62,7 @@ export default {
   props: { missionId: { type: String, required: true }, lang: { type: String, required: true } },
   data() {
     return {
-      status: 'loading', roomKey: 0, mission: null, text: null, store: null, audio: null,
+      status: 'loading', roomKey: 0, replaying: false, mission: null, text: null, store: null, audio: null,
       screen: 'map', scene: null, sceneCount: 0, room: null, roomIndex: 0, settingsOpen: false, narrow: false,
       win: { w: 1280, h: 720, coarse: false }, fullscreen: false,
       fullscreenAvailable: false,
@@ -180,6 +180,7 @@ export default {
 
     // ---- Flow ----
     start() {
+      this.replaying = false;
       const s = missionStep(this.store.state.save, this.mission);
       if (s.step === 'intro') this.playScene(this.mission.intro, () => this.enterRoom(currentRoomIndex(this.store.state.save, this.mission) ?? 0));
       else if (s.step === 'outro') this.screen = 'epilogue';
@@ -208,6 +209,7 @@ export default {
       else if (step === 'leave') this.playScene(r.leave, () => this.continueRoom());
       else {
         s.finishRoom(this.roomIndex);
+        if (this.replaying) { this.replaying = false; this.screen = 'map'; return; }
         const next = afterRoom(this.mission, this.roomIndex);
         if (next.step === 'room') this.enterRoom(next.index);
         else this.playOutro();
@@ -235,6 +237,14 @@ export default {
       const hidden = document.visibilityState === 'hidden';
       this.audio?.hold('hidden', hidden);
       if (hidden) this.audio?.stopVoice();
+    },
+    /** Play room `index` again (a finished room from the map, or the current room from the start). */
+    replay(index) {
+      const id = this.mission.rooms[index];
+      const finished = index < this.store.state.save.room;
+      if (finished) this.store.replayRoom(id); else this.store.resetRoom(id);
+      this.replaying = finished;
+      this.enterRoom(index);
     },
     restartRoom() {
       if (!this.room) return;
