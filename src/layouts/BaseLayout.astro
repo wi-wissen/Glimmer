@@ -35,6 +35,8 @@ const fullTitle = title ? `${title} · Glimmer` : `Glimmer · ${t(lang, 'site.ta
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#2B2128" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline src="/registerSW.js" defer></script>
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-bg text-ink font-body antialiased">

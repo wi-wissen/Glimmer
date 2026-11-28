@@ -33,13 +33,22 @@ export default defineConfig({
       },
       generateSW: {
         navigateFallback: null,
-        globPatterns: ['**/*.{html,js,css,woff2,svg}'],
-        // Mission assets are cached on first use, so a mission plays offline once loaded.
-        runtimeCaching: [{
-          urlPattern: /\/missions\/.*\.(?:webp|png|mp3|json)$/,
-          handler: 'CacheFirst',
-          options: { cacheName: 'mission-assets', expiration: { maxEntries: 3000 } },
-        }],
+        // Only hashed build files are precached; pages and mission data must never be served stale.
+        globPatterns: ['**/*.{js,css,woff2}'],
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+        runtimeCaching: [
+          // Pages: always fresh from the network, the cached copy only when offline.
+          { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst',
+            options: { cacheName: 'pages', networkTimeoutSeconds: 4 } },
+          // Mission data (manifest, texts, rooms, subtitles): fresh when online, cached for offline play.
+          { urlPattern: /\/missions\/.*\.json$/, handler: 'NetworkFirst',
+            options: { cacheName: 'mission-data', networkTimeoutSeconds: 4 } },
+          // Images and audio: instant from cache, refreshed in the background.
+          { urlPattern: /\.(?:webp|png|svg|mp3)$/, handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'media', expiration: { maxEntries: 3000 } } },
+        ],
       },
     }),
   ],
