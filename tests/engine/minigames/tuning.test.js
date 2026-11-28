@@ -16,7 +16,30 @@ describe('tuning', () => {
   });
   it('maps closeness to 0…1', () => {
     expect(closeness(target, target)).toBe(1);
-    expect(closeness({ ...target, pitch: 1 }, target)).toBe(0);
+    expect(closeness({ pitch: 1, warmth: 1, volume: 0 }, target)).toBe(0);
+  });
+  it('raises the meter for every slider moved towards its target, not only the worst one', () => {
+    const off = { pitch: 0.9, warmth: 0.6, volume: 0.8 };
+    expect(closeness({ ...off, warmth: 0.4 }, target)).toBeGreaterThan(closeness(off, target));
+  });
+  it('makes every slider visible: a step beyond the tolerance changes the curve clearly', () => {
+    const gap = (a, b) => Math.max(...waveform(a).map((p, i) => Math.abs(p.y - waveform(b)[i].y)));
+    for (const t of [{ pitch: 0.2, warmth: 0.2, volume: 0.3 }, target, { pitch: 0.8, warmth: 0.8, volume: 0.6 }]) {
+      for (const p of ['pitch', 'warmth', 'volume']) {
+        const step = { ...t, [p]: t[p] + DEFAULTS.tolerance + 0.02 };
+        // Relative to the curve's height, as the player sees it.
+        expect(gap(t, step) / (0.15 + 0.85 * t.volume), p).toBeGreaterThan(0.04);
+      }
+    }
+  });
+  it('counts curves that look the same as solved', () => {
+    const gap = (a, b) => Math.max(...waveform(a).map((p, i) => Math.abs(p.y - waveform(b)[i].y)));
+    const r = rng(7);
+    for (let k = 0; k < 400; k++) {
+      const t = { pitch: 0.15 + r() * 0.7, warmth: 0.15 + r() * 0.7, volume: 0.15 + r() * 0.7 };
+      const p = { pitch: t.pitch + (r() - 0.5) * 0.3, warmth: t.warmth + (r() - 0.5) * 0.3, volume: t.volume + (r() - 0.5) * 0.3 };
+      if (gap(p, t) < 0.04) expect(isTuned(p, t)).toBe(true);
+    }
   });
   it('fills an empty config and never starts tuned', () => {
     for (let s = 1; s < 50; s++) {

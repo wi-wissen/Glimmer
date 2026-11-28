@@ -21,9 +21,13 @@ export function isTuned(params, target, tolerance = DEFAULTS.tolerance) {
   return distance(params, target) <= tolerance + 1e-9;
 }
 
-/** 0…1 for a match meter: 1 = on target, 0 = half the slider range away or more. */
+/**
+ * 0…1 for a match meter: 1 = on target, 0 = all sliders half the range away or more. It uses the mean distance,
+ * so moving any slider towards its target raises the meter (not only the one furthest off).
+ */
 export function closeness(params, target) {
-  return clamp01(1 - distance(params, target) / 0.5);
+  const mean = PARAMS.reduce((sum, p) => sum + Math.min(0.5, Math.abs((params[p] ?? 0) - (target[p] ?? 0))), 0) / PARAMS.length;
+  return clamp01(1 - mean / 0.5);
 }
 
 /**
@@ -49,19 +53,20 @@ export function normalizeConfig(config = {}, rand = Math.random) {
 
 /**
  * Sample the waveform at n points over x = 0…1 → y in −1…1.
- * pitch: 1…5 cycles; warmth: 0 = harsh (odd harmonics), 1 = pure sine; volume: amplitude 0.15…1.
+ * pitch: 1…5 cycles; warmth: blends from an almost square wave (0, flat tops) to a pure sine (1), linearly so
+ * every step is visible;
+ * volume: amplitude 0.15…1.
  */
 export function waveform(params, n = 160) {
   const cycles = 1 + 4 * clamp01(params.pitch ?? 0);
   const harsh = 1 - clamp01(params.warmth ?? 0);
   const amp = 0.15 + 0.85 * clamp01(params.volume ?? 0);
-  const norm = 1 + harsh * (1 / 3 + 1 / 5);
   const out = [];
   for (let i = 0; i < n; i++) {
     const x = i / (n - 1);
     const th = 2 * Math.PI * cycles * x;
-    const y = (Math.sin(th) + harsh * (Math.sin(3 * th) / 3 + Math.sin(5 * th) / 5)) / norm;
-    out.push({ x, y: amp * y });
+    const sine = Math.sin(th), square = Math.tanh(8 * sine) / Math.tanh(8);
+    out.push({ x, y: amp * ((1 - harsh) * sine + harsh * square) });
   }
   return out;
 }

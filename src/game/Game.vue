@@ -123,6 +123,7 @@ export default {
       this.store = createStore(this.missionId);
       this.audio = createAudioPlayer({ base: this.base, tracks: mission.music?.tracks ?? [], getSettings: () => this.store.state.settings });
       this.status = 'ready';
+      this.preloadScenes();
     } catch (e) {
       console.error(e);
       this.status = 'error';
@@ -138,6 +139,13 @@ export default {
     this.audio?.destroy();
   },
   methods: {
+    /** Cutscene backgrounds load in the background, so a scene never starts on an empty backdrop. */
+    preloadScenes() {
+      const load = () => {
+        for (const c of Object.values(this.mission.cutscenes ?? {})) { const img = new Image(); img.src = this.asset(c.background); }
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1000);
+    },
     ui(key, vars) { return t(this.lang, key, vars); },
     asset(path) { return `${this.base}${path}`; },
     line(id) { return this.text?.lines?.[id] ?? null; },

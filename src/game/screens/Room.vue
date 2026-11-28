@@ -48,10 +48,10 @@
             <span class="ml-[.3em] text-[.8em] text-muted">{{ game.ui('game.found') }}</span></p>
         </div>
       </div>
-      <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[17em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
+      <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[18em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
         :bark="bark" :target="hintTargetText" :charge="charge" @ask="askHint" />
       <ItemList ref="list" :class="side ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : 'min-w-0 flex-1 overflow-x-auto'" :column="side" :items="listItems" :selected="selectedItem" :hinted="hintedItem" @select="selectedItem = $event" />
-      <Inventory v-if="inventory.length" class="shrink-0" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
+      <Inventory v-if="inventory.length" class="shrink-0" :column="side" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
     </div>
   </section>
 </template>
@@ -242,6 +242,7 @@ export default {
       if (outcome === 'use') {
         this.store.useInteraction(this.room.id, spot);
         this.selectedInv = null;
+        this.showToast('', 0);
         this.game.audio?.sfx('use');
         if (this.hint?.key === `int:${spot.id}`) this.hint = null;
         this.say(spot.lineDone);

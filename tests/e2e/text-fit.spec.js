@@ -1,5 +1,6 @@
+import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { openRoom, saveAt } from './helpers.js';
+import { openRoom, saveAt, inside } from './helpers.js';
 
 const SIZES = [[1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2000, 1220], [2560, 1440], [2560, 1080], [1920, 950], [3440, 1440], [1180, 820], [1024, 768]];
 
@@ -15,12 +16,13 @@ async function clippedTexts(page, selector) {
       if (!text) continue;
       const el = n.parentElement;
       if (!el.offsetParent || getComputedStyle(el).visibility === 'hidden') continue;
-      if (scroller && scroller.contains(el) && !scroller.closest('.glimmer-bar ul + *')) { /* list items: checked below for clamping only */ }
+      // Items of a scrolling list may be scrolled out of view; they are only checked for being cut or clamped.
+      const scrolled = scroller && scroller.contains(el) && (scroller.scrollHeight > scroller.clientHeight + 1 || scroller.scrollWidth > scroller.clientWidth + 1);
       const r = document.createRange();
       r.selectNodeContents(n);
       for (const rect of r.getClientRects()) {
         const out = rect.left < box.left - 1 || rect.right > box.right + 1 || rect.top < box.top - 1 || rect.bottom > box.bottom + 1;
-        if (out) { bad.push(text); break; }
+        if (out && !scrolled) { bad.push(text); break; }
       }
       const cs = getComputedStyle(el);
       if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== 'visible') bad.push(`${text} (cut)`);
@@ -31,12 +33,43 @@ async function clippedTexts(page, selector) {
   });
 }
 
+const helperLines = (lang) => {
+  const h = JSON.parse(fs.readFileSync(`public/missions/small-misunderstanding/text/${lang}.json`, 'utf8')).helper;
+  return [...h.idle, ...h.hint.flat(), ...h.found].sort((a, b) => b.length - a.length)[0];
+};
+const LONGEST_BARK = { de: helperLines('de'), en: helperLines('en') };
+
+/** The fullest bar of the mission: three inventory items carried, and a hint for the longest names. */
+const FULL = saveAt(3, {
+  inventory: [{ room: 'cabinet', id: 'tuning-fork' }, { room: 'arboretum', id: 'lantern-bloom' }, { room: 'workshop', id: 'door-shim' }],
+  consumed: [{ room: 'cabinet', id: 'lodestone', by: 'arboretum' }],
+  used: { arboretum: ['floating-cluster'] },
+});
+
 for (const [w, h] of SIZES) {
-  test(`no cut-off text in the room bar at ${w}x${h}`, async ({ page }) => {
-    await page.setViewportSize({ width: w, height: h });
-    await openRoom(page, saveAt(1, { found: { arboretum: ['garden-gnome'] } }));
-    expect(await clippedTexts(page, '.glimmer-bar')).toEqual([]);
-  });
+  for (const lang of ['de', 'en']) {
+    test(`no cut-off text in the room bar at ${w}x${h} (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await openRoom(page, saveAt(0, { found: { cabinet: ['quill'] } }), lang);
+      expect(await clippedTexts(page, '.glimmer-bar')).toEqual([]);
+      // With a hint the helper names the item it looks for.
+      await page.locator('.glimmer-charge').click();
+      await page.waitForTimeout(150);
+      // Barks are picked at random: measure with the longest one.
+      await page.locator('[data-bark]').evaluate((el, t) => { el.textContent = t; }, LONGEST_BARK[lang]);
+      expect(await clippedTexts(page, '.glimmer-bar')).toEqual([]);
+      // A full inventory: every slot and label inside the bar and clickable.
+      await openRoom(page, FULL, lang);
+      expect(await clippedTexts(page, '.glimmer-bar')).toEqual([]);
+      const bar = await page.locator('.glimmer-bar').boundingBox();
+      for (const slot of await page.locator('.glimmer-bar li button[aria-pressed]').filter({ has: page.locator('img') }).all()) {
+        const b = await slot.boundingBox();
+        expect(inside(bar, b)).toBe(true);
+        const hit = await slot.evaluate((el) => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); });
+        expect(hit).toBe(true);
+      }
+    });
+  }
 }
 
 test('no cut-off text on the mission map', async ({ page }) => {

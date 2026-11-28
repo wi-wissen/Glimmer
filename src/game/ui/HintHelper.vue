@@ -8,12 +8,14 @@
     </button>
     <div class="grid min-w-0 content-center gap-[.25em]">
       <!-- With a hint, "Pip is looking for: …" takes the place of the plain name. -->
-      <p v-if="target" class="font-display font-bold leading-tight text-accent" aria-live="polite">{{ target }}</p>
+      <p v-if="target && !vertical" class="break-words font-display font-bold leading-tight text-accent hyphens-auto" :lang="game.lang" aria-live="polite">{{ target }}</p>
       <p v-else class="font-display font-bold leading-none text-accent">{{ name }}</p>
-      <p v-if="!vertical" class="glimmer-bark text-[.8em] leading-snug text-muted" aria-live="polite">{{ bark }}</p>
+      <p v-if="!vertical" data-bark class="glimmer-bark text-[.8em] leading-snug text-muted" aria-live="polite">{{ bark }}</p>
     </div>
     <!-- Beside the scene the bark gets the full width under the avatar. -->
-    <p v-if="vertical" class="col-span-2 text-[.85em] leading-snug text-muted" aria-live="polite">{{ bark }}</p>
+    <!-- Beside the scene the column next to the avatar is narrow: what the hint points at gets its own line. -->
+    <p v-if="vertical && target" class="col-span-2 font-display font-bold leading-tight text-accent hyphens-auto" :lang="game.lang" aria-live="polite">{{ target }}</p>
+    <p v-if="vertical" data-bark class="col-span-2 text-[.85em] leading-snug text-muted" aria-live="polite">{{ bark }}</p>
   </div>
 </template>
 
