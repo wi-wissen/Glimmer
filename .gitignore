@@ -7,3 +7,6 @@ coverage/
 __pycache__/
 # Raw generation output (drafts, rejected attempts) stays out of the repo
 assets-src/**/raw/
+
+# Local screenshots never belong in the repo root
+/*.png
