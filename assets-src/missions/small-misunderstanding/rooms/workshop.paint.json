@@ -1,0 +1,179 @@
+{
+  "passes": [
+    {
+      "input": "full2.png",
+      "output": "empty1.png",
+      "items": [
+        "door-shim",
+        "spirit-level",
+        "tiny-top-hat",
+        "sorry-card",
+        "coil-spring",
+        "magnifying-visor",
+        "oil-can",
+        "chipped-teacup",
+        "spanner",
+        "measuring-tape",
+        "soldering-iron",
+        "blueprint-roll"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a small wooden wedge; a spirit level with a green bubble; a doll-sized black top hat; a small folded greeting card with a heart on it; a shiny metal coil spring; a headband visor with flip-down lenses; a small oil can with a long spout; one teacup with a visible chip among identical cups; a steel spanner; a yellow retractable measuring tape; a soldering iron in its stand; a rolled-up blue blueprint.  If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty1.png",
+      "output": "empty2.png",
+      "items": [
+        "sorry-card",
+        "chipped-teacup",
+        "measuring-tape",
+        "coil-spring"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a small folded greeting card with a heart on it; a shiny metal coil spring; one teacup with a visible chip among identical cups; a yellow retractable measuring tape. The greeting card with the heart stands on the right workbench. The chipped teacup is the cup with a broken rim on the upper left shelf; remove only that one cup, leave an empty spot on the shelf. The measuring tape lies on the lower right shelf. The coil spring is the dark spring under the right workbench. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "full2.png",
+      "output": "split-spanner.png",
+      "items": [
+        "spanner"
+      ],
+      "prompt": "local split (no model call): pass-1 region 21 restricted to the desk spanner (duplicate), composited from empty1"
+    },
+    {
+      "input": "split-spanner.png",
+      "output": "split-solder.png",
+      "items": [
+        "soldering-iron"
+      ],
+      "prompt": "local split (no model call): soldering iron only (pass-1 region 21 without the desk spanner), on top of the spanner-free image, composited from empty1"
+    },
+    {
+      "input": "full2.png",
+      "output": "split-card.png",
+      "items": [
+        "sorry-card"
+      ],
+      "prompt": "local split (no model call): card only from empty2, so its patch keeps the neighbouring top hat"
+    },
+    {
+      "input": "full2.png",
+      "output": "split-level.png",
+      "items": [
+        "spirit-level"
+      ],
+      "prompt": "local split (no model call): spirit level only from empty1, so its patch keeps the paint tin next to it"
+    },
+    {
+      "input": "full2.png",
+      "output": "split-dups.png",
+      "items": [],
+      "prompt": "local split (no model call): duplicates (upper tape with set square, crate blueprints, floor visor) from empty1 with a lower threshold, for scrubbing"
+    }
+  ],
+  "cost": 0.2255565,
+  "assign": {
+    "door-shim": [
+      [
+        1,
+        40
+      ]
+    ],
+    "spirit-level": [
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "tiny-top-hat": [
+      [
+        1,
+        27
+      ]
+    ],
+    "sorry-card": [
+      [
+        5,
+        1
+      ]
+    ],
+    "coil-spring": [
+      [
+        1,
+        37
+      ]
+    ],
+    "magnifying-visor": [
+      [
+        1,
+        22
+      ]
+    ],
+    "oil-can": [
+      [
+        1,
+        38
+      ]
+    ],
+    "chipped-teacup": [
+      [
+        2,
+        1
+      ]
+    ],
+    "spanner": [
+      [
+        1,
+        47
+      ]
+    ],
+    "measuring-tape": [
+      [
+        2,
+        21
+      ]
+    ],
+    "soldering-iron": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "blueprint-roll": [
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "scrub": [
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "full": "full2.png",
+  "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, warm cinematic lighting, high detail. No people, no text, no letters, no labels, no numbers anywhere. Wide 16:9. Low angle from floor level into a busy workshop: workbenches, pegboards full of tools, a big rounded fabricator machine with a closed tray in the centre, cables, a shelf with a hundred identical teacups. Cool steel blue and slate with warm orange accents from glowing conduits. Light: bright work lamps and glowing orange energy conduits. Deliberately not: windows, plants, brass display cases. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room, each exactly once: a small wooden wedge; a spirit level with a green bubble; a doll-sized black top hat; a small folded greeting card with a heart on it; a shiny metal coil spring; a headband visor with flip-down lenses; a small oil can with a long spout; one teacup with a visible chip among identical cups; a steel spanner; a yellow retractable measuring tape; a soldering iron in its stand; a rolled-up blue blueprint. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture. Spread them over the whole picture, each fully visible, none overlapping another. The room is densely cluttered with many other small decorative objects so these do not stand out. Overall style: cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. Camera very low, just above the floor, looking slightly upward. The dominant palette is cool steel blue and slate, not warm. The rounded fabricator in the centre is shut: its tray is closed flush into the machine, nothing open. The chipped teacup stands in a row on the shelf among the hundred identical white teacups and looks just like them except for one small chip in its rim. Keep each listed object small, about the size of a hand or smaller (the top hat and greeting card are tiny, doll-sized). There is only one spanner, one spirit level, one coil spring and one oil can in the whole picture; the pegboards hold other tools like screwdrivers, pliers, hammers and clamps. Absolutely no numbers, labels, markers, captions or text anywhere in the image."
+}
