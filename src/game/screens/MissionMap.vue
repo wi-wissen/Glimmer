@@ -48,10 +48,10 @@
             <h3 class="font-display text-[1.05em] font-bold leading-tight">{{ r.name }}</h3>
             <p class="text-[.85em]" :class="r.state === 'current' ? 'text-accent' : 'text-muted'">{{ game.ui('game.room.' + r.state) }}</p>
             <!-- Whole card is the button: done rooms can be played again, the current one continues. -->
-            <button v-if="r.state !== 'locked'" type="button" class="tap absolute inset-0 rounded-theme" :aria-label="`${r.name}: ${game.ui(r.state === 'done' ? 'game.room.replay' : 'game.continue')}`"
+            <button v-if="r.state !== 'locked'" type="button" class="tap absolute inset-0 rounded-theme" :aria-label="`${r.name}: ${game.ui(r.state === 'done' ? 'game.room.replay' : started ? 'game.continue' : 'game.start')}`"
               @click="r.state === 'done' ? $emit('replay', i) : $emit('start')"></button>
             <span v-if="r.state === 'done'" class="inline-flex items-center gap-[.3em] text-[.85em] font-bold text-accent"><RotateCcw class="h-[1em] w-[1em]" aria-hidden="true" />{{ game.ui('game.room.replay') }}</span>
-            <button v-if="r.state === 'current' && r.found > 0" type="button" class="tap relative z-10 justify-self-start text-[.85em] text-muted underline" @click.stop="$emit('replay', i)">{{ game.ui('game.room.restart') }}</button>
+            <GameButton v-if="r.state === 'current' && r.found > 0" class="relative z-10 justify-self-start !py-[.3em] text-[.85em]" @click.stop="$emit('replay', i)"><RotateCcw class="h-[1em] w-[1em]" aria-hidden="true" />{{ game.ui('game.room.restart') }}</GameButton>
           </div>
         </li>
       </ol>

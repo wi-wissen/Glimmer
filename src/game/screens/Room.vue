@@ -22,8 +22,8 @@
     </div>
       <Toast :message="toast" />
       <Transition name="glimmer-fade">
-        <div v-if="bubble" class="absolute inset-x-[10%] bottom-[1em] z-20 rounded-theme border border-line bg-bg/92 px-[1.4em] py-[1em] shadow-xl backdrop-blur-sm"
-          @click.stop="closeBubble">
+        <!-- Click-through: the bubble never blocks items underneath; it closes by itself. -->
+        <div v-if="bubble" class="pointer-events-none absolute inset-x-[10%] bottom-[1em] z-20 rounded-theme border border-line bg-bg/85 px-[1.4em] py-[1em] shadow-xl backdrop-blur-sm">
           <Subtitles :speaker="bubble.speaker" :cues="bubble.cues" :active="bubble.active" size="text-[1.15em]" />
         </div>
       </Transition>
@@ -48,7 +48,7 @@
             <span class="ml-[.3em] text-[.8em] text-muted">{{ game.ui('game.found') }}</span></p>
         </div>
       </div>
-      <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[22em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
+      <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[17em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
         :bark="bark" :target="hintTargetText" :charge="charge" @ask="askHint" />
       <ItemList ref="list" :class="side ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : 'min-w-0 flex-1 overflow-x-auto'" :column="side" :items="listItems" :selected="selectedItem" :hinted="hintedItem" @select="selectedItem = $event" />
       <Inventory v-if="inventory.length" class="shrink-0" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
@@ -59,7 +59,7 @@
 <script>
 import { findHit, maskHit } from '../../engine/hitTest.js';
 import { hintCircle, hintTarget, helperCharge, DEFAULT_COOLDOWN_MS } from '../../engine/hints.js';
-import { collectableItems, isCollectable, lockingInteraction, openInteractions, interactionOutcome, allItemsFound } from '../../engine/progress.js';
+import { collectableItems, isCollectable, lockingInteraction, openInteractions, interactionOutcome, roomComplete } from '../../engine/progress.js';
 import { wordCues } from '../../engine/subtitles.js';
 import { speakLine } from '../speech.js';
 import { Menu, Settings, Maximize, Minimize } from 'lucide-vue-next';
@@ -245,6 +245,7 @@ export default {
         this.game.audio?.sfx('use');
         if (this.hint?.key === `int:${spot.id}`) this.hint = null;
         this.say(spot.lineDone);
+        this.checkComplete();
       } else {
         this.say(outcome === 'done' ? spot.lineDone : spot.lineWithout);
       }
@@ -352,7 +353,7 @@ export default {
     },
 
     checkComplete() {
-      if (this.completing || !allItemsFound(this.room, this.found)) return;
+      if (this.completing || !roomComplete(this.room, this.found, this.used)) return;
       this.completing = true;
       this.hint = null;
       this.completeTimer = setTimeout(() => {

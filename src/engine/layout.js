@@ -8,7 +8,7 @@
 export const SCENE_RATIO = 16 / 9;
 /** Scene width in em: the font size is sceneWidth / EM_PER_SCENE. */
 export const EM_PER_SCENE = 82;
-export const MIN_FONT_PX = 10;
+export const MIN_FONT_PX = 15;
 /** Bar thickness in em (below: height, side: width), and in px on touch screens (two rows of 44 px targets). */
 export const BAR_EM = { bottom: 8, side: 12 };
 export const BAR_TOUCH_PX = { bottom: 124, side: 220 };

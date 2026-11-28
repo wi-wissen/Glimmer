@@ -2,14 +2,14 @@
   <ul class="grid min-w-0 gap-x-[.45em] gap-y-[.35em]" :class="column ? 'content-start' : 'content-center'" :style="{ gridTemplateColumns: column ? 'repeat(auto-fill, minmax(9.5em, 1fr))' : `repeat(${columns}, minmax(0, 1fr))` }" :aria-label="game.ui('game.items')">
     <li v-for="it in items" :key="it.id" class="min-w-0">
       <button type="button" :ref="(el) => setRef(it.id, el)"
-        class="tap flex h-[2.6em] w-full min-w-0 items-center gap-[.35em] rounded-theme border px-[.45em] text-left text-[.82em] leading-[1.1] transition-colors"
+        class="tap flex min-h-[2.6em] w-full min-w-0 items-center gap-[.35em] rounded-theme border px-[.45em] text-left text-[.82em] leading-[1.1] transition-colors"
         :class="it.found ? 'border-accent/40 bg-surface/60 text-ink/80' : hinted === it.id ? 'glimmer-hinted border-accent bg-raised' : selected === it.id ? 'border-accent bg-raised' : 'border-line bg-surface hover:border-accent/60'"
         :aria-pressed="!it.found ? String(selected === it.id) : null" :disabled="it.found"
         :aria-label="game.ui(it.found ? 'game.itemFound' : 'game.itemSelect', { name: it.name })" :title="it.name"
         @click="$emit('select', selected === it.id ? null : it.id)">
         <img v-if="it.found" :src="it.icon" alt="" class="h-[1.7em] w-[1.7em] shrink-0 object-contain" draggable="false" />
         <svg v-else-if="it.key" class="spark h-[.8em] w-[.8em] shrink-0 text-glow" aria-hidden="true"><use href="#spark" /></svg>
-        <span class="line-clamp-2 min-w-0 break-words hyphens-auto" :lang="game.lang" :class="{ 'line-through decoration-accent/70 decoration-2': it.found }">{{ it.name }}</span>
+        <span class="line-clamp-3 min-w-0 break-words hyphens-auto" :lang="game.lang" :class="{ 'line-through decoration-accent/70 decoration-2': it.found }">{{ it.name }}</span>
       </button>
     </li>
   </ul>

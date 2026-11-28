@@ -1,0 +1,102 @@
+{
+  "full": "full1.png",
+  "cost": 0.29,
+  "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene. Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Light: hanging oil-style lamps, warm and golden. Deliberately not: windows, plants dominating, space view. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room: a thin brass ring with fine engravings, sitting as one ring of the orrery; a dark grey magnetic stone with iron filings clinging to it; a slim silver tuning fork; a pressed five-petalled blue flower behind a small glass frame; a small brass beetle with visible gears; a monocle on a thin chain; a spiral fossil shell in pale stone; a palm-sized brass orrery with tiny planets; a cream-coloured chess knight piece; a small butterfly-shaped winding key; a little starship model inside a glass bottle; a long feather quill pen. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture: a quill, a tuning fork, a monocle or a chess piece is only about the size of a hand or smaller. Spread them over the whole picture, each fully visible, none overlapping another. Keep the room busy with many other small decorative objects so these do not stand out. Absolutely no numbers, labels, markers, captions or text anywhere in the image.",
+  "passes": [
+    {
+      "input": "full1.png",
+      "output": "empty1.png",
+      "items": "all",
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface that would be behind it (empty shelf, desk surface, floor, wall), painted seamlessly in the same style and lighting: a thin brass ring with fine engravings, sitting as one ring of the orrery; a dark grey magnetic stone with iron filings clinging to it; a slim silver tuning fork; a pressed five-petalled blue flower behind a small glass frame; a small brass beetle with visible gears; a monocle on a thin chain; a spiral fossil shell in pale stone; a palm-sized brass orrery with tiny planets; a cream-coloured chess knight piece; a small butterfly-shaped winding key; a little starship model inside a glass bottle; a long feather quill pen. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else pixel-identical: same composition, framing, colours and all other objects."
+    },
+    {
+      "input": "empty1.png",
+      "output": "empty2.png",
+      "items": [
+        "monocle",
+        "starflower"
+      ],
+      "prompt": "second pass: monocle, framed flower, duplicate quill"
+    }
+  ],
+  "assign": {
+    "quill": [
+      [
+        1,
+        23
+      ]
+    ],
+    "tuning-fork": [
+      [
+        1,
+        53
+      ]
+    ],
+    "clockwork-beetle": [
+      [
+        1,
+        54
+      ]
+    ],
+    "fossil-shell": [
+      [
+        1,
+        45
+      ]
+    ],
+    "lodestone": [
+      [
+        1,
+        86
+      ]
+    ],
+    "chess-knight": [
+      [
+        1,
+        51
+      ]
+    ],
+    "ship-in-bottle": [
+      [
+        1,
+        49
+      ]
+    ],
+    "pocket-orrery": [
+      [
+        1,
+        72
+      ]
+    ],
+    "music-box-key": [
+      [
+        1,
+        92
+      ]
+    ],
+    "brass-bezel": [
+      [
+        1,
+        3
+      ]
+    ],
+    "starflower": [
+      [
+        2,
+        28
+      ]
+    ],
+    "monocle": [
+      [
+        2,
+        39
+      ]
+    ]
+  },
+  "scrub": [
+    [
+      1,
+      52
+    ]
+  ]
+}

@@ -78,9 +78,10 @@ describe('progress: steps inside a room', () => {
     expect(roomStep(room, { seen: ['b-enter'], found: ['cup'] })).toBe('play');
     const all = ['cup', 'lamp', 'box'];
     expect(allItemsFound(room, all)).toBe(true);
-    expect(roomStep(room, { seen: ['b-enter'], found: all })).toBe('minigame');
-    expect(roomStep(room, { seen: ['b-enter'], found: all, minigameDone: true })).toBe('leave');
-    expect(roomStep(room, { seen: ['b-enter', 'b-leave'], found: all, minigameDone: true })).toBe('next');
+    expect(roomStep(room, { seen: ['b-enter'], found: all })).toBe('play'); // spot not used yet
+    expect(roomStep(room, { seen: ['b-enter'], found: all, used: ['drawer'] })).toBe('minigame');
+    expect(roomStep(room, { seen: ['b-enter'], found: all, used: ['drawer'], minigameDone: true })).toBe('leave');
+    expect(roomStep(room, { seen: ['b-enter', 'b-leave'], found: all, used: ['drawer'], minigameDone: true })).toBe('next');
   });
   it('skips steps a room does not have', () => {
     const plain = { items: [{ id: 'a' }] };
@@ -89,5 +90,16 @@ describe('progress: steps inside a room', () => {
   });
   it('does not replay the enter scene once items were found', () => {
     expect(roomStep(room, { found: ['cup'] })).toBe('play');
+  });
+});
+
+describe('room completion with interaction spots', () => {
+  it('needs every spot used, not only every item found', async () => {
+    const { roomComplete, roomStep } = await import('../../src/engine/progress.js');
+    const room = { items: [{ id: 'a' }], interactions: [{ id: 'door', needs: 'shim' }], enter: null };
+    expect(roomComplete(room, ['a'], [])).toBe(false);
+    expect(roomComplete(room, ['a'], ['door'])).toBe(true);
+    expect(roomStep(room, { found: ['a'], used: [] })).toBe('play');
+    expect(roomStep(room, { found: ['a'], used: ['door'] })).toBe('next');
   });
 });

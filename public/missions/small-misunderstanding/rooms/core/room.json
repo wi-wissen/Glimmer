@@ -8,16 +8,16 @@
     {
       "id": "mounting-ring",
       "bbox": [
-        731,
-        1215,
-        977,
-        1342
+        1865,
+        1258,
+        2211,
+        1429
       ],
       "patch": [
-        719,
-        1203,
-        989,
-        1354
+        1853,
+        1246,
+        2223,
+        1441
       ],
       "inventory": false,
       "key": true
@@ -25,16 +25,16 @@
     {
       "id": "old-name-plate",
       "bbox": [
-        141,
-        1137,
-        283,
-        1232
+        566,
+        1172,
+        989,
+        1449
       ],
       "patch": [
-        129,
-        1125,
-        295,
-        1244
+        554,
+        1160,
+        1001,
+        1461
       ],
       "inventory": false,
       "key": false
@@ -42,16 +42,16 @@
     {
       "id": "prototype-wing",
       "bbox": [
-        1646,
-        858,
-        1872,
-        973
+        949,
+        792,
+        1164,
+        987
       ],
       "patch": [
-        1634,
-        846,
-        1884,
-        985
+        937,
+        780,
+        1176,
+        999
       ],
       "inventory": false,
       "key": false
@@ -59,16 +59,16 @@
     {
       "id": "childs-drawing",
       "bbox": [
-        1921,
-        197,
-        2151,
-        421
+        102,
+        605,
+        393,
+        960
       ],
       "patch": [
-        1909,
-        185,
-        2163,
-        433
+        90,
+        593,
+        405,
+        972
       ],
       "inventory": false,
       "key": false
@@ -76,16 +76,16 @@
     {
       "id": "thank-you-letter",
       "bbox": [
-        2424,
-        988,
-        2539,
-        1100
+        467,
+        790,
+        797,
+        1071
       ],
       "patch": [
-        2412,
-        976,
-        2551,
-        1112
+        455,
+        778,
+        809,
+        1083
       ],
       "inventory": false,
       "key": false
@@ -93,16 +93,16 @@
     {
       "id": "beach-pebble",
       "bbox": [
-        216,
-        1029,
-        391,
-        1121
+        879,
+        1172,
+        1141,
+        1318
       ],
       "patch": [
-        204,
-        1017,
-        403,
-        1133
+        867,
+        1160,
+        1153,
+        1330
       ],
       "inventory": false,
       "key": false
@@ -110,16 +110,16 @@
     {
       "id": "toy-rocket",
       "bbox": [
-        1900,
-        1002,
-        2017,
-        1194
+        805,
+        542,
+        1039,
+        778
       ],
       "patch": [
-        1888,
-        990,
-        2029,
-        1206
+        793,
+        530,
+        1051,
+        790
       ],
       "inventory": false,
       "key": false
@@ -127,16 +127,16 @@
     {
       "id": "folded-map",
       "bbox": [
-        1668,
-        1271,
-        1998,
-        1438
+        1537,
+        550,
+        1843,
+        796
       ],
       "patch": [
-        1656,
-        1259,
-        2010,
-        1450
+        1525,
+        538,
+        1855,
+        808
       ],
       "inventory": false,
       "key": false
@@ -144,16 +144,16 @@
     {
       "id": "origami-star",
       "bbox": [
-        952,
-        937,
-        1039,
-        984
+        1652,
+        863,
+        1803,
+        1020
       ],
       "patch": [
-        940,
-        925,
-        1051,
-        996
+        1640,
+        851,
+        1815,
+        1032
       ],
       "inventory": false,
       "key": false
@@ -161,16 +161,16 @@
     {
       "id": "polishing-cloth",
       "bbox": [
-        933,
-        1023,
-        1112,
-        1117
+        103,
+        988,
+        631,
+        1529
       ],
       "patch": [
-        921,
-        1011,
-        1124,
-        1129
+        91,
+        976,
+        643,
+        1535
       ],
       "inventory": false,
       "key": false
@@ -180,22 +180,23 @@
     {
       "id": "core-door",
       "bbox": [
-        2020,
-        510,
-        2420,
-        1230
+        1860,
+        318,
+        2480,
+        1430
       ],
       "needs": "door-shim",
       "lineWithout": "core.core-door-without",
-      "lineDone": "core.core-door-done"
+      "lineDone": "core.core-door-done",
+      "unlocks": "mounting-ring"
     },
     {
       "id": "song-console",
       "bbox": [
-        1265,
-        1095,
-        1485,
-        1340
+        1230,
+        1115,
+        1600,
+        1310
       ],
       "needs": "tuning-fork",
       "lineWithout": "core.song-console-without",

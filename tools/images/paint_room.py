@@ -145,6 +145,22 @@ def step_assign(room, args):
     room.save()
 
 
+def refine(mask, full, clean, window_px=60, threshold=14):
+    """Grow a coarse item mask to the whole object: every pixel near it that differs between the image with and
+    without the item belongs to it. Holes are filled and the result is closed, so the patch hides the complete
+    object and every visible part of it is clickable."""
+    a = np.asarray(full).astype(np.int16)
+    b = np.asarray(clean).astype(np.int16)
+    d = np.abs(a - b).max(axis=2)
+    db = np.asarray(Image.fromarray(d.astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)))
+    window = ndimage.binary_dilation(mask, iterations=window_px)
+    near = (db > threshold) & window
+    near = ndimage.binary_closing(near | mask, iterations=6)
+    lab, n = ndimage.label(near)
+    keep = np.isin(lab, np.unique(lab[mask & (lab > 0)]))
+    return ndimage.binary_fill_holes(ndimage.binary_closing(keep | mask, iterations=4))
+
+
 def soft(o, dil=5, blur=3):
     return Image.fromarray((ndimage.binary_dilation(o, iterations=dil) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))
 
@@ -163,8 +179,9 @@ def step_export(room, args):
     clean = scene.copy()
     masks = {}
     for item, refs in room.s['assign'].items():
-        masks[item] = mask_of(refs)
-        clean = Image.composite(outputs[refs[0][0] - 1], clean, soft(masks[item]))
+        src = outputs[refs[0][0] - 1]
+        masks[item] = refine(mask_of(refs), scene, src)
+        clean = Image.composite(src, clean, soft(masks[item]))
     os.makedirs(os.path.join(room.out, 'items'), exist_ok=True)
     old = json.load(open(os.path.join(room.out, 'room.json'))) if os.path.exists(os.path.join(room.out, 'room.json')) else {}
     for d in os.listdir(os.path.join(room.out, 'items')):

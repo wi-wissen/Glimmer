@@ -202,7 +202,7 @@ export default {
     /** Decide what comes next inside the current room (see engine/progress.js roomStep). */
     continueRoom() {
       const r = this.room, s = this.store;
-      const step = roomStep(r, { found: s.found(r.id), minigameDone: s.minigameDone(r.id), seen: s.state.save.seenScenes });
+      const step = roomStep(r, { found: s.found(r.id), used: s.used(r.id), minigameDone: s.minigameDone(r.id), seen: s.state.save.seenScenes });
       if (step === 'enter') this.playScene(r.enter, () => { this.screen = 'room'; });
       else if (step === 'play') this.screen = 'room';
       else if (step === 'minigame') this.screen = 'minigame';

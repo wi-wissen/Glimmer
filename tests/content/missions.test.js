@@ -93,6 +93,13 @@ describe.each(missionIds)('mission %s', (id) => {
     }
   });
 
+  it('uses every inventory item in a later room, and only inventory items', () => {
+    const needs = new Set(Object.values(rooms).flatMap((r) => r.interactions.map((i) => i.needs)));
+    const inv = new Set(Object.values(rooms).flatMap((r) => r.items.filter((i) => i.inventory).map((i) => i.id)));
+    expect([...inv].filter((id) => !needs.has(id)), 'inventory items nobody needs').toEqual([]);
+    expect([...needs].filter((id) => !inv.has(id)), 'spots needing a non-inventory item').toEqual([]);
+  });
+
   it.runIf(strict)('has 10 to 12 items per room', () => {
     for (const [r, room] of Object.entries(rooms)) expect(room.items.length, r).toBeGreaterThanOrEqual(10), expect(room.items.length, r).toBeLessThanOrEqual(12);
   });

@@ -1,6 +1,6 @@
 <template>
   <section class="absolute inset-0 grid grid-rows-[auto_1fr_auto] overflow-hidden bg-bg">
-    <img v-if="background" :src="background" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 blur-[3px]" />
+    <img v-if="background" :src="background" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-xl" />
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--c-accent)_12%,transparent),transparent_70%)]"></div>
     <header class="relative grid justify-items-center gap-[.3em] px-[3em] pt-[1.6em] text-center">
       <h2 class="font-display text-[2em] font-bold">{{ game.ui(`game.${minigame.type}.title`) }}</h2>

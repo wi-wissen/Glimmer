@@ -49,6 +49,11 @@ export function allItemsFound(room, foundIds = []) {
   return room.items.every((it) => foundIds.includes(it.id));
 }
 
+/** A room is done when every item is found AND every interaction spot has been used. */
+export function roomComplete(room, foundIds = [], usedIds = []) {
+  return allItemsFound(room, foundIds) && (room.interactions ?? []).every((i) => usedIds.includes(i.id));
+}
+
 /**
  * What happens when the player clicks an interaction spot.
  * @returns {'use'|'without'|'done'} use: the selected inventory item fits and is used now;
@@ -64,9 +69,9 @@ export function interactionOutcome(interaction, usedIds = [], selectedItemId = n
  * The next step inside a room once its state changes.
  * @returns {'enter'|'play'|'minigame'|'leave'|'next'}
  */
-export function roomStep(room, { found = [], minigameDone = false, seen = [] } = {}) {
+export function roomStep(room, { found = [], used = [], minigameDone = false, seen = [] } = {}) {
   if (room.enter && !seen.includes(room.enter) && found.length === 0) return 'enter';
-  if (!allItemsFound(room, found)) return 'play';
+  if (!roomComplete(room, found, used)) return 'play';
   if (room.minigame && !minigameDone) return 'minigame';
   if (room.leave && !seen.includes(room.leave)) return 'leave';
   return 'next';

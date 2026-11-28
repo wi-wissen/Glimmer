@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { openRoom, saveAt } from './helpers.js';
 
-const SIZES = [[1366, 768], [1440, 900], [1920, 1080], [2000, 1220], [2560, 1440], [2560, 1080], [1920, 950], [3440, 1440], [1180, 820]];
+const SIZES = [[1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2000, 1220], [2560, 1440], [2560, 1080], [1920, 950], [3440, 1440], [1180, 820], [1024, 768]];
 
 /** Every piece of text in `selector` that is cut off or sticks out of the container (except a scrolling list). */
 async function clippedTexts(page, selector) {
@@ -15,14 +15,17 @@ async function clippedTexts(page, selector) {
       if (!text) continue;
       const el = n.parentElement;
       if (!el.offsetParent || getComputedStyle(el).visibility === 'hidden') continue;
-      if (scroller && scroller.contains(el)) continue; // the item list may scroll
+      if (scroller && scroller.contains(el) && !scroller.closest('.glimmer-bar ul + *')) { /* list items: checked below for clamping only */ }
       const r = document.createRange();
       r.selectNodeContents(n);
       for (const rect of r.getClientRects()) {
         const out = rect.left < box.left - 1 || rect.right > box.right + 1 || rect.top < box.top - 1 || rect.bottom > box.bottom + 1;
         if (out) { bad.push(text); break; }
       }
-      if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible') bad.push(`${text} (cut)`);
+      const cs = getComputedStyle(el);
+      if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== 'visible') bad.push(`${text} (cut)`);
+      if (cs.webkitLineClamp && cs.webkitLineClamp !== 'none' && el.scrollHeight > el.clientHeight + 1) bad.push(`${text} (clamped)`);
+      if (parseFloat(cs.fontSize) < 11.5) bad.push(`${text} (font ${cs.fontSize})`);
     }
     return bad;
   });

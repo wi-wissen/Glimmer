@@ -1,0 +1,115 @@
+{
+  "passes": [
+    {
+      "input": "full1.png",
+      "output": "empty1.png",
+      "items": [
+        "seed-crystal",
+        "lantern-bloom",
+        "painted-snail",
+        "watering-can",
+        "birds-nest",
+        "lost-sandal",
+        "garden-gnome",
+        "fallen-pear",
+        "trowel",
+        "dragonfly",
+        "goat-bell"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a pale violet crystal cluster floating among the leaves high up; a bell-shaped flower glowing softly like a lantern; a snail whose shell is painted with stripes; a small copper watering can; a woven bird's nest with two speckled eggs; a single leather sandal; a small cheerful garden gnome; a ripe pear lying on the ground; a small copper garden trowel; a dragonfly with iridescent wings resting on a leaf; a small brass bell on a leather strap.  If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty1.png",
+      "output": "empty2.png",
+      "items": [
+        "watering-can"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a small copper watering can.  If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    }
+  ],
+  "cost": 0.1666605,
+  "assign": {
+    "seed-crystal": [
+      [
+        1,
+        1
+      ]
+    ],
+    "lantern-bloom": [
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        17
+      ]
+    ],
+    "painted-snail": [
+      [
+        1,
+        24
+      ]
+    ],
+    "watering-can": [
+      [
+        2,
+        11
+      ]
+    ],
+    "birds-nest": [
+      [
+        1,
+        7
+      ]
+    ],
+    "lost-sandal": [
+      [
+        1,
+        20
+      ]
+    ],
+    "garden-gnome": [
+      [
+        1,
+        21
+      ]
+    ],
+    "fallen-pear": [
+      [
+        1,
+        30
+      ]
+    ],
+    "trowel": [
+      [
+        1,
+        40
+      ],
+      [
+        1,
+        41
+      ]
+    ],
+    "dragonfly": [
+      [
+        1,
+        32
+      ]
+    ],
+    "goat-bell": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "scrub": [
+    [
+      1,
+      101
+    ]
+  ],
+  "full": "full1.png",
+  "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, warm cinematic lighting, high detail. No people, no text, no letters, no labels, no numbers anywhere. Wide 16:9. High viewpoint looking down into a lush indoor arboretum: winding paths, ferns, fruit trees, a pond that hangs in the air like a wobbling jelly, leaves drifting upward, a small goat grazing on a hanging platform. Greens, moss and soft yellow. Light: diffuse daylight from a high glass ceiling grid (not visible as a window to space). Deliberately not: space view, brass cabinets. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room, each exactly once: a pale violet crystal cluster floating among the leaves high up; a bell-shaped flower glowing softly like a lantern; a snail whose shell is painted with stripes; a small copper watering can; a woven bird's nest with two speckled eggs; a single leather sandal; a small cheerful garden gnome; a ripe pear lying on the ground; a small copper garden trowel; a dragonfly with iridescent wings resting on a leaf; a small brass bell on a leather strap. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture. Spread them over the whole picture, each fully visible, none overlapping another. The room is densely cluttered with many other small decorative objects so these do not stand out. Cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. The pale violet crystal cluster floats in mid-air high up in the leafy canopy near the top of the picture."
+}

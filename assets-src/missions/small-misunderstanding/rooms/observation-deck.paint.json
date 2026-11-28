@@ -1,0 +1,223 @@
+{
+  "passes": [
+    {
+      "input": "full3.png",
+      "output": "empty1.png",
+      "items": [
+        "focusing-prism",
+        "speech-draft",
+        "star-chart",
+        "telescope-eyepiece",
+        "blanket",
+        "cold-tea",
+        "paper-crane",
+        "binoculars",
+        "crumpled-draft",
+        "constellation-marble",
+        "reading-glasses",
+        "brass-bell"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room; a single neat sheet of paper, not crumpled; a rolled star chart tied with string; a brass telescope eyepiece; a folded knitted blanket; a mug of tea, forgotten; a small origami crane; a pair of binoculars; a crumpled ball of paper; a glass marble with tiny glowing stars inside; a pair of round reading glasses; a small desk bell.  If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty1.png",
+      "output": "empty2.png",
+      "items": [
+        "focusing-prism",
+        "paper-crane",
+        "binoculars",
+        "crumpled-draft",
+        "constellation-marble",
+        "reading-glasses",
+        "brass-bell"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room; a small origami crane; a pair of binoculars; a crumpled ball of paper; a glass marble with tiny glowing stars inside; a pair of round reading glasses; a small desk bell. Specifically: the clear glass prism on the small side table on the right; the pink origami crane on the books at the left; the binoculars hanging on the window sill; the single crumpled paper ball lying on the floor near the waste bin; the glowing star marble in the dish on the table at the lower right; the round reading glasses lying on the open book at the lower right; the brass desk bell on the writing desk. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty2.png",
+      "output": "empty3.png",
+      "items": [
+        "crumpled-draft",
+        "brass-bell"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a crumpled ball of paper; a small desk bell. Specifically: the single crumpled paper ball lying on the dark floor in front of the waste bin (the bin's contents stay); the brass desk bell at the front left of the writing desk. Also remove: the two small glass marbles on the window sill; the glass marble with its dish on the left wall shelf; the small binoculars on the far right window sill; the small brass cylinder standing on the right side table; the horizontal brass spyglass lying on the writing desk. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty3.png",
+      "output": "empty4.png",
+      "items": [
+        "constellation-marble"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a glass marble with tiny glowing stars inside. Specifically: the glowing glass sphere together with its small wooden dish on the left wall shelf, upper left of the picture. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "full3.png",
+      "output": "scene-base.png",
+      "items": [],
+      "prompt": "synthetic: full image with scrubs applied, base for follow-up removals"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "empty6.png",
+      "items": [
+        "reading-glasses"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a pair of round reading glasses. Specifically: the round wire reading glasses lying on the open book on the table at the lower right. Keep the open book, its pages and text exactly as they are; only the glasses disappear. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-telescope-eyepiece.png",
+      "items": [
+        "telescope-eyepiece"
+      ],
+      "prompt": "synthetic: pass 1 region 116 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-cold-tea.png",
+      "items": [
+        "cold-tea"
+      ],
+      "prompt": "synthetic: pass 1 region 300 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-binoculars.png",
+      "items": [
+        "binoculars"
+      ],
+      "prompt": "synthetic: pass 2 region 53 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-paper-crane.png",
+      "items": [
+        "paper-crane"
+      ],
+      "prompt": "synthetic: pass 2 region 61 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-constellation-marble.png",
+      "items": [
+        "constellation-marble"
+      ],
+      "prompt": "synthetic: pass 2 region 152 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-reading-glasses.png",
+      "items": [
+        "reading-glasses"
+      ],
+      "prompt": "synthetic: pass 6 region 239 restricted to the item only"
+    }
+  ],
+  "cost": 0.4473285,
+  "assign": {
+    "focusing-prism": [
+      [
+        2,
+        87
+      ]
+    ],
+    "speech-draft": [
+      [
+        1,
+        118
+      ]
+    ],
+    "star-chart": [
+      [
+        1,
+        181
+      ],
+      [
+        1,
+        175
+      ]
+    ],
+    "telescope-eyepiece": [
+      [
+        7,
+        1
+      ]
+    ],
+    "blanket": [
+      [
+        1,
+        81
+      ],
+      [
+        1,
+        117
+      ]
+    ],
+    "cold-tea": [
+      [
+        8,
+        1
+      ]
+    ],
+    "paper-crane": [
+      [
+        10,
+        1
+      ]
+    ],
+    "binoculars": [
+      [
+        9,
+        1
+      ]
+    ],
+    "crumpled-draft": [
+      [
+        3,
+        151
+      ]
+    ],
+    "constellation-marble": [
+      [
+        11,
+        1
+      ]
+    ],
+    "reading-glasses": [
+      [
+        12,
+        1
+      ]
+    ],
+    "brass-bell": [
+      [
+        3,
+        137
+      ]
+    ]
+  },
+  "scrub": [
+    [
+      3,
+      55
+    ],
+    [
+      3,
+      83
+    ],
+    [
+      3,
+      88
+    ],
+    [
+      3,
+      110
+    ],
+    [
+      4,
+      25
+    ]
+  ],
+  "full": "full3.png",
+  "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, warm cinematic lighting, high detail. No people, no text, no letters, no labels, no numbers anywhere. Wide 16:9. Wide view along a long observation deck with one huge panoramic window (wide, arched, NOT round) showing a nebula and a ringed planet. Cosy lounge chairs, blankets, telescopes, a writing desk buried in crumpled paper drafts. The right half of the room is in deep shadow. Night blues and purples with warm pools of lamp light. Light: starlight from the window and two small reading lamps. Deliberately not: brass cabinets, plants dominating. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room, each exactly once: a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room; a single neat sheet of paper, not crumpled; a rolled star chart tied with string; a brass telescope eyepiece; a folded knitted blanket; a mug of tea, forgotten; a small origami crane; a pair of binoculars; a crumpled ball of paper; a glass marble with tiny glowing stars inside; a pair of round reading glasses; a small desk bell. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture. Spread them over the whole picture, each fully visible, none overlapping another. The room is densely cluttered with many other small decorative objects so these do not stand out. Important: no circles, rings, highlight marks or outlines drawn around any objects. The focusing prism is tiny (thumb-sized), resting in a small eyepiece holder on a side table in the dark right half; it must not be big. The right half of the room is in deep, dark shadow, only faintly lit by starlight. Paint only one pair of reading glasses, one pair of binoculars, one brass eyepiece, one glass marble, one cup, one folded knitted blanket, one rolled star chart. No round windows, round wall frames or portholes; the panoramic window is wide and arched at the top. Only one crumpled paper ball in the whole room."
+}

@@ -16,7 +16,7 @@ test('the menu offers continue and start over; start over asks first', async ({ 
   await expect(page.getByRole('button', { name: 'Weiterspielen' }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Neu beginnen' }).click();
   await page.getByRole('button', { name: 'Ja, neu beginnen' }).click();
-  await expect(page.getByRole('button', { name: /Los geht/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Los geht/ }).first()).toBeVisible();
   const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), `glimmer:save:${MISSION}`);
   expect(save.room).toBe(0);
 });

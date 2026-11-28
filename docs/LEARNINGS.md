@@ -137,3 +137,17 @@ item fly-to-list animation, 3-level hint system, voice/music comparison.
 - Removal edits may also remove a non-item object (e.g. a magnifier): such regions are simply not used.
 - Name items after what the picture shows ("brass ring", not "bezel").
 - Style: always the full original style line, no style reference image (it pulled the result towards ink outlines).
+
+## Round 7: QA fixes for masks and room completion
+
+- Diff masks from one removal pass are often too tight (heads, rims, shadows stay behind as "ghosts").
+  `paint_room.py refine()` grows each mask locally (colour threshold 14 inside a 60 px window, closing,
+  filling holes) before export. Check every room with `tools/check/room_sheet.py` (before / after / mask).
+- `refine()` can swallow a neighbouring item or a scrubbed spot. Fix: split the region in the label cache
+  or build one synthetic pass per item (clean base scene plus exactly one item removed).
+- The label caches (`raw/<room>/pass*-labels.npy`) are git-ignored but some rooms (arboretum,
+  observation-deck) were hand-edited there. Re-exporting those rooms needs the caches; a fresh
+  machine reproduces them only by re-running remove/assign, not bit for bit.
+- Paint runs occasionally add marker circles or round frames: reject and repaint, do not edit around it.
+- A room is complete only when every item is found AND every interaction spot is used
+  (`progress.roomComplete`). Every inventory item must be needed by an interaction (content test).

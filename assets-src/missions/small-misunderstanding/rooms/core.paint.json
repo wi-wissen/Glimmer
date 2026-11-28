@@ -1,0 +1,144 @@
+{
+  "passes": [
+    {
+      "input": "full2.png",
+      "output": "empty1.png",
+      "items": [
+        "mounting-ring",
+        "old-name-plate",
+        "prototype-wing",
+        "childs-drawing",
+        "thank-you-letter",
+        "beach-pebble",
+        "toy-rocket",
+        "folded-map",
+        "origami-star",
+        "polishing-cloth"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a sturdy ring-shaped lens mount; a small tarnished metal plate (no readable text); a small mechanical drone wing; a crayon drawing of a spaceship (no text); a folded letter with a wax seal; a smooth striped pebble; a small red-and-white toy rocket; a folded paper map; a small folded paper star; a soft folded yellow cloth.  If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty1.png",
+      "output": "empty2.png",
+      "items": [
+        "beach-pebble",
+        "old-name-plate"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a small tarnished metal plate (no readable text); a smooth striped pebble. The smooth striped grey pebble lies on the floor left of the core column base; the tarnished metal plate is the round engraved metal plate lying on the floor at the lower left. Also remove the blank pinned paper sheet on the left wall (left of the shelves), leaving bare wall. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    },
+    {
+      "input": "empty2.png",
+      "output": "empty3.png",
+      "items": [
+        "polishing-cloth"
+      ],
+      "prompt": "Edit this image: remove exactly these objects from the scene and fill each spot with the plausible background or surface behind it, painted seamlessly in the same style and lighting: a soft folded yellow cloth. Remove the remaining mustard-yellow cloth draped over the left side of the wooden crate at the lower left, so the whole crate is bare wood. If one of these objects is not in the image, skip it. Do NOT remove, move or change anything else. Keep everything else identical."
+    }
+  ],
+  "cost": 0.2855715,
+  "assign": {
+    "mounting-ring": [
+      [
+        1,
+        58
+      ]
+    ],
+    "old-name-plate": [
+      [
+        2,
+        28
+      ]
+    ],
+    "prototype-wing": [
+      [
+        1,
+        34
+      ]
+    ],
+    "childs-drawing": [
+      [
+        2,
+        15
+      ]
+    ],
+    "thank-you-letter": [
+      [
+        1,
+        36
+      ]
+    ],
+    "beach-pebble": [
+      [
+        2,
+        26
+      ]
+    ],
+    "toy-rocket": [
+      [
+        1,
+        9
+      ]
+    ],
+    "folded-map": [
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        18
+      ],
+      [
+        1,
+        27
+      ]
+    ],
+    "origami-star": [
+      [
+        1,
+        37
+      ]
+    ],
+    "polishing-cloth": [
+      [
+        1,
+        44
+      ],
+      [
+        1,
+        65
+      ],
+      [
+        1,
+        67
+      ],
+      [
+        1,
+        45
+      ],
+      [
+        1,
+        47
+      ],
+      [
+        1,
+        49
+      ],
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        55
+      ],
+      [
+        1,
+        52
+      ]
+    ]
+  },
+  "scrub": [],
+  "full": "full2.png",
+  "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, warm cinematic lighting, high detail. No people, no text, no letters, no labels, no numbers anywhere. Wide 16:9. Close, symmetrical view into the heart of the ship: a warm chamber around a gently glowing crystalline core column, soft curved walls covered with keepsakes, pinned drawings and letters, small shelves with mementos. Amber, rose gold and warm cream. Light: the warm pulsing glow of the core itself. Deliberately not: windows, space view, workshop tools, plants. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room, each exactly once: a sturdy ring-shaped lens mount; a small tarnished metal plate (no readable text); a small mechanical drone wing; a crayon drawing of a spaceship (no text); a folded letter with a wax seal; a smooth striped pebble; a small red-and-white toy rocket; a folded paper map; a small folded paper star; a soft folded yellow cloth. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture. Spread them over the whole picture, each fully visible, none overlapping another. The room is densely cluttered with many other small decorative objects so these do not stand out. In the curved wall on the right side of the chamber is a closed, sticking round hatch (a round metal door with a hand wheel, solid, no glass, not a window). The lens mounting ring, a palm-sized metal ring, lies on the floor right in front of this round hatch, small. At the base of the core column stands a small separate console with a few knobs and sliders (no screen, no text). The core column itself has no door. The pinned drawings show only simple pictures without any writing. There is only one star-shaped object in the whole room: the small paper origami star. All items are small and easy to overlook."
+}
