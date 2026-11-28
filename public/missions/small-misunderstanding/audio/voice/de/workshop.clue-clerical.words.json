@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Ein",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Versehen",
+  "start": 0.14,
+  "end": 0.48
+ },
+ {
+  "w": "in",
+  "start": 0.507,
+  "end": 0.56
+ },
+ {
+  "w": "der",
+  "start": 0.6,
+  "end": 0.72
+ },
+ {
+  "w": "Verwaltung.",
+  "start": 0.76,
+  "end": 1.64
+ },
+ {
+  "w": "Das",
+  "start": 1.71,
+  "end": 1.92
+ },
+ {
+  "w": "kommt",
+  "start": 1.96,
+  "end": 2.16
+ },
+ {
+  "w": "vor.",
+  "start": 2.26,
+  "end": 2.561
+ },
+ {
+  "w": "Sogar",
+  "start": 2.76,
+  "end": 3.12
+ },
+ {
+  "w": "bei",
+  "start": 3.16,
+  "end": 3.28
+ },
+ {
+  "w": "mir.",
+  "start": 3.38,
+  "end": 4.04
+ },
+ {
+  "w": "Selten.",
+  "start": 4.13,
+  "end": 5.12
+ },
+ {
+  "w": "Heute.",
+  "start": 5.28,
+  "end": 6.32
+ }
+]

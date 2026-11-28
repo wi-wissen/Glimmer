@@ -1,0 +1,87 @@
+[
+ {
+  "w": "That",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "half",
+  "start": 0.192,
+  "end": 0.32
+ },
+ {
+  "w": "of",
+  "start": 0.373,
+  "end": 0.48
+ },
+ {
+  "w": "the",
+  "start": 0.5,
+  "end": 0.56
+ },
+ {
+  "w": "deck",
+  "start": 0.608,
+  "end": 0.8
+ },
+ {
+  "w": "is",
+  "start": 0.827,
+  "end": 0.88
+ },
+ {
+  "w": "pitch",
+  "start": 0.933,
+  "end": 1.2
+ },
+ {
+  "w": "black.",
+  "start": 1.253,
+  "end": 1.6
+ },
+ {
+  "w": "Something",
+  "start": 1.664,
+  "end": 2.24
+ },
+ {
+  "w": "from",
+  "start": 2.272,
+  "end": 2.4
+ },
+ {
+  "w": "the",
+  "start": 2.42,
+  "end": 2.48
+ },
+ {
+  "w": "arboretum",
+  "start": 2.52,
+  "end": 3.04
+ },
+ {
+  "w": "glowed",
+  "start": 3.093,
+  "end": 3.36
+ },
+ {
+  "w": "rather",
+  "start": 3.394,
+  "end": 3.6
+ },
+ {
+  "w": "nicely.",
+  "start": 3.669,
+  "end": 4.16
+ },
+ {
+  "w": "Just",
+  "start": 4.288,
+  "end": 4.8
+ },
+ {
+  "w": "saying.",
+  "start": 4.846,
+  "end": 5.44
+ }
+]

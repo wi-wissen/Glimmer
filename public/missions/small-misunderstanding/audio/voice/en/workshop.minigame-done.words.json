@@ -1,0 +1,67 @@
+[
+ {
+  "w": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "tray",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "w": "is",
+  "start": 0.587,
+  "end": 0.8
+ },
+ {
+  "w": "open.",
+  "start": 0.896,
+  "end": 1.56
+ },
+ {
+  "w": "The",
+  "start": 1.63,
+  "end": 1.84
+ },
+ {
+  "w": "harmonic",
+  "start": 1.911,
+  "end": 2.48
+ },
+ {
+  "w": "coil.",
+  "start": 2.576,
+  "end": 3.2
+ },
+ {
+  "w": "Shiny,",
+  "start": 3.333,
+  "end": 4.08
+ },
+ {
+  "w": "warm,",
+  "start": 4.176,
+  "end": 4.64
+ },
+ {
+  "w": "and",
+  "start": 4.72,
+  "end": 4.96
+ },
+ {
+  "w": "suspiciously",
+  "start": 5.04,
+  "end": 5.92
+ },
+ {
+  "w": "well",
+  "start": 5.984,
+  "end": 6.24
+ },
+ {
+  "w": "packed.",
+  "start": 6.309,
+  "end": 6.88
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Der",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Linsenkasten",
+  "start": 0.12,
+  "end": 0.8
+ },
+ {
+  "w": "ist",
+  "start": 0.82,
+  "end": 0.88
+ },
+ {
+  "w": "geschlossen",
+  "start": 0.92,
+  "end": 1.6
+ },
+ {
+  "w": "und",
+  "start": 1.64,
+  "end": 1.76
+ },
+ {
+  "w": "abgestaubt.",
+  "start": 1.813,
+  "end": 2.88
+ },
+ {
+  "w": "Ein",
+  "start": 3.0,
+  "end": 3.36
+ },
+ {
+  "w": "Einbrecher,",
+  "start": 3.4,
+  "end": 3.84
+ },
+ {
+  "w": "der",
+  "start": 3.86,
+  "end": 3.92
+ },
+ {
+  "w": "aufräumt.",
+  "start": 3.973,
+  "end": 4.92
+ },
+ {
+  "w": "Wie",
+  "start": 5.01,
+  "end": 5.28
+ },
+ {
+  "w": "rücksichtsvoll.",
+  "start": 5.32,
+  "end": 7.12
+ }
+]

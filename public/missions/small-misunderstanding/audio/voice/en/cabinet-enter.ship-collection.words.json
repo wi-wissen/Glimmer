@@ -1,0 +1,72 @@
+[
+ {
+  "w": "My",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "cabinet",
+  "start": 0.21,
+  "end": 0.56
+ },
+ {
+  "w": "of",
+  "start": 0.613,
+  "end": 0.72
+ },
+ {
+  "w": "curiosities.",
+  "start": 0.8,
+  "end": 1.76
+ },
+ {
+  "w": "Four",
+  "start": 1.936,
+  "end": 2.64
+ },
+ {
+  "w": "centuries",
+  "start": 2.696,
+  "end": 3.2
+ },
+ {
+  "w": "of",
+  "start": 3.28,
+  "end": 3.44
+ },
+ {
+  "w": "souvenirs.",
+  "start": 3.5,
+  "end": 4.24
+ },
+ {
+  "w": "Please",
+  "start": 4.4,
+  "end": 5.36
+ },
+ {
+  "w": "do",
+  "start": 5.413,
+  "end": 5.52
+ },
+ {
+  "w": "not",
+  "start": 5.58,
+  "end": 5.76
+ },
+ {
+  "w": "judge",
+  "start": 5.8,
+  "end": 6.0
+ },
+ {
+  "w": "the",
+  "start": 6.04,
+  "end": 6.16
+ },
+ {
+  "w": "order.",
+  "start": 6.213,
+  "end": 6.64
+ }
+]

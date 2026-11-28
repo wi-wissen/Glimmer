@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Der",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Gartenzwerg",
+  "start": 0.12,
+  "end": 0.64
+ },
+ {
+  "w": "war",
+  "start": 0.68,
+  "end": 0.8
+ },
+ {
+  "w": "ein",
+  "start": 0.82,
+  "end": 0.88
+ },
+ {
+  "w": "Geschenk.",
+  "start": 0.92,
+  "end": 1.44
+ },
+ {
+  "w": "Ich",
+  "start": 1.62,
+  "end": 2.16
+ },
+ {
+  "w": "mag",
+  "start": 2.2,
+  "end": 2.32
+ },
+ {
+  "w": "ihn",
+  "start": 2.36,
+  "end": 2.48
+ },
+ {
+  "w": "sehr.",
+  "start": 2.544,
+  "end": 3.24
+ },
+ {
+  "w": "Bitte",
+  "start": 3.313,
+  "end": 3.68
+ },
+ {
+  "w": "frag",
+  "start": 3.728,
+  "end": 3.92
+ },
+ {
+  "w": "mich",
+  "start": 3.952,
+  "end": 4.08
+ },
+ {
+  "w": "nicht,",
+  "start": 4.107,
+  "end": 4.32
+ },
+ {
+  "w": "von",
+  "start": 4.34,
+  "end": 4.4
+ },
+ {
+  "w": "wem.",
+  "start": 4.44,
+  "end": 4.72
+ }
+]

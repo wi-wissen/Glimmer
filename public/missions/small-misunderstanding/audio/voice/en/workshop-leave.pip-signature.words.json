@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Ship.",
+  "start": 0.0,
+  "end": 0.56
+ },
+ {
+  "w": "The",
+  "start": 0.62,
+  "end": 0.8
+ },
+ {
+  "w": "maintenance",
+  "start": 0.847,
+  "end": 1.36
+ },
+ {
+  "w": "order.",
+  "start": 1.413,
+  "end": 1.84
+ },
+ {
+  "w": "It",
+  "start": 1.893,
+  "end": 2.0
+ },
+ {
+  "w": "has",
+  "start": 2.08,
+  "end": 2.32
+ },
+ {
+  "w": "your",
+  "start": 2.336,
+  "end": 2.4
+ },
+ {
+  "w": "signature.",
+  "start": 2.472,
+  "end": 3.36
+ }
+]

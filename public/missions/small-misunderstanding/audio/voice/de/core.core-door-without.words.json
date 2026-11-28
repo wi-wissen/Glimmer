@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Die",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Luke",
+  "start": 0.16,
+  "end": 0.48
+ },
+ {
+  "w": "rührt",
+  "start": 0.52,
+  "end": 0.8
+ },
+ {
+  "w": "sich",
+  "start": 0.832,
+  "end": 0.96
+ },
+ {
+  "w": "nicht.",
+  "start": 1.027,
+  "end": 1.6
+ },
+ {
+  "w": "Etwas",
+  "start": 1.72,
+  "end": 2.08
+ },
+ {
+  "w": "Kleines,",
+  "start": 2.14,
+  "end": 2.72
+ },
+ {
+  "w": "Keilförmiges",
+  "start": 2.773,
+  "end": 3.52
+ },
+ {
+  "w": "aus",
+  "start": 3.56,
+  "end": 3.68
+ },
+ {
+  "w": "der",
+  "start": 3.72,
+  "end": 3.84
+ },
+ {
+  "w": "Werkstatt",
+  "start": 3.888,
+  "end": 4.32
+ },
+ {
+  "w": "könnte",
+  "start": 4.366,
+  "end": 4.64
+ },
+ {
+  "w": "helfen.",
+  "start": 4.709,
+  "end": 5.44
+ }
+]

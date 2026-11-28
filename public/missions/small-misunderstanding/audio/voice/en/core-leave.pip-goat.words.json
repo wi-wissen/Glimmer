@@ -1,0 +1,112 @@
+[
+ {
+  "w": "You",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "hid",
+  "start": 0.22,
+  "end": 0.4
+ },
+ {
+  "w": "the",
+  "start": 0.42,
+  "end": 0.48
+ },
+ {
+  "w": "crystal",
+  "start": 0.53,
+  "end": 0.88
+ },
+ {
+  "w": "in",
+  "start": 0.933,
+  "end": 1.04
+ },
+ {
+  "w": "the",
+  "start": 1.08,
+  "end": 1.2
+ },
+ {
+  "w": "arboretum.",
+  "start": 1.26,
+  "end": 1.92
+ },
+ {
+  "w": "You",
+  "start": 2.0,
+  "end": 2.24
+ },
+ {
+  "w": "made",
+  "start": 2.304,
+  "end": 2.56
+ },
+ {
+  "w": "the",
+  "start": 2.58,
+  "end": 2.64
+ },
+ {
+  "w": "fabricator",
+  "start": 2.697,
+  "end": 3.28
+ },
+ {
+  "w": "say",
+  "start": 3.32,
+  "end": 3.44
+ },
+ {
+  "w": "sorry.",
+  "start": 3.52,
+  "end": 4.16
+ },
+ {
+  "w": "And",
+  "start": 4.2,
+  "end": 4.32
+ },
+ {
+  "w": "I",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "w": "put",
+  "start": 4.7,
+  "end": 4.88
+ },
+ {
+  "w": "the",
+  "start": 4.9,
+  "end": 4.96
+ },
+ {
+  "w": "goat",
+  "start": 5.024,
+  "end": 5.28
+ },
+ {
+  "w": "on",
+  "start": 5.333,
+  "end": 5.44
+ },
+ {
+  "w": "my",
+  "start": 5.493,
+  "end": 5.6
+ },
+ {
+  "w": "suspect",
+  "start": 5.67,
+  "end": 6.16
+ },
+ {
+  "w": "list!",
+  "start": 6.224,
+  "end": 6.8
+ }
+]

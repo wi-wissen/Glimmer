@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Als",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "Nächstes",
+  "start": 0.2,
+  "end": 0.48
+ },
+ {
+  "w": "die",
+  "start": 0.52,
+  "end": 0.64
+ },
+ {
+  "w": "Werkstatt.",
+  "start": 0.688,
+  "end": 1.6
+ },
+ {
+  "w": "Der",
+  "start": 1.72,
+  "end": 2.08
+ },
+ {
+  "w": "Fabrikator",
+  "start": 2.12,
+  "end": 2.72
+ },
+ {
+  "w": "ist",
+  "start": 2.76,
+  "end": 2.88
+ },
+ {
+  "w": "heute",
+  "start": 2.92,
+  "end": 3.12
+ },
+ {
+  "w": "ein",
+  "start": 3.16,
+  "end": 3.28
+ },
+ {
+  "w": "wenig",
+  "start": 3.333,
+  "end": 3.6
+ },
+ {
+  "w": "kreativ.",
+  "start": 3.64,
+  "end": 4.8
+ }
+]

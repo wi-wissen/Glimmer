@@ -1,0 +1,137 @@
+[
+ {
+  "w": "Das",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "war",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "w": "ich.",
+  "start": 0.4,
+  "end": 1.12
+ },
+ {
+  "w": "Ein",
+  "start": 1.24,
+  "end": 1.6
+ },
+ {
+  "w": "kleiner",
+  "start": 1.64,
+  "end": 1.92
+ },
+ {
+  "w": "Teil",
+  "start": 1.968,
+  "end": 2.16
+ },
+ {
+  "w": "von",
+  "start": 2.2,
+  "end": 2.32
+ },
+ {
+  "w": "mir.",
+  "start": 2.4,
+  "end": 3.2
+ },
+ {
+  "w": "Der",
+  "start": 3.34,
+  "end": 3.76
+ },
+ {
+  "w": "Teil,",
+  "start": 3.84,
+  "end": 4.24
+ },
+ {
+  "w": "der",
+  "start": 4.26,
+  "end": 4.32
+ },
+ {
+  "w": "um",
+  "start": 4.373,
+  "end": 4.48
+ },
+ {
+  "w": "drei",
+  "start": 4.528,
+  "end": 4.72
+ },
+ {
+  "w": "Uhr",
+  "start": 4.76,
+  "end": 4.88
+ },
+ {
+  "w": "nachts",
+  "start": 4.912,
+  "end": 5.12
+ },
+ {
+  "w": "Entwürfe",
+  "start": 5.18,
+  "end": 5.6
+ },
+ {
+  "w": "schreibt.",
+  "start": 5.64,
+  "end": 6.6
+ },
+ {
+  "w": "Es",
+  "start": 6.8,
+  "end": 7.2
+ },
+ {
+  "w": "gibt",
+  "start": 7.248,
+  "end": 7.44
+ },
+ {
+  "w": "keinen",
+  "start": 7.486,
+  "end": 7.76
+ },
+ {
+  "w": "Saboteur,",
+  "start": 7.8,
+  "end": 8.4
+ },
+ {
+  "w": "Pip.",
+  "start": 8.44,
+  "end": 9.0
+ },
+ {
+  "w": "Ich",
+  "start": 9.11,
+  "end": 9.44
+ },
+ {
+  "w": "habe",
+  "start": 9.488,
+  "end": 9.68
+ },
+ {
+  "w": "die",
+  "start": 9.72,
+  "end": 9.84
+ },
+ {
+  "w": "Linse",
+  "start": 9.88,
+  "end": 10.08
+ },
+ {
+  "w": "zerlegt.",
+  "start": 10.14,
+  "end": 10.64
+ }
+]

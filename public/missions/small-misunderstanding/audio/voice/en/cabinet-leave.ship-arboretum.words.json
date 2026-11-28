@@ -1,0 +1,92 @@
+[
+ {
+  "w": "The",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "seed",
+  "start": 0.224,
+  "end": 0.48
+ },
+ {
+  "w": "crystal",
+  "start": 0.53,
+  "end": 0.88
+ },
+ {
+  "w": "was",
+  "start": 0.94,
+  "end": 1.12
+ },
+ {
+  "w": "grown",
+  "start": 1.173,
+  "end": 1.44
+ },
+ {
+  "w": "in",
+  "start": 1.467,
+  "end": 1.52
+ },
+ {
+  "w": "the",
+  "start": 1.54,
+  "end": 1.6
+ },
+ {
+  "w": "arboretum.",
+  "start": 1.66,
+  "end": 3.04
+ },
+ {
+  "w": "I",
+  "start": 3.16,
+  "end": 3.28
+ },
+ {
+  "w": "suspect",
+  "start": 3.31,
+  "end": 3.52
+ },
+ {
+  "w": "it",
+  "start": 3.573,
+  "end": 3.68
+ },
+ {
+  "w": "went",
+  "start": 3.712,
+  "end": 3.84
+ },
+ {
+  "w": "back",
+  "start": 3.888,
+  "end": 4.08
+ },
+ {
+  "w": "to",
+  "start": 4.107,
+  "end": 4.16
+ },
+ {
+  "w": "visit.",
+  "start": 4.227,
+  "end": 4.64
+ },
+ {
+  "w": "Bring",
+  "start": 4.787,
+  "end": 5.52
+ },
+ {
+  "w": "the",
+  "start": 5.56,
+  "end": 5.68
+ },
+ {
+  "w": "lodestone.",
+  "start": 5.74,
+  "end": 6.72
+ }
+]

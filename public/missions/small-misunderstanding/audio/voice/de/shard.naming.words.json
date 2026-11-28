@@ -1,0 +1,117 @@
+[
+ {
+  "w": "Schiffe",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "w": "geben",
+  "start": 0.36,
+  "end": 0.56
+ },
+ {
+  "w": "sich",
+  "start": 0.592,
+  "end": 0.72
+ },
+ {
+  "w": "ihre",
+  "start": 0.752,
+  "end": 0.88
+ },
+ {
+  "w": "Namen",
+  "start": 0.933,
+  "end": 1.2
+ },
+ {
+  "w": "selbst.",
+  "start": 1.257,
+  "end": 1.76
+ },
+ {
+  "w": "Meine",
+  "start": 1.973,
+  "end": 2.48
+ },
+ {
+  "w": "Schwester",
+  "start": 2.528,
+  "end": 2.96
+ },
+ {
+  "w": "heißt",
+  "start": 3.024,
+  "end": 3.52
+ },
+ {
+  "w": "Streng",
+  "start": 3.568,
+  "end": 3.84
+ },
+ {
+  "w": "Genommen",
+  "start": 3.88,
+  "end": 4.16
+ },
+ {
+  "w": "Noch",
+  "start": 4.213,
+  "end": 4.321
+ },
+ {
+  "w": "Mittagessen.",
+  "start": 4.368,
+  "end": 5.12
+ },
+ {
+  "w": "Ihre",
+  "start": 5.296,
+  "end": 6.0
+ },
+ {
+  "w": "beste",
+  "start": 6.053,
+  "end": 6.32
+ },
+ {
+  "w": "Freundin",
+  "start": 6.366,
+  "end": 6.72
+ },
+ {
+  "w": "heißt",
+  "start": 6.784,
+  "end": 7.04
+ },
+ {
+  "w": "Frag",
+  "start": 7.216,
+  "end": 7.92
+ },
+ {
+  "w": "Mich",
+  "start": 7.952,
+  "end": 8.08
+ },
+ {
+  "w": "Nach",
+  "start": 8.112,
+  "end": 8.24
+ },
+ {
+  "w": "Dem",
+  "start": 8.28,
+  "end": 8.4
+ },
+ {
+  "w": "Tee",
+  "start": 8.46,
+  "end": 8.64
+ },
+ {
+  "w": "Nochmal.",
+  "start": 8.667,
+  "end": 9.2
+ }
+]

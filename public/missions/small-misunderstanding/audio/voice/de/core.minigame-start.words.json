@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Bring",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "die",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "w": "drei",
+  "start": 0.352,
+  "end": 0.48
+ },
+ {
+  "w": "Regler",
+  "start": 0.54,
+  "end": 0.8
+ },
+ {
+  "w": "auf",
+  "start": 0.84,
+  "end": 0.96
+ },
+ {
+  "w": "meine",
+  "start": 0.987,
+  "end": 1.12
+ },
+ {
+  "w": "Wellenform.",
+  "start": 1.168,
+  "end": 2.24
+ },
+ {
+  "w": "Tonhöhe,",
+  "start": 2.32,
+  "end": 3.12
+ },
+ {
+  "w": "Wärme",
+  "start": 3.16,
+  "end": 3.52
+ },
+ {
+  "w": "und",
+  "start": 3.56,
+  "end": 3.68
+ },
+ {
+  "w": "Lautstärke.",
+  "start": 3.72,
+  "end": 4.72
+ },
+ {
+  "w": "Ungefähr",
+  "start": 4.853,
+  "end": 5.44
+ },
+ {
+  "w": "reicht",
+  "start": 5.467,
+  "end": 5.6
+ },
+ {
+  "w": "völlig.",
+  "start": 5.68,
+  "end": 6.72
+ }
+]

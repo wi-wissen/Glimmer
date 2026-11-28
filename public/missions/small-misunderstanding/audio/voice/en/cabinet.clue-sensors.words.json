@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Pip's",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "sensors",
+  "start": 0.31,
+  "end": 0.8
+ },
+ {
+  "w": "are",
+  "start": 0.84,
+  "end": 0.96
+ },
+ {
+  "w": "a",
+  "start": 1.04,
+  "end": 1.12
+ },
+ {
+  "w": "hobby",
+  "start": 1.173,
+  "end": 1.44
+ },
+ {
+  "w": "project.",
+  "start": 1.51,
+  "end": 2.08
+ },
+ {
+  "w": "I",
+  "start": 2.48,
+  "end": 2.88
+ },
+ {
+  "w": "built",
+  "start": 2.92,
+  "end": 3.12
+ },
+ {
+  "w": "them",
+  "start": 3.152,
+  "end": 3.28
+ },
+ {
+  "w": "on",
+  "start": 3.307,
+  "end": 3.36
+ },
+ {
+  "w": "a",
+  "start": 3.4,
+  "end": 3.44
+ },
+ {
+  "w": "Tuesday.",
+  "start": 3.51,
+  "end": 4.16
+ },
+ {
+  "w": "They",
+  "start": 4.32,
+  "end": 4.96
+ },
+ {
+  "w": "were",
+  "start": 4.992,
+  "end": 5.12
+ },
+ {
+  "w": "wrong",
+  "start": 5.173,
+  "end": 5.44
+ },
+ {
+  "w": "by",
+  "start": 5.52,
+  "end": 5.68
+ },
+ {
+  "w": "Wednesday.",
+  "start": 5.744,
+  "end": 6.4
+ }
+]

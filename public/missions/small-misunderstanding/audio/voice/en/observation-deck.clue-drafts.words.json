@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Speech",
+  "start": 0.0,
+  "end": 0.48
+ },
+ {
+  "w": "drafts.",
+  "start": 0.56,
+  "end": 1.28
+ },
+ {
+  "w": "Forty-six",
+  "start": 1.32,
+  "end": 1.92
+ },
+ {
+  "w": "of",
+  "start": 1.973,
+  "end": 2.08
+ },
+ {
+  "w": "them.",
+  "start": 2.128,
+  "end": 2.52
+ },
+ {
+  "w": "All",
+  "start": 2.57,
+  "end": 2.72
+ },
+ {
+  "w": "crossed",
+  "start": 2.77,
+  "end": 3.12
+ },
+ {
+  "w": "out.",
+  "start": 3.2,
+  "end": 3.68
+ }
+]

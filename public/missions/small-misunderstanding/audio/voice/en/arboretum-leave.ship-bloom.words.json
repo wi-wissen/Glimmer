@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Do",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "take",
+  "start": 0.144,
+  "end": 0.4
+ },
+ {
+  "w": "the",
+  "start": 0.42,
+  "end": 0.48
+ },
+ {
+  "w": "lantern",
+  "start": 0.54,
+  "end": 0.96
+ },
+ {
+  "w": "bloom.",
+  "start": 1.013,
+  "end": 1.68
+ },
+ {
+  "w": "It",
+  "start": 1.813,
+  "end": 2.08
+ },
+ {
+  "w": "may",
+  "start": 2.1,
+  "end": 2.16
+ },
+ {
+  "w": "be",
+  "start": 2.213,
+  "end": 2.32
+ },
+ {
+  "w": "useful",
+  "start": 2.4,
+  "end": 2.88
+ },
+ {
+  "w": "somewhere",
+  "start": 2.928,
+  "end": 3.36
+ },
+ {
+  "w": "dark.",
+  "start": 3.456,
+  "end": 3.92
+ }
+]

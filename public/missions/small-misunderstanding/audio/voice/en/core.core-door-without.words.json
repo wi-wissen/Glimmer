@@ -1,0 +1,72 @@
+[
+ {
+  "w": "This",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "hatch",
+  "start": 0.213,
+  "end": 0.48
+ },
+ {
+  "w": "will",
+  "start": 0.512,
+  "end": 0.64
+ },
+ {
+  "w": "not",
+  "start": 0.7,
+  "end": 0.88
+ },
+ {
+  "w": "budge.",
+  "start": 0.92,
+  "end": 1.44
+ },
+ {
+  "w": "Something",
+  "start": 1.512,
+  "end": 2.16
+ },
+ {
+  "w": "small",
+  "start": 2.253,
+  "end": 2.72
+ },
+ {
+  "w": "and",
+  "start": 2.8,
+  "end": 3.04
+ },
+ {
+  "w": "wedge-shaped",
+  "start": 3.107,
+  "end": 3.76
+ },
+ {
+  "w": "from",
+  "start": 3.776,
+  "end": 3.84
+ },
+ {
+  "w": "the",
+  "start": 3.86,
+  "end": 3.92
+ },
+ {
+  "w": "workshop",
+  "start": 3.973,
+  "end": 4.4
+ },
+ {
+  "w": "might",
+  "start": 4.44,
+  "end": 4.64
+ },
+ {
+  "w": "help.",
+  "start": 4.688,
+  "end": 5.04
+ }
+]

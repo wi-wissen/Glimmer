@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Ein",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "sauberer",
+  "start": 0.133,
+  "end": 0.48
+ },
+ {
+  "w": "Ton.",
+  "start": 0.6,
+  "end": 1.24
+ },
+ {
+  "w": "Wunderbar.",
+  "start": 1.38,
+  "end": 2.44
+ },
+ {
+  "w": "Jetzt",
+  "start": 2.5,
+  "end": 2.8
+ },
+ {
+  "w": "können",
+  "start": 2.834,
+  "end": 3.04
+ },
+ {
+  "w": "wir",
+  "start": 3.06,
+  "end": 3.12
+ },
+ {
+  "w": "das",
+  "start": 3.18,
+  "end": 3.36
+ },
+ {
+  "w": "Lied",
+  "start": 3.4,
+  "end": 3.52
+ },
+ {
+  "w": "stimmen.",
+  "start": 3.568,
+  "end": 5.36
+ }
+]

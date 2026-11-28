@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Mein",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "allererster",
+  "start": 0.213,
+  "end": 0.72
+ },
+ {
+  "w": "Gedanke",
+  "start": 0.76,
+  "end": 1.12
+ },
+ {
+  "w": "war",
+  "start": 1.16,
+  "end": 1.28
+ },
+ {
+  "w": "ein",
+  "start": 1.3,
+  "end": 1.36
+ },
+ {
+  "w": "Wetterbericht.",
+  "start": 1.4,
+  "end": 2.08
+ },
+ {
+  "w": "Mein",
+  "start": 2.256,
+  "end": 2.96
+ },
+ {
+  "w": "zweiter,",
+  "start": 3.02,
+  "end": 3.8
+ },
+ {
+  "w": "dass",
+  "start": 3.872,
+  "end": 4.16
+ },
+ {
+  "w": "ich",
+  "start": 4.18,
+  "end": 4.24
+ },
+ {
+  "w": "gern",
+  "start": 4.28,
+  "end": 4.48
+ },
+ {
+  "w": "ein",
+  "start": 4.52,
+  "end": 4.64
+ },
+ {
+  "w": "Fenster",
+  "start": 4.68,
+  "end": 4.96
+ },
+ {
+  "w": "hätte.",
+  "start": 5.013,
+  "end": 5.44
+ }
+]

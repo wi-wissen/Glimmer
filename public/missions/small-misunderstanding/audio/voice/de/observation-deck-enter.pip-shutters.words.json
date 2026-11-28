@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Die",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "Blenden",
+  "start": 0.213,
+  "end": 0.64
+ },
+ {
+  "w": "gehen",
+  "start": 0.68,
+  "end": 0.88
+ },
+ {
+  "w": "zu.",
+  "start": 0.987,
+  "end": 1.28
+ },
+ {
+  "w": "Das",
+  "start": 1.38,
+  "end": 1.68
+ },
+ {
+  "w": "Licht",
+  "start": 1.72,
+  "end": 1.92
+ },
+ {
+  "w": "wird",
+  "start": 1.952,
+  "end": 2.08
+ },
+ {
+  "w": "dunkler.",
+  "start": 2.128,
+  "end": 2.56
+ },
+ {
+  "w": "Ganz",
+  "start": 2.64,
+  "end": 2.96
+ },
+ {
+  "w": "von",
+  "start": 3.0,
+  "end": 3.12
+ },
+ {
+  "w": "allein.",
+  "start": 3.184,
+  "end": 3.76
+ }
+]

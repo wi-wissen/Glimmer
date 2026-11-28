@@ -1,0 +1,102 @@
+[
+ {
+  "w": "This",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "console",
+  "start": 0.23,
+  "end": 0.72
+ },
+ {
+  "w": "tunes",
+  "start": 0.787,
+  "end": 1.12
+ },
+ {
+  "w": "my",
+  "start": 1.173,
+  "end": 1.28
+ },
+ {
+  "w": "song.",
+  "start": 1.36,
+  "end": 1.96
+ },
+ {
+  "w": "It",
+  "start": 2.053,
+  "end": 2.24
+ },
+ {
+  "w": "needs",
+  "start": 2.28,
+  "end": 2.48
+ },
+ {
+  "w": "a",
+  "start": 2.52,
+  "end": 2.56
+ },
+ {
+  "w": "clean",
+  "start": 2.613,
+  "end": 2.88
+ },
+ {
+  "w": "reference",
+  "start": 2.928,
+  "end": 3.36
+ },
+ {
+  "w": "tone.",
+  "start": 3.44,
+  "end": 4.32
+ },
+ {
+  "w": "The",
+  "start": 4.46,
+  "end": 4.88
+ },
+ {
+  "w": "silver",
+  "start": 4.926,
+  "end": 5.2
+ },
+ {
+  "w": "tuning",
+  "start": 5.257,
+  "end": 5.6
+ },
+ {
+  "w": "fork",
+  "start": 5.664,
+  "end": 5.92
+ },
+ {
+  "w": "from",
+  "start": 5.952,
+  "end": 6.08
+ },
+ {
+  "w": "the",
+  "start": 6.1,
+  "end": 6.16
+ },
+ {
+  "w": "cabinet",
+  "start": 6.22,
+  "end": 6.64
+ },
+ {
+  "w": "would",
+  "start": 6.667,
+  "end": 6.8
+ },
+ {
+  "w": "do.",
+  "start": 6.88,
+  "end": 7.92
+ }
+]

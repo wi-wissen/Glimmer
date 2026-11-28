@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Das",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Aussichtsdeck.",
+  "start": 0.128,
+  "end": 1.36
+ },
+ {
+  "w": "Und",
+  "start": 1.5,
+  "end": 1.92
+ },
+ {
+  "w": "da",
+  "start": 1.973,
+  "end": 2.08
+ },
+ {
+  "w": "ist",
+  "start": 2.14,
+  "end": 2.32
+ },
+ {
+  "w": "Hush,",
+  "start": 2.36,
+  "end": 3.04
+ },
+ {
+  "w": "die",
+  "start": 3.14,
+  "end": 3.44
+ },
+ {
+  "w": "Heimat",
+  "start": 3.467,
+  "end": 3.84
+ },
+ {
+  "w": "der",
+  "start": 3.86,
+  "end": 3.92
+ },
+ {
+  "w": "Stillsänger.",
+  "start": 3.973,
+  "end": 4.64
+ }
+]

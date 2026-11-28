@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Da",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "hat",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "w": "wohl",
+  "start": 0.272,
+  "end": 0.4
+ },
+ {
+  "w": "jemand",
+  "start": 0.434,
+  "end": 0.64
+ },
+ {
+  "w": "eine",
+  "start": 0.672,
+  "end": 0.8
+ },
+ {
+  "w": "Begrüßung",
+  "start": 0.84,
+  "end": 1.28
+ },
+ {
+  "w": "geübt.",
+  "start": 1.333,
+  "end": 2.08
+ },
+ {
+  "w": "Jemand",
+  "start": 2.24,
+  "end": 2.64
+ },
+ {
+  "w": "mit",
+  "start": 2.7,
+  "end": 2.88
+ },
+ {
+  "w": "sehr",
+  "start": 2.944,
+  "end": 3.2
+ },
+ {
+  "w": "hohen",
+  "start": 3.24,
+  "end": 3.44
+ },
+ {
+  "w": "Ansprüchen.",
+  "start": 3.52,
+  "end": 4.24
+ }
+]

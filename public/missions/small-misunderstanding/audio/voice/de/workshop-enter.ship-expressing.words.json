@@ -1,0 +1,47 @@
+[
+ {
+  "w": "Der",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Fabrikator",
+  "start": 0.12,
+  "end": 0.72
+ },
+ {
+  "w": "drückt",
+  "start": 0.747,
+  "end": 1.04
+ },
+ {
+  "w": "sich",
+  "start": 1.056,
+  "end": 1.12
+ },
+ {
+  "w": "aus.",
+  "start": 1.2,
+  "end": 1.52
+ },
+ {
+  "w": "Das",
+  "start": 1.7,
+  "end": 2.24
+ },
+ {
+  "w": "macht",
+  "start": 2.267,
+  "end": 2.4
+ },
+ {
+  "w": "er",
+  "start": 2.427,
+  "end": 2.48
+ },
+ {
+  "w": "manchmal.",
+  "start": 2.54,
+  "end": 3.04
+ }
+]

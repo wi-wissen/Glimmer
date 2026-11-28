@@ -1,0 +1,62 @@
+[
+ {
+  "w": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "observation",
+  "start": 0.133,
+  "end": 0.72
+ },
+ {
+  "w": "deck.",
+  "start": 0.784,
+  "end": 1.12
+ },
+ {
+  "w": "And",
+  "start": 1.36,
+  "end": 2.08
+ },
+ {
+  "w": "there",
+  "start": 2.12,
+  "end": 2.32
+ },
+ {
+  "w": "is",
+  "start": 2.373,
+  "end": 2.48
+ },
+ {
+  "w": "Hush,",
+  "start": 2.52,
+  "end": 2.96
+ },
+ {
+  "w": "the",
+  "start": 3.06,
+  "end": 3.36
+ },
+ {
+  "w": "home",
+  "start": 3.44,
+  "end": 3.76
+ },
+ {
+  "w": "of",
+  "start": 3.813,
+  "end": 3.92
+ },
+ {
+  "w": "the",
+  "start": 3.94,
+  "end": 4.0
+ },
+ {
+  "w": "Quiet-Singers.",
+  "start": 4.067,
+  "end": 4.96
+ }
+]

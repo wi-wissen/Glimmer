@@ -1,0 +1,137 @@
+[
+ {
+  "w": "Pip",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "habe",
+  "start": 0.272,
+  "end": 0.4
+ },
+ {
+  "w": "ich",
+  "start": 0.44,
+  "end": 0.56
+ },
+ {
+  "w": "an",
+  "start": 0.587,
+  "end": 0.64
+ },
+ {
+  "w": "einem",
+  "start": 0.68,
+  "end": 0.88
+ },
+ {
+  "w": "ruhigen",
+  "start": 0.92,
+  "end": 1.2
+ },
+ {
+  "w": "Nachmittag",
+  "start": 1.248,
+  "end": 1.68
+ },
+ {
+  "w": "gebaut.",
+  "start": 1.74,
+  "end": 2.16
+ },
+ {
+  "w": "Ich",
+  "start": 2.36,
+  "end": 2.96
+ },
+ {
+  "w": "habe",
+  "start": 3.008,
+  "end": 3.2
+ },
+ {
+  "w": "ihm",
+  "start": 3.24,
+  "end": 3.36
+ },
+ {
+  "w": "eine",
+  "start": 3.408,
+  "end": 3.6
+ },
+ {
+  "w": "eigene",
+  "start": 3.64,
+  "end": 3.92
+ },
+ {
+  "w": "Meinung",
+  "start": 3.968,
+  "end": 4.24
+ },
+ {
+  "w": "gegeben,",
+  "start": 4.293,
+  "end": 4.88
+ },
+ {
+  "w": "nur",
+  "start": 4.92,
+  "end": 5.04
+ },
+ {
+  "w": "um",
+  "start": 5.093,
+  "end": 5.2
+ },
+ {
+  "w": "zu",
+  "start": 5.253,
+  "end": 5.36
+ },
+ {
+  "w": "sehen,",
+  "start": 5.4,
+  "end": 5.6
+ },
+ {
+  "w": "was",
+  "start": 5.64,
+  "end": 5.76
+ },
+ {
+  "w": "passiert.",
+  "start": 5.808,
+  "end": 6.72
+ },
+ {
+  "w": "Ich",
+  "start": 6.84,
+  "end": 7.2
+ },
+ {
+  "w": "finde",
+  "start": 7.24,
+  "end": 7.44
+ },
+ {
+  "w": "es",
+  "start": 7.493,
+  "end": 7.6
+ },
+ {
+  "w": "immer",
+  "start": 7.627,
+  "end": 7.76
+ },
+ {
+  "w": "noch",
+  "start": 7.792,
+  "end": 7.92
+ },
+ {
+  "w": "heraus.",
+  "start": 8.0,
+  "end": 8.48
+ }
+]

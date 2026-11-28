@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Schiff.",
+  "start": 0.0,
+  "end": 0.48
+ },
+ {
+  "w": "Der",
+  "start": 0.54,
+  "end": 0.72
+ },
+ {
+  "w": "Wartungsauftrag.",
+  "start": 0.8,
+  "end": 1.76
+ },
+ {
+  "w": "Da",
+  "start": 1.84,
+  "end": 2.0
+ },
+ {
+  "w": "steht",
+  "start": 2.04,
+  "end": 2.24
+ },
+ {
+  "w": "deine",
+  "start": 2.267,
+  "end": 2.4
+ },
+ {
+  "w": "Unterschrift",
+  "start": 2.446,
+  "end": 2.96
+ },
+ {
+  "w": "drauf.",
+  "start": 3.0,
+  "end": 3.6
+ }
+]

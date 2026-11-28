@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Crystals",
+  "start": 0.0,
+  "end": 0.48
+ },
+ {
+  "w": "do",
+  "start": 0.507,
+  "end": 0.56
+ },
+ {
+  "w": "not",
+  "start": 0.62,
+  "end": 0.8
+ },
+ {
+  "w": "visit",
+  "start": 0.84,
+  "end": 1.04
+ },
+ {
+  "w": "places,",
+  "start": 1.131,
+  "end": 1.76
+ },
+ {
+  "w": "Ship.",
+  "start": 1.808,
+  "end": 2.08
+ },
+ {
+  "w": "Saboteurs",
+  "start": 2.2,
+  "end": 3.2
+ },
+ {
+  "w": "do.",
+  "start": 3.28,
+  "end": 3.76
+ },
+ {
+  "w": "Write",
+  "start": 3.813,
+  "end": 4.08
+ },
+ {
+  "w": "that",
+  "start": 4.112,
+  "end": 4.24
+ },
+ {
+  "w": "down.",
+  "start": 4.32,
+  "end": 4.8
+ }
+]

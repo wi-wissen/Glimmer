@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Hier",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "ist",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "w": "der",
+  "start": 0.34,
+  "end": 0.4
+ },
+ {
+  "w": "Wartungsauftrag",
+  "start": 0.44,
+  "end": 1.2
+ },
+ {
+  "w": "für",
+  "start": 1.24,
+  "end": 1.36
+ },
+ {
+  "w": "die",
+  "start": 1.38,
+  "end": 1.44
+ },
+ {
+  "w": "Spule.",
+  "start": 1.493,
+  "end": 2.12
+ },
+ {
+  "w": "Unterschrieben",
+  "start": 2.149,
+  "end": 2.64
+ },
+ {
+  "w": "von",
+  "start": 2.68,
+  "end": 2.8
+ },
+ {
+  "w": "dir,",
+  "start": 2.88,
+  "end": 3.28
+ },
+ {
+  "w": "Schiff.",
+  "start": 3.326,
+  "end": 3.84
+ }
+]

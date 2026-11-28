@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Sie",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "wurde",
+  "start": 0.12,
+  "end": 0.32
+ },
+ {
+  "w": "zur",
+  "start": 0.36,
+  "end": 0.48
+ },
+ {
+  "w": "Wartung",
+  "start": 0.52,
+  "end": 0.8
+ },
+ {
+  "w": "zurückgegeben.",
+  "start": 0.834,
+  "end": 1.92
+ },
+ {
+  "w": "Laut",
+  "start": 2.08,
+  "end": 2.56
+ },
+ {
+  "w": "Auftrag.",
+  "start": 2.64,
+  "end": 3.28
+ },
+ {
+  "w": "Suchen",
+  "start": 3.504,
+  "end": 4.48
+ },
+ {
+  "w": "wir",
+  "start": 4.5,
+  "end": 4.56
+ },
+ {
+  "w": "einen",
+  "start": 4.587,
+  "end": 4.72
+ },
+ {
+  "w": "Weg",
+  "start": 4.78,
+  "end": 4.96
+ },
+ {
+  "w": "hinein.",
+  "start": 5.0,
+  "end": 5.44
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Suspect",
+  "start": 0.0,
+  "end": 0.48
+ },
+ {
+  "w": "list,",
+  "start": 0.528,
+  "end": 0.88
+ },
+ {
+  "w": "entry",
+  "start": 0.947,
+  "end": 1.28
+ },
+ {
+  "w": "four.",
+  "start": 1.344,
+  "end": 1.92
+ },
+ {
+  "w": "You,",
+  "start": 1.98,
+  "end": 2.48
+ },
+ {
+  "w": "Technician.",
+  "start": 2.509,
+  "end": 3.04
+ },
+ {
+  "w": "No.",
+  "start": 3.2,
+  "end": 3.84
+ },
+ {
+  "w": "Sorry.",
+  "start": 3.893,
+  "end": 4.4
+ },
+ {
+  "w": "Crossed",
+  "start": 4.44,
+  "end": 4.72
+ },
+ {
+  "w": "out.",
+  "start": 4.78,
+  "end": 5.16
+ },
+ {
+  "w": "You",
+  "start": 5.21,
+  "end": 5.36
+ },
+ {
+  "w": "have",
+  "start": 5.408,
+  "end": 5.6
+ },
+ {
+  "w": "very",
+  "start": 5.68,
+  "end": 6.0
+ },
+ {
+  "w": "honest",
+  "start": 6.057,
+  "end": 6.4
+ },
+ {
+  "w": "elbows.",
+  "start": 6.491,
+  "end": 7.28
+ }
+]

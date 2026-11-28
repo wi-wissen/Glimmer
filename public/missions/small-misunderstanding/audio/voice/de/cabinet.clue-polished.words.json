@@ -1,0 +1,92 @@
+[
+ {
+  "w": "Wer",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "auch",
+  "start": 0.192,
+  "end": 0.32
+ },
+ {
+  "w": "immer",
+  "start": 0.36,
+  "end": 0.56
+ },
+ {
+  "w": "das",
+  "start": 0.62,
+  "end": 0.8
+ },
+ {
+  "w": "war,",
+  "start": 0.86,
+  "end": 1.12
+ },
+ {
+  "w": "hat",
+  "start": 1.14,
+  "end": 1.2
+ },
+ {
+  "w": "das",
+  "start": 1.24,
+  "end": 1.36
+ },
+ {
+  "w": "Glas",
+  "start": 1.424,
+  "end": 1.68
+ },
+ {
+  "w": "poliert.",
+  "start": 1.74,
+  "end": 2.24
+ },
+ {
+  "w": "Entweder",
+  "start": 2.34,
+  "end": 2.88
+ },
+ {
+  "w": "ein",
+  "start": 2.92,
+  "end": 3.04
+ },
+ {
+  "w": "sehr",
+  "start": 3.088,
+  "end": 3.28
+ },
+ {
+  "w": "reinlicher",
+  "start": 3.344,
+  "end": 3.84
+ },
+ {
+  "w": "Dieb.",
+  "start": 3.92,
+  "end": 4.4
+ },
+ {
+  "w": "Oder",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "w": "ein",
+  "start": 5.08,
+  "end": 5.2
+ },
+ {
+  "w": "sehr",
+  "start": 5.264,
+  "end": 5.52
+ },
+ {
+  "w": "schuldbewusster.",
+  "start": 5.56,
+  "end": 6.96
+ }
+]

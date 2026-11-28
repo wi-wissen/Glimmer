@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Hallo.",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "w": "Ich",
+  "start": 0.62,
+  "end": 1.28
+ },
+ {
+  "w": "bin",
+  "start": 1.32,
+  "end": 1.44
+ },
+ {
+  "w": "ein",
+  "start": 1.48,
+  "end": 1.6
+ },
+ {
+  "w": "bisschen",
+  "start": 1.64,
+  "end": 1.84
+ },
+ {
+  "w": "nervös.",
+  "start": 1.888,
+  "end": 2.48
+ },
+ {
+  "w": "Was",
+  "start": 2.76,
+  "end": 3.6
+ },
+ {
+  "w": "für",
+  "start": 3.64,
+  "end": 3.76
+ },
+ {
+  "w": "eine",
+  "start": 3.792,
+  "end": 3.92
+ },
+ {
+  "w": "furchtbare",
+  "start": 4.0,
+  "end": 4.56
+ },
+ {
+  "w": "Rede.",
+  "start": 4.624,
+  "end": 5.68
+ }
+]

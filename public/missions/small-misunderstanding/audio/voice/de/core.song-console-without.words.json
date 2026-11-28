@@ -1,0 +1,102 @@
+[
+ {
+  "w": "An",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "dieser",
+  "start": 0.126,
+  "end": 0.4
+ },
+ {
+  "w": "Konsole",
+  "start": 0.44,
+  "end": 0.8
+ },
+ {
+  "w": "wird",
+  "start": 0.832,
+  "end": 0.96
+ },
+ {
+  "w": "mein",
+  "start": 0.992,
+  "end": 1.12
+ },
+ {
+  "w": "Lied",
+  "start": 1.16,
+  "end": 1.28
+ },
+ {
+  "w": "gestimmt.",
+  "start": 1.328,
+  "end": 1.84
+ },
+ {
+  "w": "Sie",
+  "start": 2.02,
+  "end": 2.56
+ },
+ {
+  "w": "braucht",
+  "start": 2.6,
+  "end": 2.88
+ },
+ {
+  "w": "einen",
+  "start": 2.92,
+  "end": 3.12
+ },
+ {
+  "w": "sauberen",
+  "start": 3.173,
+  "end": 3.52
+ },
+ {
+  "w": "Referenzton.",
+  "start": 3.573,
+  "end": 4.84
+ },
+ {
+  "w": "Die",
+  "start": 4.97,
+  "end": 5.36
+ },
+ {
+  "w": "silberne",
+  "start": 5.42,
+  "end": 5.76
+ },
+ {
+  "w": "Stimmgabel",
+  "start": 5.808,
+  "end": 6.32
+ },
+ {
+  "w": "aus",
+  "start": 6.36,
+  "end": 6.48
+ },
+ {
+  "w": "dem",
+  "start": 6.52,
+  "end": 6.64
+ },
+ {
+  "w": "Kabinett",
+  "start": 6.68,
+  "end": 7.04
+ },
+ {
+  "w": "wäre",
+  "start": 7.088,
+  "end": 7.28
+ },
+ {
+  "w": "ideal.",
+  "start": 7.373,
+  "end": 8.8
+ }
+]

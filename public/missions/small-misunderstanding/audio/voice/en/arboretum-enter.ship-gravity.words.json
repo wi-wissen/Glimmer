@@ -1,0 +1,52 @@
+[
+ {
+  "w": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "arboretum.",
+  "start": 0.14,
+  "end": 1.48
+ },
+ {
+  "w": "The",
+  "start": 1.65,
+  "end": 2.16
+ },
+ {
+  "w": "gravity",
+  "start": 2.22,
+  "end": 2.64
+ },
+ {
+  "w": "here",
+  "start": 2.688,
+  "end": 2.88
+ },
+ {
+  "w": "is",
+  "start": 2.933,
+  "end": 3.04
+ },
+ {
+  "w": "behaving",
+  "start": 3.084,
+  "end": 3.44
+ },
+ {
+  "w": "exactly",
+  "start": 3.52,
+  "end": 4.08
+ },
+ {
+  "w": "as",
+  "start": 4.133,
+  "end": 4.24
+ },
+ {
+  "w": "intended.",
+  "start": 4.293,
+  "end": 5.36
+ }
+]

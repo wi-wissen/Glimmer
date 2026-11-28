@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Everything",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "w": "has",
+  "start": 0.46,
+  "end": 0.64
+ },
+ {
+  "w": "moved",
+  "start": 0.707,
+  "end": 1.04
+ },
+ {
+  "w": "overnight.",
+  "start": 1.096,
+  "end": 2.0
+ },
+ {
+  "w": "Somebody",
+  "start": 2.044,
+  "end": 2.4
+ },
+ {
+  "w": "sorted",
+  "start": 2.469,
+  "end": 2.88
+ },
+ {
+  "w": "it",
+  "start": 2.907,
+  "end": 2.96
+ },
+ {
+  "w": "all",
+  "start": 3.02,
+  "end": 3.2
+ },
+ {
+  "w": "by",
+  "start": 3.253,
+  "end": 3.36
+ },
+ {
+  "w": "how",
+  "start": 3.4,
+  "end": 3.52
+ },
+ {
+  "w": "embarrassing",
+  "start": 3.569,
+  "end": 4.16
+ },
+ {
+  "w": "it",
+  "start": 4.213,
+  "end": 4.32
+ },
+ {
+  "w": "is.",
+  "start": 4.427,
+  "end": 4.88
+ }
+]

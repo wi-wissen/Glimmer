@@ -1,0 +1,92 @@
+[
+ {
+  "w": "Take",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "the",
+  "start": 0.2,
+  "end": 0.32
+ },
+ {
+  "w": "door",
+  "start": 0.352,
+  "end": 0.48
+ },
+ {
+  "w": "shim",
+  "start": 0.528,
+  "end": 0.72
+ },
+ {
+  "w": "with",
+  "start": 0.752,
+  "end": 0.88
+ },
+ {
+  "w": "you.",
+  "start": 0.94,
+  "end": 1.56
+ },
+ {
+  "w": "Doors",
+  "start": 1.633,
+  "end": 2.0
+ },
+ {
+  "w": "can",
+  "start": 2.04,
+  "end": 2.16
+ },
+ {
+  "w": "be",
+  "start": 2.187,
+  "end": 2.24
+ },
+ {
+  "w": "stubborn",
+  "start": 2.284,
+  "end": 2.64
+ },
+ {
+  "w": "near",
+  "start": 2.672,
+  "end": 2.8
+ },
+ {
+  "w": "the",
+  "start": 2.84,
+  "end": 2.96
+ },
+ {
+  "w": "core.",
+  "start": 3.024,
+  "end": 3.36
+ },
+ {
+  "w": "The",
+  "start": 3.66,
+  "end": 4.56
+ },
+ {
+  "w": "observation",
+  "start": 4.607,
+  "end": 5.12
+ },
+ {
+  "w": "deck",
+  "start": 5.152,
+  "end": 5.28
+ },
+ {
+  "w": "is",
+  "start": 5.333,
+  "end": 5.44
+ },
+ {
+  "w": "next.",
+  "start": 5.504,
+  "end": 6.32
+ }
+]

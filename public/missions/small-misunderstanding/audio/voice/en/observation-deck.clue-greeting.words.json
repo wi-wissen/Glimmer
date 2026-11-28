@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Someone",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "w": "has",
+  "start": 0.36,
+  "end": 0.48
+ },
+ {
+  "w": "been",
+  "start": 0.512,
+  "end": 0.64
+ },
+ {
+  "w": "practising",
+  "start": 0.707,
+  "end": 1.28
+ },
+ {
+  "w": "a",
+  "start": 1.32,
+  "end": 1.36
+ },
+ {
+  "w": "greeting.",
+  "start": 1.422,
+  "end": 2.0
+ },
+ {
+  "w": "Someone",
+  "start": 2.14,
+  "end": 3.12
+ },
+ {
+  "w": "has",
+  "start": 3.22,
+  "end": 3.52
+ },
+ {
+  "w": "very",
+  "start": 3.6,
+  "end": 3.92
+ },
+ {
+  "w": "high",
+  "start": 3.968,
+  "end": 4.16
+ },
+ {
+  "w": "standards.",
+  "start": 4.224,
+  "end": 4.96
+ }
+]

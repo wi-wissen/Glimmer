@@ -1,0 +1,107 @@
+[
+ {
+  "w": "Schiff.",
+  "start": 0.0,
+  "end": 0.56
+ },
+ {
+  "w": "Der",
+  "start": 0.66,
+  "end": 0.96
+ },
+ {
+  "w": "Saboteur",
+  "start": 1.02,
+  "end": 1.52
+ },
+ {
+  "w": "unterschreibt",
+  "start": 1.577,
+  "end": 2.16
+ },
+ {
+  "w": "mit",
+  "start": 2.2,
+  "end": 2.32
+ },
+ {
+  "w": "deinem",
+  "start": 2.373,
+  "end": 2.64
+ },
+ {
+  "w": "Namen,",
+  "start": 2.707,
+  "end": 3.2
+ },
+ {
+  "w": "schreibt",
+  "start": 3.24,
+  "end": 3.52
+ },
+ {
+  "w": "deine",
+  "start": 3.56,
+  "end": 3.76
+ },
+ {
+  "w": "Reden",
+  "start": 3.84,
+  "end": 4.16
+ },
+ {
+  "w": "und",
+  "start": 4.24,
+  "end": 4.48
+ },
+ {
+  "w": "schließt",
+  "start": 4.52,
+  "end": 4.88
+ },
+ {
+  "w": "deine",
+  "start": 4.92,
+  "end": 5.12
+ },
+ {
+  "w": "Augen.",
+  "start": 5.2,
+  "end": 5.76
+ },
+ {
+  "w": "Ich",
+  "start": 5.82,
+  "end": 6.0
+ },
+ {
+  "w": "glaube,",
+  "start": 6.053,
+  "end": 6.48
+ },
+ {
+  "w": "ich",
+  "start": 6.52,
+  "end": 6.64
+ },
+ {
+  "w": "weiß,",
+  "start": 6.704,
+  "end": 7.04
+ },
+ {
+  "w": "wer",
+  "start": 7.06,
+  "end": 7.12
+ },
+ {
+  "w": "es",
+  "start": 7.173,
+  "end": 7.28
+ },
+ {
+  "w": "ist.",
+  "start": 7.36,
+  "end": 7.84
+ }
+]

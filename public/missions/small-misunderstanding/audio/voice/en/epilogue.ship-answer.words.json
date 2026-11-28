@@ -1,0 +1,52 @@
+[
+ {
+  "w": "They",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "are",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "w": "answering.",
+  "start": 0.304,
+  "end": 1.24
+ },
+ {
+  "w": "A",
+  "start": 1.42,
+  "end": 1.6
+ },
+ {
+  "w": "chord.",
+  "start": 1.68,
+  "end": 2.36
+ },
+ {
+  "w": "Slightly",
+  "start": 2.5,
+  "end": 2.88
+ },
+ {
+  "w": "off-key,",
+  "start": 2.92,
+  "end": 3.6
+ },
+ {
+  "w": "and",
+  "start": 3.66,
+  "end": 3.84
+ },
+ {
+  "w": "very",
+  "start": 3.92,
+  "end": 4.24
+ },
+ {
+  "w": "nervous.",
+  "start": 4.3,
+  "end": 5.84
+ }
+]

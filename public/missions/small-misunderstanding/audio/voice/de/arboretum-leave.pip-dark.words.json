@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Warum",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "sollte",
+  "start": 0.274,
+  "end": 0.48
+ },
+ {
+  "w": "es",
+  "start": 0.533,
+  "end": 0.64
+ },
+ {
+  "w": "irgendwo",
+  "start": 0.674,
+  "end": 0.96
+ },
+ {
+  "w": "dunkel",
+  "start": 1.008,
+  "end": 1.28
+ },
+ {
+  "w": "sein?",
+  "start": 1.344,
+  "end": 1.88
+ },
+ {
+  "w": "Schiff?",
+  "start": 1.92,
+  "end": 2.48
+ },
+ {
+  "w": "Warum",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "w": "sollte",
+  "start": 2.926,
+  "end": 3.2
+ },
+ {
+  "w": "es",
+  "start": 3.253,
+  "end": 3.36
+ },
+ {
+  "w": "dunkel",
+  "start": 3.408,
+  "end": 3.68
+ },
+ {
+  "w": "sein?",
+  "start": 3.744,
+  "end": 4.32
+ }
+]

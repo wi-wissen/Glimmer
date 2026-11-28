@@ -5,7 +5,7 @@
     "de": "eigentlich-nur-ein-kleines-missverstaendnis"
   },
   "order": 1,
-  "status": "draft",
+  "status": "playable",
   "title": {
     "en": "Merely A Small Misunderstanding",
     "de": "Eigentlich Nur Ein Kleines Missverständnis"
@@ -219,6 +219,10 @@
   },
   "intro": "intro",
   "outro": "epilogue",
+  "voices": [
+    "en",
+    "de"
+  ],
   "music": {
     "tracks": [
       "aboard",

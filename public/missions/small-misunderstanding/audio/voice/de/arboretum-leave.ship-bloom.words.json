@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Nimm",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "die",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "w": "Laternenblüte",
+  "start": 0.3,
+  "end": 0.96
+ },
+ {
+  "w": "ruhig",
+  "start": 0.98,
+  "end": 1.2
+ },
+ {
+  "w": "mit.",
+  "start": 1.32,
+  "end": 1.68
+ },
+ {
+  "w": "Vielleicht",
+  "start": 1.707,
+  "end": 2.08
+ },
+ {
+  "w": "ist",
+  "start": 2.1,
+  "end": 2.16
+ },
+ {
+  "w": "es",
+  "start": 2.213,
+  "end": 2.32
+ },
+ {
+  "w": "irgendwo",
+  "start": 2.354,
+  "end": 2.72
+ },
+ {
+  "w": "dunkel.",
+  "start": 2.768,
+  "end": 3.92
+ }
+]

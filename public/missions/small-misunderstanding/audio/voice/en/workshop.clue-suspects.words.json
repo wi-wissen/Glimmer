@@ -1,0 +1,102 @@
+[
+ {
+  "w": "Suspect",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "w": "list,",
+  "start": 0.464,
+  "end": 0.8
+ },
+ {
+  "w": "entry",
+  "start": 0.88,
+  "end": 1.28
+ },
+ {
+  "w": "three.",
+  "start": 1.333,
+  "end": 1.88
+ },
+ {
+  "w": "The",
+  "start": 1.95,
+  "end": 2.16
+ },
+ {
+  "w": "cleaning",
+  "start": 2.213,
+  "end": 2.64
+ },
+ {
+  "w": "swarm.",
+  "start": 2.72,
+  "end": 3.2
+ },
+ {
+  "w": "They",
+  "start": 3.264,
+  "end": 3.52
+ },
+ {
+  "w": "are",
+  "start": 3.58,
+  "end": 3.76
+ },
+ {
+  "w": "always",
+  "start": 3.829,
+  "end": 4.24
+ },
+ {
+  "w": "here.",
+  "start": 4.304,
+  "end": 4.8
+ },
+ {
+  "w": "That",
+  "start": 4.864,
+  "end": 5.12
+ },
+ {
+  "w": "is",
+  "start": 5.173,
+  "end": 5.28
+ },
+ {
+  "w": "exactly",
+  "start": 5.33,
+  "end": 5.68
+ },
+ {
+  "w": "what",
+  "start": 5.712,
+  "end": 5.84
+ },
+ {
+  "w": "they",
+  "start": 5.888,
+  "end": 6.08
+ },
+ {
+  "w": "want",
+  "start": 6.128,
+  "end": 6.32
+ },
+ {
+  "w": "you",
+  "start": 6.36,
+  "end": 6.48
+ },
+ {
+  "w": "to",
+  "start": 6.507,
+  "end": 6.56
+ },
+ {
+  "w": "think.",
+  "start": 6.613,
+  "end": 7.04
+ }
+]

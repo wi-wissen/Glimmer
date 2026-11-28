@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Here",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "is",
+  "start": 0.32,
+  "end": 0.48
+ },
+ {
+  "w": "the",
+  "start": 0.5,
+  "end": 0.56
+ },
+ {
+  "w": "maintenance",
+  "start": 0.607,
+  "end": 1.12
+ },
+ {
+  "w": "order",
+  "start": 1.173,
+  "end": 1.44
+ },
+ {
+  "w": "for",
+  "start": 1.5,
+  "end": 1.68
+ },
+ {
+  "w": "the",
+  "start": 1.7,
+  "end": 1.76
+ },
+ {
+  "w": "coil.",
+  "start": 1.856,
+  "end": 2.48
+ },
+ {
+  "w": "Signed",
+  "start": 2.549,
+  "end": 2.96
+ },
+ {
+  "w": "by",
+  "start": 3.04,
+  "end": 3.2
+ },
+ {
+  "w": "you,",
+  "start": 3.26,
+  "end": 3.68
+ },
+ {
+  "w": "Ship.",
+  "start": 3.744,
+  "end": 4.16
+ }
+]

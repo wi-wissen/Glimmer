@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Suspect",
+  "start": 0.0,
+  "end": 0.56
+ },
+ {
+  "w": "list,",
+  "start": 0.624,
+  "end": 0.96
+ },
+ {
+  "w": "entry",
+  "start": 1.04,
+  "end": 1.44
+ },
+ {
+  "w": "one.",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "w": "Someone",
+  "start": 1.94,
+  "end": 2.64
+ },
+ {
+  "w": "with",
+  "start": 2.688,
+  "end": 2.88
+ },
+ {
+  "w": "a",
+  "start": 2.92,
+  "end": 2.96
+ },
+ {
+  "w": "moustache.",
+  "start": 3.0,
+  "end": 3.88
+ },
+ {
+  "w": "I",
+  "start": 3.98,
+  "end": 4.08
+ },
+ {
+  "w": "have",
+  "start": 4.112,
+  "end": 4.24
+ },
+ {
+  "w": "no",
+  "start": 4.293,
+  "end": 4.4
+ },
+ {
+  "w": "evidence.",
+  "start": 4.462,
+  "end": 5.04
+ },
+ {
+  "w": "It",
+  "start": 5.173,
+  "end": 5.44
+ },
+ {
+  "w": "is",
+  "start": 5.467,
+  "end": 5.52
+ },
+ {
+  "w": "a",
+  "start": 5.56,
+  "end": 5.6
+ },
+ {
+  "w": "feeling.",
+  "start": 5.66,
+  "end": 6.32
+ }
+]

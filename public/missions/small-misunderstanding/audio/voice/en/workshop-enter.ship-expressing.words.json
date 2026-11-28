@@ -1,0 +1,42 @@
+[
+ {
+  "w": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "fabricator",
+  "start": 0.149,
+  "end": 0.72
+ },
+ {
+  "w": "is",
+  "start": 0.773,
+  "end": 0.88
+ },
+ {
+  "w": "expressing",
+  "start": 0.924,
+  "end": 1.36
+ },
+ {
+  "w": "itself.",
+  "start": 1.429,
+  "end": 2.24
+ },
+ {
+  "w": "It",
+  "start": 2.373,
+  "end": 2.64
+ },
+ {
+  "w": "does",
+  "start": 2.688,
+  "end": 2.88
+ },
+ {
+  "w": "that.",
+  "start": 2.96,
+  "end": 3.76
+ }
+]

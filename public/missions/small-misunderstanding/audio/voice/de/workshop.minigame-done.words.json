@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Die",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "Ausgabe",
+  "start": 0.16,
+  "end": 0.64
+ },
+ {
+  "w": "ist",
+  "start": 0.68,
+  "end": 0.8
+ },
+ {
+  "w": "offen.",
+  "start": 0.867,
+  "end": 1.28
+ },
+ {
+  "w": "Die",
+  "start": 1.42,
+  "end": 1.84
+ },
+ {
+  "w": "Harmoniespule.",
+  "start": 1.897,
+  "end": 3.04
+ },
+ {
+  "w": "Glänzend,",
+  "start": 3.173,
+  "end": 4.0
+ },
+ {
+  "w": "warm",
+  "start": 4.096,
+  "end": 4.48
+ },
+ {
+  "w": "und",
+  "start": 4.58,
+  "end": 4.88
+ },
+ {
+  "w": "verdächtig",
+  "start": 4.944,
+  "end": 5.6
+ },
+ {
+  "w": "ordentlich",
+  "start": 5.68,
+  "end": 6.24
+ },
+ {
+  "w": "verpackt.",
+  "start": 6.28,
+  "end": 6.88
+ }
+]

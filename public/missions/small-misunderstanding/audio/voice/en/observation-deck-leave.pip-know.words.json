@@ -1,0 +1,102 @@
+[
+ {
+  "w": "Ship.",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "w": "The",
+  "start": 0.5,
+  "end": 0.8
+ },
+ {
+  "w": "saboteur",
+  "start": 0.86,
+  "end": 1.36
+ },
+ {
+  "w": "signs",
+  "start": 1.44,
+  "end": 1.84
+ },
+ {
+  "w": "your",
+  "start": 1.856,
+  "end": 1.92
+ },
+ {
+  "w": "name,",
+  "start": 1.984,
+  "end": 2.48
+ },
+ {
+  "w": "writes",
+  "start": 2.537,
+  "end": 2.88
+ },
+ {
+  "w": "your",
+  "start": 2.896,
+  "end": 2.96
+ },
+ {
+  "w": "speeches",
+  "start": 3.022,
+  "end": 3.52
+ },
+ {
+  "w": "and",
+  "start": 3.62,
+  "end": 3.92
+ },
+ {
+  "w": "closes",
+  "start": 4.011,
+  "end": 4.56
+ },
+ {
+  "w": "your",
+  "start": 4.608,
+  "end": 4.8
+ },
+ {
+  "w": "eyes.",
+  "start": 4.912,
+  "end": 5.6
+ },
+ {
+  "w": "I",
+  "start": 5.84,
+  "end": 6.08
+ },
+ {
+  "w": "think",
+  "start": 6.133,
+  "end": 6.4
+ },
+ {
+  "w": "I",
+  "start": 6.48,
+  "end": 6.56
+ },
+ {
+  "w": "know",
+  "start": 6.592,
+  "end": 6.72
+ },
+ {
+  "w": "who",
+  "start": 6.78,
+  "end": 6.96
+ },
+ {
+  "w": "it",
+  "start": 7.013,
+  "end": 7.12
+ },
+ {
+  "w": "is.",
+  "start": 7.253,
+  "end": 7.76
+ }
+]

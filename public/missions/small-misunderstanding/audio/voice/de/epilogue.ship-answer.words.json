@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Sie",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "antworten.",
+  "start": 0.2,
+  "end": 1.2
+ },
+ {
+  "w": "Ein",
+  "start": 1.32,
+  "end": 1.68
+ },
+ {
+  "w": "Akkord.",
+  "start": 1.733,
+  "end": 2.6
+ },
+ {
+  "w": "Ein",
+  "start": 2.73,
+  "end": 3.12
+ },
+ {
+  "w": "wenig",
+  "start": 3.173,
+  "end": 3.44
+ },
+ {
+  "w": "schief,",
+  "start": 3.46,
+  "end": 3.92
+ },
+ {
+  "w": "und",
+  "start": 3.96,
+  "end": 4.08
+ },
+ {
+  "w": "sehr",
+  "start": 4.144,
+  "end": 4.4
+ },
+ {
+  "w": "nervös.",
+  "start": 4.448,
+  "end": 5.68
+ }
+]

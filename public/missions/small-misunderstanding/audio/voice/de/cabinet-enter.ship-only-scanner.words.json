@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Jemand",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "hat",
+  "start": 0.28,
+  "end": 0.4
+ },
+ {
+  "w": "eben",
+  "start": 0.448,
+  "end": 0.64
+ },
+ {
+  "w": "Ordnungssinn.",
+  "start": 0.693,
+  "end": 1.44
+ },
+ {
+  "w": "Und",
+  "start": 1.64,
+  "end": 2.24
+ },
+ {
+  "w": "Pip,",
+  "start": 2.3,
+  "end": 2.88
+ },
+ {
+  "w": "was",
+  "start": 2.96,
+  "end": 3.2
+ },
+ {
+  "w": "deinen",
+  "start": 3.227,
+  "end": 3.44
+ },
+ {
+  "w": "Scanner",
+  "start": 3.49,
+  "end": 3.84
+ },
+ {
+  "w": "angeht.",
+  "start": 3.888,
+  "end": 4.32
+ },
+ {
+  "w": "Es",
+  "start": 4.507,
+  "end": 4.88
+ },
+ {
+  "w": "ist",
+  "start": 4.92,
+  "end": 5.04
+ },
+ {
+  "w": "der",
+  "start": 5.08,
+  "end": 5.2
+ },
+ {
+  "w": "einzige",
+  "start": 5.248,
+  "end": 5.6
+ },
+ {
+  "w": "an",
+  "start": 5.627,
+  "end": 5.68
+ },
+ {
+  "w": "Bord.",
+  "start": 5.744,
+  "end": 6.08
+ }
+]

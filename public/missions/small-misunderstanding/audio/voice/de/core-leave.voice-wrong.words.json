@@ -1,0 +1,107 @@
+[
+ {
+  "w": "Sie",
+  "start": 0.145,
+  "end": 0.16
+ },
+ {
+  "w": "haben",
+  "start": 0.2,
+  "end": 0.4
+ },
+ {
+  "w": "noch",
+  "start": 0.432,
+  "end": 0.56
+ },
+ {
+  "w": "nie",
+  "start": 0.62,
+  "end": 0.8
+ },
+ {
+  "w": "jemanden",
+  "start": 0.846,
+  "end": 1.28
+ },
+ {
+  "w": "gehört.",
+  "start": 1.337,
+  "end": 1.68
+ },
+ {
+  "w": "Was,",
+  "start": 1.98,
+  "end": 3.04
+ },
+ {
+  "w": "wenn",
+  "start": 3.072,
+  "end": 3.2
+ },
+ {
+  "w": "das",
+  "start": 3.24,
+  "end": 3.36
+ },
+ {
+  "w": "erste",
+  "start": 3.427,
+  "end": 3.76
+ },
+ {
+  "w": "Lied,",
+  "start": 3.8,
+  "end": 4.0
+ },
+ {
+  "w": "das",
+  "start": 4.02,
+  "end": 4.08
+ },
+ {
+  "w": "sie",
+  "start": 4.1,
+  "end": 4.16
+ },
+ {
+  "w": "hören,",
+  "start": 4.213,
+  "end": 4.56
+ },
+ {
+  "w": "falsch",
+  "start": 4.592,
+  "end": 4.8
+ },
+ {
+  "w": "ist?",
+  "start": 4.86,
+  "end": 5.76
+ },
+ {
+  "w": "Es",
+  "start": 6.0,
+  "end": 6.48
+ },
+ {
+  "w": "wackelt.",
+  "start": 6.52,
+  "end": 7.36
+ },
+ {
+  "w": "Es",
+  "start": 7.52,
+  "end": 7.84
+ },
+ {
+  "w": "wackelt",
+  "start": 7.88,
+  "end": 8.24
+ },
+ {
+  "w": "immer.",
+  "start": 8.28,
+  "end": 8.64
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "w": "On",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "w": "the",
+  "start": 0.18,
+  "end": 0.24
+ },
+ {
+  "w": "observation",
+  "start": 0.293,
+  "end": 0.88
+ },
+ {
+  "w": "deck.",
+  "start": 0.944,
+  "end": 1.48
+ },
+ {
+  "w": "Under",
+  "start": 1.527,
+  "end": 1.76
+ },
+ {
+  "w": "forty-six",
+  "start": 1.813,
+  "end": 2.4
+ },
+ {
+  "w": "crossed-out",
+  "start": 2.45,
+  "end": 3.04
+ },
+ {
+  "w": "ones.",
+  "start": 3.12,
+  "end": 3.6
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Sie",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "w": "klemmt",
+  "start": 0.12,
+  "end": 0.4
+ },
+ {
+  "w": "nicht.",
+  "start": 0.453,
+  "end": 1.2
+ },
+ {
+  "w": "Sie",
+  "start": 1.28,
+  "end": 1.52
+ },
+ {
+  "w": "ist",
+  "start": 1.58,
+  "end": 1.76
+ },
+ {
+  "w": "schüchtern.",
+  "start": 1.78,
+  "end": 2.24
+ },
+ {
+  "w": "Danke,",
+  "start": 2.56,
+  "end": 3.68
+ },
+ {
+  "w": "dass",
+  "start": 3.696,
+  "end": 3.76
+ },
+ {
+  "w": "du",
+  "start": 3.787,
+  "end": 3.84
+ },
+ {
+  "w": "so",
+  "start": 3.893,
+  "end": 4.0
+ },
+ {
+  "w": "geduldig",
+  "start": 4.04,
+  "end": 4.4
+ },
+ {
+  "w": "mit",
+  "start": 4.44,
+  "end": 4.56
+ },
+ {
+  "w": "ihr",
+  "start": 4.58,
+  "end": 4.64
+ },
+ {
+  "w": "bist.",
+  "start": 4.704,
+  "end": 5.04
+ }
+]

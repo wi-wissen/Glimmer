@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Nobody",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "w": "said",
+  "start": 0.448,
+  "end": 0.64
+ },
+ {
+  "w": "anything.",
+  "start": 0.702,
+  "end": 1.8
+ },
+ {
+  "w": "The",
+  "start": 1.95,
+  "end": 2.4
+ },
+ {
+  "w": "prism",
+  "start": 2.453,
+  "end": 2.72
+ },
+ {
+  "w": "should",
+  "start": 2.743,
+  "end": 2.88
+ },
+ {
+  "w": "be",
+  "start": 2.96,
+  "end": 3.12
+ },
+ {
+  "w": "somewhere",
+  "start": 3.16,
+  "end": 3.52
+ },
+ {
+  "w": "on",
+  "start": 3.573,
+  "end": 3.68
+ },
+ {
+  "w": "this",
+  "start": 3.712,
+  "end": 3.84
+ },
+ {
+  "w": "deck.",
+  "start": 3.92,
+  "end": 4.32
+ }
+]

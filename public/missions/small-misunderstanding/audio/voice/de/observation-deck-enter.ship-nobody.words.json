@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Niemand",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "hat",
+  "start": 0.28,
+  "end": 0.4
+ },
+ {
+  "w": "etwas",
+  "start": 0.44,
+  "end": 0.64
+ },
+ {
+  "w": "gesagt.",
+  "start": 0.7,
+  "end": 1.2
+ },
+ {
+  "w": "Das",
+  "start": 1.44,
+  "end": 2.16
+ },
+ {
+  "w": "Prisma",
+  "start": 2.24,
+  "end": 2.72
+ },
+ {
+  "w": "muss",
+  "start": 2.768,
+  "end": 2.96
+ },
+ {
+  "w": "hier",
+  "start": 3.008,
+  "end": 3.2
+ },
+ {
+  "w": "irgendwo",
+  "start": 3.246,
+  "end": 3.6
+ },
+ {
+  "w": "auf",
+  "start": 3.64,
+  "end": 3.76
+ },
+ {
+  "w": "dem",
+  "start": 3.8,
+  "end": 3.92
+ },
+ {
+  "w": "Deck",
+  "start": 3.952,
+  "end": 4.08
+ },
+ {
+  "w": "sein.",
+  "start": 4.144,
+  "end": 4.56
+ }
+]
