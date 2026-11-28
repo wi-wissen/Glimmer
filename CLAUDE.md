@@ -18,6 +18,7 @@
 - Scenes must vary: each room its own viewpoint, palette and light; a motif like a round window at most once per mission.
 - Music is per mission (a few tracks), not per room, with pauses between tracks.
 - Voice recording happens last, once texts are final.
+- Owner requirements: `docs/REQUIREMENTS.md`. They are binding; never swap one for your own idea without asking.
 - Before every push: `npm test`, `npm run build` and `npm run test:e2e` (Playwright, real window sizes). Any visible
   change (layout, icons, bars, pages) gets a browser test in `tests/e2e/`; look at screenshots before showing the owner.
 - Never commit screenshots or other scratch output; write them to a scratch folder outside the repo.

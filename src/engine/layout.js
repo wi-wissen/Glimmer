@@ -10,7 +10,7 @@ export const SCENE_RATIO = 16 / 9;
 export const EM_PER_SCENE = 82;
 export const MIN_FONT_PX = 10;
 /** Bar thickness in em (below: height, side: width), and in px on touch screens (two rows of 44 px targets). */
-export const BAR_EM = { bottom: 8, side: 16 };
+export const BAR_EM = { bottom: 8, side: 12 };
 export const BAR_TOUCH_PX = { bottom: 124, side: 220 };
 
 const fontFor = (sceneW) => Math.max(MIN_FONT_PX, sceneW / EM_PER_SCENE);
@@ -58,9 +58,18 @@ export function roomLayout(w, h, { coarse = false, crop = {} } = {}) {
     }
     return res;
   };
+  // Owner's rule: whichever bar position gives the larger picture wins: the picture as it fits next to a left
+  // side bar vs. above a bottom bar, without any cropping. Cropping only fills the chosen layout afterwards.
+  const plain = (mode) => {
+    let sw = Math.min(w, h * SCENE_RATIO);
+    for (let i = 0; i < 20; i++) {
+      const base = barBase(mode, sw, coarse);
+      sw = mode === 'bottom' ? Math.min(w, (h - base) * SCENE_RATIO) : Math.min(w - base, h * SCENE_RATIO);
+    }
+    return Math.max(0, sw);
+  };
+  const mode = plain('side') > plain('bottom') ? 'side' : 'bottom';
   const b = fit('bottom'), sd = fit('side');
-  // Larger picture wins (objects are bigger); the bar below is preferred on a tie.
-  const mode = sd.imgW > b.imgW * 1.01 ? 'side' : 'bottom';
   const r = mode === 'side' ? sd : b;
   const imgW = Math.floor(r.imgW), imgH = Math.floor(r.imgW / SCENE_RATIO);
   const sceneW = Math.floor(r.vw), sceneH = Math.floor(r.vh);

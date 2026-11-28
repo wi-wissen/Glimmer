@@ -1,5 +1,5 @@
 <template>
-  <ul class="grid min-w-0 gap-x-[.45em] gap-y-[.35em]" :class="column ? 'content-start' : 'content-center'" :style="{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }" :aria-label="game.ui('game.items')">
+  <ul class="grid min-w-0 gap-x-[.45em] gap-y-[.35em]" :class="column ? 'content-start' : 'content-center'" :style="{ gridTemplateColumns: column ? 'repeat(auto-fill, minmax(9.5em, 1fr))' : `repeat(${columns}, minmax(0, 1fr))` }" :aria-label="game.ui('game.items')">
     <li v-for="it in items" :key="it.id" class="min-w-0">
       <button type="button" :ref="(el) => setRef(it.id, el)"
         class="tap flex h-[2.6em] w-full min-w-0 items-center gap-[.35em] rounded-theme border px-[.45em] text-left text-[.82em] leading-[1.1] transition-colors"
@@ -17,7 +17,7 @@
 
 <script>
 /**
- * The names to find: two rows under the scene, two columns beside it. Selecting one tells the helper which
+ * The names to find: two rows under the scene; beside it as many columns as the bar width allows. Selecting one tells the helper which
  * item to point at; the item the helper currently points at glows.
  */
 export default {

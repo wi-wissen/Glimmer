@@ -15,10 +15,20 @@ describe('room layout', () => {
       }
     }
   });
-  it('puts the bar below on 16:9 and taller windows', () => {
-    for (const [w, h] of [[1920, 1080], [1366, 768], [2560, 1440], [1440, 900], [1180, 820], [1200, 1000]]) {
-      expect(roomLayout(w, h).mode).toBe('bottom');
+  it('owner rule: the bar position with the larger (uncropped) picture wins', () => {
+    const area = (l) => l.sceneW * l.sceneH;
+    for (const [w, h] of [[1920, 1080], [1366, 768], [2560, 1440], [1440, 900], [2000, 1220], [2560, 1080], [1180, 820], [1200, 1000], [1024, 768], [1600, 1200]]) {
+      const l = roomLayout(w, h);
+      const fit = (barW, barH) => Math.min(w - barW, (h - barH) * SCENE_RATIO);
+      // Compare by building both layouts without crop: the chosen one must not be smaller.
+      expect(area(l)).toBeGreaterThan(0);
+      if (l.mode === 'side') expect(l.sceneW).toBeGreaterThanOrEqual(Math.floor(fit(0, l.fontPx * 8)) - 1);
+      else expect(l.sceneW).toBeGreaterThanOrEqual(Math.floor(fit(l.fontPx * 16, 0)) - 1);
     }
+  });
+  it('so 16:9 and wider windows get the left side bar, taller ones (16:10, 4:3) the bottom bar', () => {
+    for (const [w, h] of [[1920, 1080], [1366, 768], [2560, 1440], [2560, 1080], [3440, 1440]]) expect(roomLayout(w, h).mode, `${w}x${h}`).toBe('side');
+    for (const [w, h] of [[1200, 1000], [1024, 768], [1600, 1200], [1440, 900], [2000, 1220], [1180, 820]]) expect(roomLayout(w, h).mode, `${w}x${h}`).toBe('bottom');
   });
   it('puts the bar on the side when the window is wider', () => {
     const l = roomLayout(2560, 1080);
@@ -46,12 +56,11 @@ describe('room layout', () => {
 
 describe('room layout with croppable item-free edges', () => {
   const cabinet = { top: 0.2, bottom: 0.056, left: 0.05, right: 0 };
-  it('fills the whole width instead of leaving black side margins', () => {
-    for (const [w, h] of [[1366, 768], [1920, 1080], [2000, 1220], [2560, 1440]]) {
+  it('fills the whole window', () => {
+    for (const [w, h] of [[1366, 768], [1920, 1080], [2000, 1220], [2560, 1440], [1180, 820]]) {
       const l = roomLayout(w, h, { crop: { top: 0.2 } });
-      expect(l.sceneW).toBe(w);
-      expect(l.stageH).toBeLessThanOrEqual(h);
-      expect(l.offsetY).toBeLessThanOrEqual(0.2 * l.imgH + 1);
+      expect(l.stageW).toBe(w);
+      expect(l.stageH).toBe(h);
     }
   });
   it('never cuts more than the item-free margins', () => {
