@@ -2,8 +2,8 @@
   <div class="grid gap-3">
     <p class="text-sm text-muted">{{ finds.length ? countText.replace('{n}', finds.length) : emptyText }}</p>
     <ul v-if="finds.length" class="flex flex-wrap gap-2">
-      <li v-for="f in shown" :key="f.key" class="grid h-16 w-16 place-items-center rounded-theme border border-line bg-surface">
-        <img :src="f.icon" alt="" class="h-3/4 w-3/4 object-contain" loading="lazy" />
+      <li v-for="f in shown" :key="f.key" class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-theme border border-line bg-surface p-2">
+        <img :src="f.icon" alt="" class="block h-full w-full object-contain" loading="lazy" />
       </li>
       <li v-if="finds.length > shown.length" class="grid h-16 min-w-16 place-items-center rounded-theme border border-dashed border-line px-3 text-sm font-bold text-muted">
         +{{ finds.length - shown.length }}

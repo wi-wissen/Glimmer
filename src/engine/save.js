@@ -12,16 +12,36 @@ const MIGRATIONS = {};
  * - room: index of the current room in mission.rooms (= number of finished rooms; rooms.length when done)
  * - found: room id → item ids found there
  * - inventory: items carried to later rooms, as { room, id }; removed again when used
+ * - consumed: inventory items used up, as { room, id, by } (by = room where used), so a room can be restarted
  * - used: room id → interaction ids already used there
  * - minigames: room ids whose mini-game is finished (solved or skipped)
  * - seenScenes: cutscene ids watched (or skipped)
  * New fields are added here with a default; migrate() fills them in for older documents of the same version.
  */
 export function emptySave(missionId) {
-  return { version: SAVE_VERSION, missionId, room: 0, found: {}, inventory: [], shards: [], seenScenes: [], used: {}, minigames: [] };
+  return { version: SAVE_VERSION, missionId, room: 0, found: {}, inventory: [], consumed: [], shards: [], seenScenes: [], used: {}, minigames: [] };
 }
 
 /** Bring a stored document to the current version; unknown or broken data yields a fresh save. */
+/**
+ * Restart one room: forget what was found and used there, give back the inventory items used up in it and
+ * take back the ones that came from it. Pure: returns a new save.
+ */
+export function resetRoom(save, roomId) {
+  const fromHere = (e) => e.room === roomId;
+  const usedHere = save.consumed.filter((e) => e.by === roomId).map(({ room, id }) => ({ room, id }));
+  const found = { ...save.found }; delete found[roomId];
+  const used = { ...save.used }; delete used[roomId];
+  return {
+    ...save,
+    found,
+    used,
+    inventory: [...save.inventory.filter((e) => !fromHere(e)), ...usedHere.filter((e) => !fromHere(e))],
+    consumed: save.consumed.filter((e) => e.by !== roomId && !fromHere(e)),
+    minigames: save.minigames.filter((r) => r !== roomId),
+  };
+}
+
 export function migrate(data, missionId) {
   if (!data || typeof data !== 'object' || data.missionId !== missionId || !Number.isInteger(data.version)) {
     return emptySave(missionId);
@@ -48,6 +68,8 @@ function sanitize(doc) {
     used: map(doc.used),
     inventory: Array.isArray(doc.inventory)
       ? doc.inventory.filter((e) => e && typeof e.id === 'string' && typeof e.room === 'string') : [],
+    consumed: Array.isArray(doc.consumed)
+      ? doc.consumed.filter((e) => e && typeof e.id === 'string' && typeof e.room === 'string' && typeof e.by === 'string') : [],
     shards: strings(doc.shards),
     seenScenes: strings(doc.seenScenes),
     minigames: strings(doc.minigames),

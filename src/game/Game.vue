@@ -14,7 +14,7 @@
       <template v-else>
         <MissionMap v-if="screen === 'map'" @start="start" @settings="settingsOpen = true" />
         <Cutscene v-else-if="screen === 'cutscene' && scene" :key="scene.key" :cutscene="scene.data" @done="onSceneDone" />
-        <Room v-else-if="screen === 'room' && room" :key="room.id" :room="room" :index="roomIndex"
+        <Room v-else-if="screen === 'room' && room" :key="room.id + '-' + (roomKey ?? 0)" :room="room" :index="roomIndex"
           @complete="continueRoom" @menu="screen = 'map'" @settings="settingsOpen = true" />
         <Minigame v-else-if="screen === 'minigame' && room" :key="'mg-' + room.id" :minigame="room.minigame" :background="`${base}rooms/${room.id}/scene-1376.webp`" @done="onMinigameDone" />
         <Epilogue v-else-if="screen === 'epilogue'" @replay="playOutro" @map="screen = 'map'" />
@@ -22,7 +22,7 @@
           <svg class="spark glimmer-pulse text-accent"><use href="#spark" /></svg>
         </div>
       </template>
-      <SettingsDialog :open="settingsOpen" @close="settingsOpen = false" @reset="resetMission" />
+      <SettingsDialog :open="settingsOpen" :in-room="screen === 'room'" @close="settingsOpen = false" @reset="resetMission" @restart-room="restartRoom" />
     </div>
   </div>
 </template>
@@ -62,7 +62,7 @@ export default {
   props: { missionId: { type: String, required: true }, lang: { type: String, required: true } },
   data() {
     return {
-      status: 'loading', mission: null, text: null, store: null, audio: null,
+      status: 'loading', roomKey: 0, mission: null, text: null, store: null, audio: null,
       screen: 'map', scene: null, sceneCount: 0, room: null, roomIndex: 0, settingsOpen: false, narrow: false,
       win: { w: 1280, h: 720, coarse: false }, fullscreen: false,
       fullscreenAvailable: false,
@@ -79,14 +79,20 @@ export default {
     /** Room screen: scene + bar, as large as the window allows (engine/layout.js). Other screens: 16:9. */
     layout() {
       const { w, h, coarse } = this.win;
-      return this.screen === 'room' ? roomLayout(w, h, { coarse, cropTop: this.roomCropTop }) : { mode: 'stage', ...stageLayout(w, h) };
+      return this.screen === 'room' ? roomLayout(w, h, { coarse, crop: this.roomCrop }) : { mode: 'stage', ...stageLayout(w, h) };
     },
-    /** Fraction of the scene height above the highest item (minus a margin): may be cut off to avoid side margins. */
-    roomCropTop() {
+    /** Item-free margin at each edge of the scene (minus a safety margin): may be cut off instead of black margins. */
+    roomCrop() {
       const r = this.room;
-      if (!r?.items?.length) return 0;
-      const spots = [...r.items.map((i) => i.bbox[1]), ...(r.interactions ?? []).map((i) => i.bbox[1])];
-      return Math.max(0, Math.min(...spots) / r.scene.height - 0.03);
+      if (!r?.items?.length) return {};
+      const boxes = [...r.items.map((i) => i.bbox), ...(r.interactions ?? []).map((i) => i.bbox)];
+      const { width: W, height: H } = r.scene, m = 0.03;
+      return {
+        top: Math.max(0, Math.min(...boxes.map((b) => b[1])) / H - m),
+        bottom: Math.max(0, 1 - Math.max(...boxes.map((b) => b[3])) / H - m),
+        left: Math.max(0, Math.min(...boxes.map((b) => b[0])) / W - m),
+        right: Math.max(0, 1 - Math.max(...boxes.map((b) => b[2])) / W - m),
+      };
     },
     stageStyle() {
       const l = this.layout;
@@ -100,6 +106,7 @@ export default {
   async mounted() {
     this.onResize();
     window.addEventListener('resize', this.onResize);
+    document.addEventListener('visibilitychange', this.onVisibility);
     this.fullscreenAvailable = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
     document.addEventListener('fullscreenchange', this.onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', this.onFullscreenChange);
@@ -122,6 +129,7 @@ export default {
     }
   },
   beforeUnmount() {
+    document.removeEventListener('visibilitychange', this.onVisibility);
     window.removeEventListener('resize', this.onResize);
     document.removeEventListener('fullscreenchange', this.onFullscreenChange);
     document.removeEventListener('webkitfullscreenchange', this.onFullscreenChange);
@@ -221,6 +229,18 @@ export default {
       this.store.markSeen(id);
       this.scene = null;
       then();
+    },
+    /** Music and voices stop while the tab is hidden and continue when it is shown again. */
+    onVisibility() {
+      const hidden = document.visibilityState === 'hidden';
+      this.audio?.hold('hidden', hidden);
+      if (hidden) this.audio?.stopVoice();
+    },
+    restartRoom() {
+      if (!this.room) return;
+      this.store.resetRoom(this.room.id);
+      this.settingsOpen = false;
+      this.roomKey = (this.roomKey ?? 0) + 1;
     },
     resetMission() {
       this.store.reset();

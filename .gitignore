@@ -10,3 +10,5 @@ assets-src/**/raw/
 
 # Local screenshots never belong in the repo root
 /*.png
+test-results/
+playwright-report/

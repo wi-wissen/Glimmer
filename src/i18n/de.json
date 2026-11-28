@@ -70,7 +70,6 @@
   "game.helperCharging": "{name} lädt gerade auf",
   "game.inventory": "Inventar",
   "game.inventoryUse": "{name} benutzen",
-  "game.inventoryHint": "Klick jetzt dorthin, wo es hingehört.",
   "game.scene": "Szene: Klick auf versteckte Gegenstände",
   "game.next": "Weiter",
   "game.skip": "Überspringen",
@@ -105,5 +104,8 @@
   "game.settings.mute": "Alles stumm",
   "game.settings.close": "Schließen",
   "game.settings.reset": "Mission neu beginnen",
-  "game.settings.resetConfirm": "Wirklich neu beginnen? Dein Fortschritt in dieser Mission geht verloren."
+  "game.settings.resetConfirm": "Wirklich neu beginnen? Dein Fortschritt in dieser Mission geht verloren.",
+  "game.settings.restartRoom": "Diesen Raum neu starten",
+  "game.inventoryHere": "Benutze {name} an der leuchtenden Stelle im Bild.",
+  "game.inventoryLater": "{name} brauchst du in einem anderen Raum. Heb es dir auf."
 }

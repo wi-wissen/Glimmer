@@ -8,8 +8,8 @@
       <h1 class="font-display text-[2.2em] font-bold leading-tight">{{ title }}</h1>
       <p class="text-muted">{{ game.ui('game.epilogue.text') }}</p>
       <ul class="flex flex-wrap justify-center gap-[.5em]">
-        <li v-for="f in finds" :key="f.key" class="grid h-[2.8em] w-[2.8em] place-items-center rounded-theme border border-line bg-bg/60">
-          <img :src="f.icon" alt="" class="h-[80%] w-[80%] object-contain" loading="lazy" draggable="false" />
+        <li v-for="f in finds" :key="f.key" class="flex h-[2.8em] w-[2.8em] items-center justify-center overflow-hidden rounded-theme border border-line bg-bg/60 p-[.3em]">
+          <img :src="f.icon" alt="" class="block h-full w-full object-contain" loading="lazy" draggable="false" />
         </li>
       </ul>
       <div class="mt-[.6em] flex flex-wrap justify-center gap-[.8em]">

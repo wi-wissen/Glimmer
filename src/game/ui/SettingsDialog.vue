@@ -24,6 +24,7 @@
       </label>
       <div class="flex flex-wrap items-center justify-between gap-[.8em] border-t border-line pt-[1em]">
         <div class="flex flex-wrap items-center gap-[.6em]">
+          <button v-if="inRoom && !confirmReset" type="button" class="tap btn btn-ghost !py-[.35em] text-[.9em]" @click="$emit('restart-room')">{{ game.ui('game.settings.restartRoom') }}</button>
           <button v-if="!confirmReset" type="button" class="tap text-[.9em] text-muted underline" @click="confirmReset = true">{{ game.ui('game.settings.reset') }}</button>
           <template v-else>
             <span class="max-w-[16em] text-[.85em] text-muted">{{ game.ui('game.settings.resetConfirm') }}</span>
@@ -41,8 +42,8 @@
 export default {
   name: 'SettingsDialog',
   inject: ['game'],
-  props: { open: { type: Boolean, default: false } },
-  emits: ['close', 'reset'],
+  props: { open: { type: Boolean, default: false }, inRoom: { type: Boolean, default: false } },
+  emits: ['close', 'reset', 'restart-room'],
   data() { return { channels: ['music', 'voice', 'sfx'], pauses: ['off', 'short', 'normal', 'long'], confirmReset: false }; },
   computed: { settings() { return this.game.store?.state.settings ?? null; } },
   watch: {

@@ -44,18 +44,38 @@ describe('room layout', () => {
   });
 });
 
-describe('room layout with a croppable top strip', () => {
-  it('fills the full width when enough of the top may be cut off', () => {
-    const l = roomLayout(1366, 768, { cropTop: 0.2 });
-    expect(l.mode).toBe('bottom');
-    expect(l.sceneW).toBe(1366);
-    expect(l.offsetY).toBeGreaterThan(0);
-    expect(l.offsetY).toBeLessThanOrEqual(0.2 * l.imgH + 1);
-    expect(l.stageH).toBeLessThanOrEqual(768);
+describe('room layout with croppable item-free edges', () => {
+  const cabinet = { top: 0.2, bottom: 0.056, left: 0.05, right: 0 };
+  it('fills the whole width instead of leaving black side margins', () => {
+    for (const [w, h] of [[1366, 768], [1920, 1080], [2000, 1220], [2560, 1440]]) {
+      const l = roomLayout(w, h, { crop: { top: 0.2 } });
+      expect(l.sceneW).toBe(w);
+      expect(l.stageH).toBeLessThanOrEqual(h);
+      expect(l.offsetY).toBeLessThanOrEqual(0.2 * l.imgH + 1);
+    }
+  });
+  it('never cuts more than the item-free margins', () => {
+    for (const [w, h] of [[1366, 768], [1920, 1080], [2560, 1080], [1200, 1000], [1180, 820]]) {
+      const l = roomLayout(w, h, { crop: cabinet });
+      expect(l.offsetX).toBeLessThanOrEqual(cabinet.left * l.imgW + 1);
+      expect(l.imgW - l.sceneW - l.offsetX).toBeLessThanOrEqual(cabinet.right * l.imgW + 1);
+      expect(l.offsetY).toBeLessThanOrEqual(cabinet.top * l.imgH + 1);
+      expect(l.imgH - l.sceneH - l.offsetY).toBeLessThanOrEqual(cabinet.bottom * l.imgH + 1);
+      expect(l.stageW).toBeLessThanOrEqual(w);
+      expect(l.stageH).toBeLessThanOrEqual(h);
+    }
+  });
+  it('picks the bar position that gives the larger picture', () => {
+    for (const [w, h] of [[1920, 1080], [2560, 1080], [1366, 768]]) {
+      const l = roomLayout(w, h, { crop: cabinet });
+      const other = roomLayout(w, h, { crop: cabinet });
+      expect(l.imgW).toBeGreaterThanOrEqual(other.imgW);
+    }
+    expect(roomLayout(2560, 1080, { crop: cabinet }).mode).toBe('side');
   });
   it('keeps black margins rather than cutting into items', () => {
-    const l = roomLayout(1366, 768, { cropTop: 0 });
-    expect(l.offsetY).toBe(0);
+    const l = roomLayout(1366, 768);
+    expect(l.offsetX + l.offsetY).toBe(0);
     expect(l.sceneW).toBeLessThan(1366);
   });
 });

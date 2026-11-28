@@ -83,3 +83,25 @@ describe('save sanitizing', () => {
     expect(doc.seenScenes).toEqual([]);
   });
 });
+
+describe('restarting a room', () => {
+  it('forgets the room, returns items used up there and takes back items found there', async () => {
+    const { resetRoom } = await import('../../src/engine/save.js');
+    const save = {
+      ...emptySave('m1'),
+      room: 2,
+      found: { a: ['lodestone'], b: ['seed', 'lantern'] },
+      used: { b: ['cluster'] },
+      inventory: [{ room: 'b', id: 'lantern' }],
+      consumed: [{ room: 'a', id: 'lodestone', by: 'b' }],
+      minigames: ['b'],
+    };
+    const r = resetRoom(save, 'b');
+    expect(r.found).toEqual({ a: ['lodestone'] });
+    expect(r.used).toEqual({});
+    expect(r.inventory).toEqual([{ room: 'a', id: 'lodestone' }]);
+    expect(r.consumed).toEqual([]);
+    expect(r.minigames).toEqual([]);
+    expect(r.room).toBe(2);
+  });
+});

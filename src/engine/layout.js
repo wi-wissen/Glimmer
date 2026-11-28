@@ -38,35 +38,44 @@ function fitScene(mode, w, h, coarse) {
 /**
  * @param {number} w window width in px
  * @param {number} h window height in px
- * @param {{coarse?: boolean}} [opts] coarse: touch screen (bigger tap targets)
- * @returns {{mode:'bottom'|'side', sceneW:number, sceneH:number, barW:number, barH:number, stageW:number, stageH:number, fontPx:number}}
+ * @param {{coarse?: boolean, crop?: {top?:number, bottom?:number, left?:number, right?:number}}} [opts]
+ *   coarse: touch screen (bigger tap targets); crop: fractions of the picture at each edge that hold no item
+ *   and may be cut off, so the picture can fill the window instead of leaving black margins
  */
-export function roomLayout(w, h, { coarse = false, cropTop = 0 } = {}) {
-  const bottomW = fitScene('bottom', w, h, coarse);
-  const sideW = fitScene('side', w, h, coarse);
-  // The bar below is the default; the side only when it gives a clearly larger scene.
-  const mode = sideW > bottomW * 1.01 ? 'side' : 'bottom';
-  const sceneW = Math.floor(mode === 'side' ? sideW : bottomW);
-  const sceneH = Math.floor(sceneW / SCENE_RATIO);
+export function roomLayout(w, h, { coarse = false, crop = {} } = {}) {
+  const c = (k) => Math.max(0, Math.min(0.2, crop[k] ?? 0));
+  const cx = c('left') + c('right'), cy = c('top') + c('bottom');
+  const fit = (mode) => {
+    let vw = Math.min(w, h * SCENE_RATIO), res;
+    for (let i = 0; i < 20; i++) {
+      const base = barBase(mode, vw, coarse);
+      const view = mode === 'bottom' ? { w, h: h - base } : { w: w - base, h };
+      const imgW = Math.max(0, Math.min(view.w / (1 - cx), (view.h * SCENE_RATIO) / (1 - cy)));
+      const imgH = imgW / SCENE_RATIO;
+      const next = Math.min(imgW, view.w);
+      res = { base, imgW, imgH, vw: next, vh: Math.min(imgH, view.h) };
+      if (Math.abs(next - vw) < 0.01) break;
+      vw = next;
+    }
+    return res;
+  };
+  const b = fit('bottom'), sd = fit('side');
+  // Larger picture wins (objects are bigger); the bar below is preferred on a tie.
+  const mode = sd.imgW > b.imgW * 1.01 ? 'side' : 'bottom';
+  const r = mode === 'side' ? sd : b;
+  const imgW = Math.floor(r.imgW), imgH = Math.floor(r.imgW / SCENE_RATIO);
+  const sceneW = Math.floor(r.vw), sceneH = Math.floor(r.vh);
+  const share = (a, total) => (total ? a / total : 0.5);
+  const offsetX = Math.round((imgW - sceneW) * share(c('left'), cx));
+  const offsetY = Math.round((imgH - sceneH) * share(c('top'), cy));
+  const fontPx = fontFor(Math.min(sceneW, sceneH * SCENE_RATIO));
   const base = barBase(mode, sceneW, coarse);
   if (mode === 'bottom') {
-    // Instead of black side margins, the picture may grow to the full width and lose a strip at the top,
-    // but never more than `cropTop` (fraction of the picture height that holds no item).
-    const crop = Math.max(0, Math.min(0.2, cropTop));
-    const availH = h - base;
-    const imgW = Math.floor(Math.min(w, (availH * SCENE_RATIO) / (1 - crop)));
-    if (crop > 0 && imgW > sceneW + 1) {
-      const imgH = Math.floor(imgW / SCENE_RATIO);
-      const viewH = Math.min(imgH, Math.floor(availH));
-      const barH = Math.floor(Math.min(base * BAR_GROW, Math.max(base, h - viewH)));
-      return { mode, sceneW: imgW, sceneH: viewH, imgW, imgH, offsetY: imgH - viewH, barW: imgW, barH,
-        stageW: imgW, stageH: viewH + barH, fontPx: fontFor(Math.min(imgW, availH * SCENE_RATIO)) };
-    }
     const barH = Math.floor(Math.min(base * BAR_GROW, Math.max(base, h - sceneH)));
-    return { mode, sceneW, sceneH, imgW: sceneW, imgH: sceneH, offsetY: 0, barW: sceneW, barH, stageW: sceneW, stageH: sceneH + barH, fontPx: fontFor(sceneW) };
+    return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW: sceneW, barH, stageW: sceneW, stageH: sceneH + barH, fontPx };
   }
   const barW = Math.floor(Math.min(base * BAR_GROW, Math.max(base, w - sceneW)));
-  return { mode, sceneW, sceneH, imgW: sceneW, imgH: sceneH, offsetY: 0, barW, barH: sceneH, stageW: sceneW + barW, stageH: sceneH, fontPx: fontFor(sceneW) };
+  return { mode, sceneW, sceneH, imgW, imgH, offsetX, offsetY, barW, barH: sceneH, stageW: sceneW + barW, stageH: sceneH, fontPx };
 }
 
 /** The other screens: the largest 16:9 stage in the window. */

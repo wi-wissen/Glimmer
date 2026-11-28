@@ -2,7 +2,7 @@
   <section class="absolute inset-0 flex" :class="side ? 'flex-row' : 'flex-col'">
     <!-- The scene at its full size (engine/layout.js); the bar sits directly at its bottom or right edge. -->
     <div class="relative shrink-0 overflow-hidden bg-black" :style="sceneStyle">
-    <!-- The full picture; when the layout crops it at the top (no side margins), it is shifted up inside the view. -->
+    <!-- The full picture; when the layout crops item-free edges (instead of black margins), it is shifted inside the view. -->
     <div ref="scene" class="glimmer-scene absolute left-0" :style="imageStyle"
       :class="{ 'cursor-crosshair': selectedInv }" role="application" :aria-label="game.ui('game.scene')"
       @pointerdown="pointerType = $event.pointerType" @click="onSceneClick">
@@ -12,6 +12,8 @@
         class="glimmer-patch pointer-events-none absolute" :class="{ on: isFound(it.id) }" :style="boxStyle(it.patch)" />
       <!-- A used interaction spot stays lit (e.g. the lantern bloom brightening a dark corner). -->
       <div v-for="sp in litSpots" :key="'l-' + sp.id" class="glimmer-light pointer-events-none absolute" :style="boxStyle(sp.bbox)"></div>
+      <!-- The spot where the selected inventory item belongs. -->
+      <div v-if="targetSpot" :key="'t-' + targetSpot.id" class="glimmer-target pointer-events-none absolute" :style="boxStyle(targetSpot.bbox)"></div>
       <div v-if="hint" :key="hint.key + hint.level" class="glimmer-hint pointer-events-none absolute rounded-full" :class="'l' + hint.level" :style="hintStyle"></div>
       <div v-for="m in misses" :key="m.id" class="glimmer-miss pointer-events-none absolute" :style="{ left: m.x * 100 + '%', top: m.y * 100 + '%' }"></div>
     </div>
@@ -25,8 +27,9 @@
     </div>
 
     <!-- Bar: controls · helper · items · inventory (below the scene: one row; beside it: a column that may scroll). -->
-    <div class="glimmer-bar relative z-10 flex min-h-0 min-w-0 flex-1 bg-bg"
-      :class="side ? 'flex-col gap-[.9em] overflow-y-auto overscroll-contain border-l border-line p-[.9em]' : 'items-stretch gap-[1em] border-t border-line px-[1em] py-[.6em]'">
+    <!-- Side bar on the left (the menu sits where reading starts); only the item list scrolls, the rest stays put. -->
+    <div class="glimmer-bar relative z-10 flex min-h-0 min-w-0 flex-1 overflow-hidden bg-bg"
+      :class="side ? 'order-first flex-col gap-[.9em] border-r border-line p-[.9em]' : 'items-stretch gap-[1em] border-t border-line px-[1em] py-[.6em]'">
       <div class="flex shrink-0 gap-[.6em]" :class="side ? 'order-first items-center justify-between' : 'order-last flex-col justify-center'">
         <div class="flex gap-[.35em]" :class="side ? '' : 'justify-end'">
           <GameButton variant="bar" :label="game.ui('game.menu')" @click="$emit('menu')"><Menu class="h-[1.25em] w-[1.25em]" aria-hidden="true" /></GameButton>
@@ -43,7 +46,7 @@
       </div>
       <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[22em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
         :bark="bark" :target="hintTargetText" :charge="charge" @ask="askHint" />
-      <ItemList ref="list" :class="side ? 'shrink-0' : 'min-w-0 flex-1'" :column="side" :items="listItems" :selected="selectedItem" :hinted="hintedItem" @select="selectedItem = $event" />
+      <ItemList ref="list" :class="side ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : 'min-w-0 flex-1 overflow-x-auto'" :column="side" :items="listItems" :selected="selectedItem" :hinted="hintedItem" @select="selectedItem = $event" />
       <Inventory v-if="inventory.length" class="shrink-0" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
     </div>
   </section>
@@ -116,7 +119,7 @@ export default {
     sceneStyle() { return { width: `${this.layout.sceneW}px`, height: `${this.layout.sceneH}px` }; },
     imageStyle() {
       const l = this.layout;
-      return { width: `${l.imgW ?? l.sceneW}px`, height: `${l.imgH ?? l.sceneH}px`, top: `${-(l.offsetY ?? 0)}px` };
+      return { width: `${l.imgW ?? l.sceneW}px`, height: `${l.imgH ?? l.sceneH}px`, top: `${-(l.offsetY ?? 0)}px`, left: `${-(l.offsetX ?? 0)}px` };
     },
     /** The item the helper points at (highlighted in the list), or null for an interaction spot. */
     hintedItem() { return this.hint?.key.startsWith('item:') ? this.hint.key.slice(5) : null; },
@@ -130,6 +133,11 @@ export default {
     },
     found() { return this.store.found(this.room.id); },
     used() { return this.store.used(this.room.id); },
+    /** Open interaction spot in this room that needs the selected inventory item. */
+    targetSpot() {
+      if (!this.selectedInv) return null;
+      return (this.room.interactions ?? []).find((i) => i.needs === this.selectedInv && !this.used.includes(i.id)) ?? null;
+    },
     litSpots() { return (this.room.interactions ?? []).filter((i) => this.used.includes(i.id)); },
     roomName() { return this.game.roomName(this.room.id); },
     sceneSmall() { return this.game.asset(`rooms/${this.room.id}/scene-1376.webp`); },
@@ -239,7 +247,10 @@ export default {
 
     selectInventory(id) {
       this.selectedInv = id;
-      if (id) this.showToast(this.game.ui('game.inventoryHint'), 2200);
+      if (!id) return;
+      const name = this.game.itemName(id);
+      // Show where it belongs: the matching spot in this room glows; otherwise say it is needed elsewhere.
+      this.showToast(this.game.ui(this.targetSpot ? 'game.inventoryHere' : 'game.inventoryLater', { name }), 3200);
     },
 
     miss(fx, fy) {
@@ -350,6 +361,8 @@ export default {
 </script>
 
 <style>
+.glimmer-target { border: 3px solid var(--c-accent); border-radius: 1em; box-shadow: 0 0 1.5em var(--c-accent), inset 0 0 1.5em color-mix(in srgb, var(--c-accent) 40%, transparent); animation: glimmer-target 1.4s ease-in-out infinite; }
+@keyframes glimmer-target { 50% { opacity: .45; } }
 /* Warm light over a used interaction spot; screen blending brightens dark areas, fades in once. */
 .glimmer-light { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-glow) 55%, transparent), transparent 70%); mix-blend-mode: screen; animation: glimmer-light-in 1.6s ease-out both; }
 @keyframes glimmer-light-in { from { opacity: 0; } to { opacity: 1; } }
