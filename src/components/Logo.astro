@@ -1,0 +1,8 @@
+---
+/** The "find the sparkle" wordmark; light and dark versions follow the colour scheme. */
+const { class: className = 'h-10 w-auto' } = Astro.props;
+---
+<picture>
+  <source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/brand/logo-light.svg" alt="Glimmer" class={className} width="452" height="116" />
+</picture>

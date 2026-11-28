@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import ContinuePlaying from '../../../islands/ContinuePlaying.vue';
+import { LANGS, DEFAULT_LANG, t, pick, localizedPath } from '../../../i18n/index.js';
+
+export async function getStaticPaths() {
+  const missions = await getCollection('missions');
+  const texts = await getCollection('texts');
+  return missions.flatMap((m) => LANGS.map((lang) => ({
+    params: { lang: lang === DEFAULT_LANG ? undefined : lang, mission: m.id },
+    props: { lang, mission: m.data, text: texts.find((x) => x.id === `${m.id}/${lang}`)?.data },
+  })));
+}
+const { lang, mission, text } = Astro.props;
+const base = `/missions/${mission.id}`;
+---
+<PageLayout lang={lang} path={`/missions/${mission.id}/`} title={pick(mission.title, lang)}
+  description={pick(mission.description, lang)} image={`${base}/social.webp`}>
+  <article class="grid gap-8">
+    <a href={localizedPath(lang, '/')} class="text-sm text-muted hover:text-ink">← {t(lang, 'mission.back')}</a>
+    <header class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+      <img src={`${base}/cover.webp`} alt="" class="w-full rounded-theme border border-line" />
+      <div class="grid gap-4">
+        <p class="text-xs font-bold uppercase tracking-[.14em] text-muted">{pick(mission.genre, lang)} · {t(lang, 'mission.rooms', { n: mission.rooms.length })}</p>
+        <h1 class="font-display text-4xl leading-tight">{pick(mission.title, lang)}</h1>
+        <p class="text-lg">{pick(mission.tagline, lang)}</p>
+        <p class="leading-relaxed text-muted">{pick(mission.description, lang)}</p>
+        <ContinuePlaying client:only="vue" missionId={mission.id} rooms={mission.rooms.length} lang={lang} />
+        <a class="btn btn-primary justify-self-start" href={localizedPath(lang, `/play/${mission.id}/`)}>
+          <svg class="spark"><use href="#spark" /></svg>{t(lang, 'mission.play')}
+        </a>
+      </div>
+    </header>
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {mission.rooms.map((r, i) => (
+        <li class="overflow-hidden rounded-theme border border-line bg-surface">
+          <img src={`${base}/rooms/${r}/thumb.webp`} alt="" loading="lazy" class="aspect-video w-full object-cover" />
+          <p class="px-3 py-2 text-sm"><span class="text-muted tabular-nums">{i + 1}/{mission.rooms.length}</span> · {text?.rooms[r] ?? r}</p>
+        </li>
+      ))}
+    </ol>
+  </article>
+</PageLayout>

@@ -1,0 +1,28 @@
+{
+  "name": "glimmer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Glimmer: a collection of cozy hidden-object missions for the browser.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/vue": "^7.1.6",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vite-pwa/astro": "^2.0.4",
+    "vitest": "^5.1.2"
+  }
+}

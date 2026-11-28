@@ -1,0 +1,46 @@
+---
+/**
+ * Every page: <html lang>, SEO meta, hreflang alternates, social preview, fonts, global styles.
+ * `path` is the page path without language prefix ("/", "/how-to-play/").
+ */
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { LANGS, localizedPath, t } from '../i18n/index.js';
+
+const { lang, path, title, description = t(lang, 'site.description'), image = '/social/og-default.png', noindex = false } = Astro.props;
+const site = Astro.site;
+const canonical = new URL(localizedPath(lang, path), site).href;
+const fullTitle = title ? `${title} · Glimmer` : `Glimmer · ${t(lang, 'site.tagline')}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, path), site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localizedPath('en', path), site).href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Glimmer" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site).href} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2B2128" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-bg text-ink font-body antialiased">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0 C12.8 7.2 16.8 11.2 24 12 C16.8 12.8 12.8 16.8 12 24 C11.2 16.8 7.2 12.8 0 12 C7.2 11.2 11.2 7.2 12 0 Z" /></symbol>
+    </svg>
+    <slot />
+  </body>
+</html>

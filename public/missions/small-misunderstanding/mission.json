@@ -1,0 +1,40 @@
+{
+  "id": "small-misunderstanding",
+  "order": 1,
+  "status": "draft",
+  "title": { "en": "Merely A Small Misunderstanding", "de": "Eigentlich Nur Ein Kleines Missverständnis" },
+  "tagline": {
+    "en": "A vast, friendly ship. A first contact in a few hours. And a gift that has fallen apart.",
+    "de": "Ein riesiges, freundliches Schiff. In wenigen Stunden der erste Kontakt. Und ein Geschenk, das in Einzelteilen liegt."
+  },
+  "description": {
+    "en": "Come aboard a starship that named itself Merely A Small Misunderstanding. Its welcome gift for a young civilisation has been taken apart and scattered across five rooms. The ship insists everything is fine. Pip, its cheeky scanner drone, does not believe a word.",
+    "de": "Komm an Bord eines Raumschiffs, das sich selbst Eigentlich Nur Ein Kleines Missverständnis nennt. Sein Willkommensgeschenk für eine junge Zivilisation liegt zerlegt in fünf Räumen. Das Schiff behauptet, alles sei in Ordnung. Pip, seine vorlaute Scanner-Drohne, glaubt kein Wort."
+  },
+  "genre": { "en": "Science fiction", "de": "Science-Fiction" },
+  "theme": {
+    "colors": {
+      "background": "#101628", "surface": "#19223C", "text": "#E8ECF7", "muted": "#96A2C4",
+      "accent": "#5FD4C8", "primary": "#5FD4C8", "onPrimary": "#081E22", "line": "#344268"
+    },
+    "fonts": {
+      "display": { "family": "Exo 2", "weights": [500, 700] },
+      "body": { "family": "Atkinson Hyperlegible", "weights": [400, 700] }
+    },
+    "radius": "sm",
+    "buttonRadius": "sm"
+  },
+  "helper": { "name": { "en": "Pip", "de": "Pip" }, "image": "helper.svg", "voice": "pip" },
+  "cast": {
+    "ship": { "name": { "en": "The Ship", "de": "Das Schiff" }, "voice": "ship" },
+    "pip": { "name": { "en": "Pip", "de": "Pip" }, "voice": "pip" }
+  },
+  "rooms": ["cabinet"],
+  "cutscenes": {
+    "intro": { "background": "rooms/cabinet/scene-1376.webp", "lines": ["intro.ship-welcome", "intro.pip-hello"] },
+    "epilogue": { "background": "rooms/cabinet/scene-1376.webp", "lines": ["epilogue.ship-thanks"] }
+  },
+  "intro": "intro",
+  "outro": "epilogue",
+  "music": { "tracks": ["aboard"] }
+}

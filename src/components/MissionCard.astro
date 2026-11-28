@@ -1,0 +1,17 @@
+---
+/** A mission in the collection list. */
+import { t, pick, localizedPath } from '../i18n/index.js';
+const { mission, lang } = Astro.props;
+const href = localizedPath(lang, `/missions/${mission.id}/`);
+const draft = mission.status === 'draft';
+---
+<a href={href} class="group grid grid-cols-[8.5rem_1fr] items-center overflow-hidden rounded-theme border border-line bg-surface transition hover:-translate-y-0.5 hover:shadow-lg">
+  <div class="relative h-24">
+    <img src={`/missions/${mission.id}/cover.webp`} alt="" loading="lazy" class:list={['h-full w-full object-cover', draft && 'opacity-50']} />
+    {draft && <svg class="spark absolute inset-0 m-auto h-6 w-6 text-glow"><use href="#spark" /></svg>}
+  </div>
+  <div class="grid gap-0.5 px-4">
+    <h3 class="font-display text-lg leading-tight">{pick(mission.title, lang)}</h3>
+    <p class="text-sm text-muted">{draft ? t(lang, 'mission.soon') : `${pick(mission.genre, lang)} · ${t(lang, 'mission.rooms', { n: mission.rooms.length })}`}</p>
+  </div>
+</a>

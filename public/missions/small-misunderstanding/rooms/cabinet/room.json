@@ -1,0 +1,78 @@
+{
+  "id": "cabinet",
+  "scene": {
+    "width": 2752,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "pocket-watch",
+      "bbox": [
+        558,
+        941,
+        758,
+        1030
+      ],
+      "patch": [
+        546,
+        929,
+        770,
+        1042
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "toy-robot",
+      "bbox": [
+        97,
+        546,
+        231,
+        713
+      ],
+      "patch": [
+        85,
+        534,
+        243,
+        725
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "key-card",
+      "bbox": [
+        1814,
+        1127,
+        1977,
+        1187
+      ],
+      "patch": [
+        1802,
+        1115,
+        1989,
+        1199
+      ],
+      "inventory": false,
+      "key": false
+    },
+    {
+      "id": "teacup",
+      "bbox": [
+        1071,
+        1083,
+        1209,
+        1176
+      ],
+      "patch": [
+        1059,
+        1071,
+        1221,
+        1188
+      ],
+      "inventory": false,
+      "key": false
+    }
+  ],
+  "interactions": []
+}

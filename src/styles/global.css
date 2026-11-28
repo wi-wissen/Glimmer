@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Collection theme (logo "find the sparkle"): plum, cream and gold; Fraunces + Figtree (bundled).
+ * Missions override the same variables with their manifest theme (src/engine/theme.js).
+ * Light by default, dark via prefers-color-scheme or [data-mode="dark"] on <html>.
+ */
+:root {
+  --c-background: #FBF7F1;
+  --c-surface: #FFFFFF;
+  --c-raised: #F3ECE3;
+  --c-text: #2B2128;
+  --c-muted: #6B5D63;
+  --c-accent: #DE9B32;
+  --c-primary: #2B2128;
+  --c-on-primary: #F5EDE0;
+  --c-line: #E8DFD4;
+  --c-glow: #F4BE58;
+  --theme-font-display: "Fraunces Variable", Georgia, serif;
+  --theme-font-body: "Figtree Variable", system-ui, sans-serif;
+  --theme-radius: 1rem;
+  --theme-radius-button: 9999px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    --c-background: #1E171D; --c-surface: #2B2128; --c-raised: #382D35; --c-text: #F5EDE0; --c-muted: #B0A0A6;
+    --c-accent: #F4BE58; --c-primary: #F5EDE0; --c-on-primary: #2B2128; --c-line: #463942;
+    color-scheme: dark;
+  }
+}
+:root[data-mode="dark"] {
+  --c-background: #1E171D; --c-surface: #2B2128; --c-raised: #382D35; --c-text: #F5EDE0; --c-muted: #B0A0A6;
+  --c-accent: #F4BE58; --c-primary: #F5EDE0; --c-on-primary: #2B2128; --c-line: #463942;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-line: var(--c-line);
+  --color-glow: var(--c-glow);
+  --font-display: var(--theme-font-display);
+  --font-body: var(--theme-font-body);
+  --radius-theme: var(--theme-radius);
+  --radius-button: var(--theme-radius-button);
+}
+
+[hidden] { display: none !important; }
+html { background: var(--c-background); color: var(--c-text); font-family: var(--theme-font-body); }
+.font-display { font-variation-settings: "SOFT" 50; }
+
+/* Brand motif: four-point sparkles. */
+.spark { display: inline-block; width: 1em; height: 1em; flex: none; fill: currentColor; }
+@keyframes glimmer-twinkle { 0%, 100% { opacity: .45 } 50% { opacity: 1 } }
+@keyframes glimmer-gold { 0%, 100% { transform: scale(.85) } 50% { transform: scale(1.15); filter: drop-shadow(0 0 .35em var(--c-glow)); } }
+
+/* Buttons: primary carries a gold sparkle that turns on hover. */
+.btn { display: inline-flex; align-items: center; gap: .55em; border-radius: var(--theme-radius-button); font-weight: 700; padding: .65em 1.35em; transition: transform .15s, box-shadow .2s; }
+.btn-primary { background: var(--c-primary); color: var(--c-on-primary); }
+.btn-primary .spark { color: var(--c-glow); transition: transform .3s; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 .3em 1.1em color-mix(in srgb, var(--c-glow) 35%, transparent); }
+.btn-primary:hover .spark { transform: rotate(45deg) scale(1.2); }
+.btn-ghost { border: 1px solid var(--c-line); color: var(--c-text); background: color-mix(in srgb, var(--c-surface) 70%, transparent); }
+.btn-ghost:hover { border-color: color-mix(in srgb, var(--c-text) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

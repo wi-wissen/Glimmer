@@ -1,0 +1,17 @@
+---
+/** Link to the same page in the other language; the choice is remembered for the game. */
+import { LANGS, localizedPath, t } from '../i18n/index.js';
+const { lang, path } = Astro.props;
+---
+<div class="flex rounded-button border border-line p-0.5 text-sm" role="group" aria-label={t(lang, 'nav.language')}>
+  {LANGS.map((l) => (
+    <a href={localizedPath(l, path)} hreflang={l} lang={l} data-lang-choice={l}
+       class:list={['rounded-button px-2.5 py-1 font-bold uppercase', l === lang ? 'bg-primary text-on-primary' : 'text-muted hover:text-ink']}
+       aria-current={l === lang ? 'page' : undefined}>{l}</a>
+  ))}
+</div>
+<script>
+  document.querySelectorAll('[data-lang-choice]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('glimmer:lang', a.getAttribute('data-lang-choice')); } catch { /* storage unavailable */ }
+  }));
+</script>

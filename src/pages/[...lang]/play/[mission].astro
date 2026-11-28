@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Game from '../../../game/Game.vue';
+import { LANGS, DEFAULT_LANG, t, pick } from '../../../i18n/index.js';
+
+export async function getStaticPaths() {
+  const missions = await getCollection('missions');
+  return missions.flatMap((m) => LANGS.map((lang) => ({
+    params: { lang: lang === DEFAULT_LANG ? undefined : lang, mission: m.id },
+    props: { lang, mission: m.data },
+  })));
+}
+const { lang, mission } = Astro.props;
+---
+<BaseLayout lang={lang} path={`/play/${mission.id}/`} title={pick(mission.title, lang)} noindex>
+  <div class="grid h-dvh place-items-center bg-black">
+    <Game client:only="vue" missionId={mission.id} lang={lang}>
+      <p class="text-white/70">{t(lang, 'play.loading')}</p>
+    </Game>
+    <noscript><p class="text-white">{t(lang, 'play.noscript')}</p></noscript>
+  </div>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import { t } from '../i18n/index.js';
+const { lang } = Astro.props;
+const links = [
+  ['footer.imprint', 'https://wi-wissen.de/impressum.html'],
+  ['footer.privacy', 'https://wi-wissen.de/datenschutz.html'],
+  ['footer.source', 'https://github.com/wi-wissen/Glimmer'],
+];
+---
+<footer class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm text-muted sm:px-10">
+  <span>{t(lang, 'footer.noads')}</span>
+  <nav class="flex flex-wrap gap-4">
+    {links.map(([key, href]) => <a class="hover:text-ink underline-offset-4 hover:underline" href={href}>{t(lang, key)}</a>)}
+  </nav>
+</footer>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+coverage/
+.DS_Store
+*.log
+__pycache__/
+# Raw generation output (drafts, rejected attempts) stays out of the repo
+assets-src/**/raw/

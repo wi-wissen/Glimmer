@@ -1,0 +1,13 @@
+---
+/** Brand motif in the page background: many dim sparkles, exactly one gold. Decorative only. */
+const spots = [[6, 14, 0.9], [15, 72, 0.7], [27, 8, 0.6], [44, 88, 0.8], [58, 5, 0.7], [71, 80, 0.6], [83, 11, 0.8], [93, 62, 0.7], [36, 48, 0.5], [88, 38, 0.6], [3, 46, 0.6], [65, 44, 0.5]];
+const gold = 9;
+---
+<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  {spots.map(([x, y, s], i) => (
+    <svg class:list={['spark absolute', i === gold ? 'text-glow' : 'text-ink/15']}
+         style={`left:${x}%;top:${y}%;width:${s}em;height:${s}em;animation:${i === gold ? 'glimmer-gold 3.2s' : 'glimmer-twinkle 4s'} ease-in-out infinite;animation-delay:-${i * 0.5}s`}>
+      <use href="#spark" />
+    </svg>
+  ))}
+</div>

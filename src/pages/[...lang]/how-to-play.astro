@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { langPaths, t } from '../../i18n/index.js';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
+const sections = ['find', 'hint', 'inventory', 'story', 'save'];
+---
+<PageLayout lang={lang} path="/how-to-play/" title={t(lang, 'howto.title')}>
+  <article class="mx-auto grid max-w-2xl gap-8">
+    <header class="grid gap-3">
+      <h1 class="font-display text-4xl">{t(lang, 'howto.title')}</h1>
+      <p class="text-lg text-muted">{t(lang, 'howto.lead')}</p>
+    </header>
+    {sections.map((s) => (
+      <section class="grid gap-2">
+        <h2 class="flex items-center gap-2 font-display text-xl"><svg class="spark text-accent"><use href="#spark" /></svg>{t(lang, `howto.${s}.title`)}</h2>
+        <p class="leading-relaxed">{t(lang, `howto.${s}.text`)}</p>
+      </section>
+    ))}
+  </article>
+</PageLayout>

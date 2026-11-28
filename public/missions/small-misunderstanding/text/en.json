@@ -1,0 +1,14 @@
+{
+  "rooms": { "cabinet": "Cabinet of Curiosities" },
+  "items": { "pocket-watch": "Pocket watch", "toy-robot": "Tin robot", "key-card": "Key card", "teacup": "Teacup" },
+  "lines": {
+    "intro.ship-welcome": { "speaker": "ship", "text": "Welcome aboard. I am the ship. I have a tiny problem. Nothing dramatic. Just almost everything." },
+    "intro.pip-hello": { "speaker": "pip", "text": "Almost everything? The ship is understating. It always does. Come on, I'll show you where to start!" },
+    "epilogue.ship-thanks": { "speaker": "ship", "text": "Thank you. That was more than a small misunderstanding." }
+  },
+  "helper": {
+    "idle": ["Tap me if you're stuck."],
+    "hint": [["Somewhere around here. Pretty sure."], ["Warmer! Much warmer!"], ["There. Right there."]],
+    "found": ["Nice one!", "Got it!", "I saw that too. Obviously."]
+  }
+}
