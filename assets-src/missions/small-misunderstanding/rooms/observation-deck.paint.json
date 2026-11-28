@@ -111,6 +111,14 @@
         "reading-glasses"
       ],
       "prompt": "synthetic: pass 6 region 239 restricted to the item only"
+    },
+    {
+      "input": "scene-base.png",
+      "output": "synth-binoculars-2.png",
+      "items": [
+        "binoculars"
+      ],
+      "prompt": "synthetic: pass 9 output plus the strap hanging below the window sill retouched locally without AI (wall interpolated along the sill edge plus wall texture); region 1 = the hanging strap only, combined with 9:1 in assign"
     }
   ],
   "cost": 0.4473285,
@@ -166,6 +174,10 @@
       ]
     ],
     "binoculars": [
+      [
+        13,
+        1
+      ],
       [
         9,
         1

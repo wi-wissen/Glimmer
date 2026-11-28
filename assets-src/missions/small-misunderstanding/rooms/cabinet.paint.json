@@ -1,6 +1,6 @@
 {
   "full": "full1.png",
-  "cost": 0.29,
+  "cost": 0.327722,
   "paint_prompt": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene. Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Light: hanging oil-style lamps, warm and golden. Deliberately not: windows, plants dominating, space view. Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window. This is a hidden-object scene. Among the many decorative objects, these small objects are also somewhere in the room: a thin brass ring with fine engravings, sitting as one ring of the orrery; a dark grey magnetic stone with iron filings clinging to it; a slim silver tuning fork; a pressed five-petalled blue flower behind a small glass frame; a small brass beetle with visible gears; a monocle on a thin chain; a spiral fossil shell in pale stone; a palm-sized brass orrery with tiny planets; a cream-coloured chess knight piece; a small butterfly-shaped winding key; a little starship model inside a glass bottle; a long feather quill pen. Paint them in exactly the same style, lighting and level of detail as everything else, so they blend in naturally. Each one is small and at a realistic real-world size relative to the furniture: a quill, a tuning fork, a monocle or a chess piece is only about the size of a hand or smaller. Spread them over the whole picture, each fully visible, none overlapping another. Keep the room busy with many other small decorative objects so these do not stand out. Absolutely no numbers, labels, markers, captions or text anywhere in the image.",
   "passes": [
     {
@@ -17,6 +17,14 @@
         "starflower"
       ],
       "prompt": "second pass: monocle, framed flower, duplicate quill"
+    },
+    {
+      "input": "full1.png",
+      "output": "synth-monocle.png",
+      "items": [
+        "monocle"
+      ],
+      "prompt": "synthetic: pass 2 output plus the gold chain hanging over the desk edge in front of the drawer removed (one AI edit on a crop of the clean scene, $0.038, pasted locally); region 1 = the hanging chain only, combined with 2:39 in assign"
     }
   ],
   "assign": {
@@ -87,6 +95,10 @@
       ]
     ],
     "monocle": [
+      [
+        3,
+        1
+      ],
       [
         2,
         39
