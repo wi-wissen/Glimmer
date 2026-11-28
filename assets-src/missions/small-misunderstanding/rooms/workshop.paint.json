@@ -67,9 +67,15 @@
       "output": "split-dups.png",
       "items": [],
       "prompt": "local split (no model call): duplicates (upper tape with set square, crate blueprints, floor visor) from empty1 with a lower threshold, for scrubbing"
+    },
+    {
+      "input": "full2.png",
+      "output": "split-spring.png",
+      "items": [],
+      "prompt": "local fix: the dark duplicate coil spring under the right workbench, removed by one model edit of a 768x432 crop (1611,969) of the scene (\"remove only the dark grey coil spring ... fill with the dark shelf compartment\"), pasted back into the rectangle x 1951-2051, y 1113-1249 with a Laplace colour correction at the edges; label cache pass8-labels.npy is that rectangle, used as scrub"
     }
   ],
-  "cost": 0.2255565,
+  "cost": 0.262818,
   "assign": {
     "door-shim": [
       [
@@ -171,6 +177,10 @@
     ],
     [
       3,
+      1
+    ],
+    [
+      8,
       1
     ]
   ],

@@ -151,3 +151,13 @@ item fly-to-list animation, 3-level hint system, voice/music comparison.
 - Paint runs occasionally add marker circles or round frames: reject and repaint, do not edit around it.
 - A room is complete only when every item is found AND every interaction spot is used
   (`progress.roomComplete`). Every inventory item must be needed by an interaction (content test).
+
+## Round 8: recording the mission
+
+- `tools/audio/voice_mission.py` records all lines: speaker → ElevenLabs voice and ffmpeg chain from
+  `voices.json`; a hash per line in `voices.lock.json` means only changed lines are recorded again.
+- `eleven_v3` accepts `language_code` (de/en) with `/with-timestamps`. The room effect (highpass + aecho)
+  and loudnorm do not shift the start, so the word timings stay valid after post-processing.
+- The "small voice" lines use the ship voice with a `[softly]` audio tag (dropped from the subtitles).
+- Content test: every voiced line's words.json must match the current text word by word, so an edited text
+  without a new recording fails the build check.

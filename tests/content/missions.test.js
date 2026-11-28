@@ -45,6 +45,17 @@ describe.each(missionIds)('mission %s', (id) => {
     expect(missing).toEqual([]);
   });
 
+  it('has voice timings that match each line word by word', () => {
+    for (const l of mission.voices) {
+      for (const [lineId, line] of Object.entries(texts[l].lines)) {
+        const words = readJson(path.join(dir, 'audio', 'voice', l, `${lineId}.words.json`));
+        // Same words as the text (punctuation aside): the recording belongs to the current text.
+        const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+        expect(words.map((w) => norm(w.w)).join(' '), `${l}: ${lineId}`).toBe(line.text.split(/\s+/).filter(Boolean).map(norm).join(' '));
+      }
+    }
+  });
+
   it('has no unused files', () => {
     const unused = listFiles(dir).map((f) => path.relative(dir, f).split(path.sep).join('/'))
       .filter((f) => !referenced.has(f));
