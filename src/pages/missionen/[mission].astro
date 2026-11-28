@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import MissionView from '../../views/MissionView.astro';
+export async function getStaticPaths() {
+  return (await getCollection('missions')).map((m) => ({ params: { mission: m.id } }));
+}
+---
+<MissionView lang="de" id={Astro.params.mission} />

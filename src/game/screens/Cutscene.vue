@@ -43,12 +43,15 @@ export default {
   mounted() {
     this.onKey = (e) => { if (e.key === 'Escape') this.finish(); };
     window.addEventListener('keydown', this.onKey);
+    // Story time: the background music pauses until the scene is over.
+    this.game.audio?.hold('cutscene');
     if (!this.lines.length) this.finish();
     else this.startLine();
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.onKey);
     this.stopLine();
+    this.game.audio?.hold('cutscene', false);
   },
   methods: {
     stopLine() {

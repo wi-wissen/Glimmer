@@ -3,9 +3,12 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
+import { LANGS, localizedPath, routeOf } from './src/i18n/routes.js';
+
+const SITE = 'https://playglimmer.de';
 
 export default defineConfig({
-  site: 'https://playglimmer.de',
+  site: SITE,
   trailingSlash: 'always',
   i18n: {
     locales: ['en', 'de'],
@@ -14,7 +17,15 @@ export default defineConfig({
   },
   integrations: [
     vue({ appEntrypoint: '/src/game/vueApp.js' }),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } } }),
+    // German pages have German slugs (src/i18n/routes.js), so the alternates come from the route map.
+    // Game pages are noindex and stay out of the sitemap.
+    sitemap({
+      filter: (url) => !/^\/(play|spielen)\//.test(new URL(url).pathname),
+      serialize(item) {
+        const { key } = routeOf(new URL(item.url).pathname);
+        return { ...item, links: LANGS.map((lang) => ({ lang, url: new URL(localizedPath(lang, key), SITE).href })) };
+      },
+    }),
     AstroPWA({
       registerType: 'autoUpdate',
       manifest: {

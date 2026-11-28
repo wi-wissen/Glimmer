@@ -29,11 +29,14 @@ export function gain(volume, muted = false) {
   return v * v;
 }
 
-/** Gains of the three channels for the current settings. */
-export function mix(settings, { voiceActive = false } = {}) {
+/**
+ * Gains of the three channels for the current settings. While a story line is shown (cutscene or speech
+ * bubble, voiced or not) the music is silent; it fades back in afterwards.
+ */
+export function mix(settings, { voiceActive = false, storyActive = false } = {}) {
   const muted = Boolean(settings?.muted);
   return {
-    music: gain(settings?.music, muted) * (voiceActive ? DUCK_FACTOR : 1),
+    music: storyActive ? 0 : gain(settings?.music, muted) * (voiceActive ? DUCK_FACTOR : 1),
     voice: gain(settings?.voice, muted),
     sfx: gain(settings?.sfx, muted),
   };

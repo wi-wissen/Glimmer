@@ -1,48 +1,50 @@
 <template>
-  <section class="absolute inset-0 flex flex-col">
-    <!-- Scene area: the 16:9 scene fits above the bar; the side strips show a blurred copy and the menu buttons. -->
-    <div class="relative min-h-0 flex-1 overflow-hidden bg-black">
-      <img :src="sceneSmall" alt="" class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-xl" draggable="false" />
-      <div class="absolute left-0 top-0 z-20 flex w-[8%] flex-col items-center gap-[.7em] pt-[1em]">
-        <GameButton variant="icon" :label="game.ui('game.menu')" @click="$emit('menu')">
-          <svg viewBox="0 0 24 24" class="h-[1.3em] w-[1.3em]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </GameButton>
-        <GameButton variant="icon" :label="game.ui('game.settings')" @click="$emit('settings')">
-          <svg viewBox="0 0 24 24" class="h-[1.3em] w-[1.3em]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
-        </GameButton>
-      </div>
-
-      <div ref="scene" class="glimmer-scene absolute inset-y-0 left-1/2 aspect-video h-full -translate-x-1/2 overflow-hidden"
-        :class="{ 'cursor-crosshair': selectedInv }" role="application" :aria-label="game.ui('game.scene')"
-        @pointerdown="pointerType = $event.pointerType" @click="onSceneClick">
-        <img :src="sceneSmall" :srcset="`${sceneSmall} 1376w, ${sceneLarge} 2752w`" sizes="84vw" :alt="roomName"
-          class="absolute inset-0 h-full w-full select-none" draggable="false" />
-        <img v-for="it in room.items" :key="'p-' + it.id" :src="itemAsset(it.id, 'patch.webp')" alt="" draggable="false"
-          class="glimmer-patch pointer-events-none absolute" :class="{ on: isFound(it.id) }" :style="boxStyle(it.patch)" />
-        <!-- A used interaction spot stays lit (e.g. the lantern bloom brightening a dark corner). -->
-        <div v-for="sp in litSpots" :key="'l-' + sp.id" class="glimmer-light pointer-events-none absolute" :style="boxStyle(sp.bbox)"></div>
-        <div v-if="hint" :key="hint.key + hint.level" class="glimmer-hint pointer-events-none absolute rounded-full" :class="'l' + hint.level" :style="hintStyle"></div>
-        <div v-for="m in misses" :key="m.id" class="glimmer-miss pointer-events-none absolute" :style="{ left: m.x * 100 + '%', top: m.y * 100 + '%' }"></div>
-        <Toast :message="toast" />
-        <Transition name="glimmer-fade">
-          <div v-if="bubble" class="absolute inset-x-[10%] bottom-[1em] z-20 rounded-theme border border-line bg-bg/92 px-[1.4em] py-[1em] shadow-xl backdrop-blur-sm"
-            @click.stop="closeBubble">
-            <Subtitles :speaker="bubble.speaker" :cues="bubble.cues" :active="bubble.active" size="text-[1.15em]" />
-          </div>
-        </Transition>
-      </div>
+  <section class="absolute inset-0 flex" :class="side ? 'flex-row' : 'flex-col'">
+    <!-- The scene at its full size (engine/layout.js); the bar sits directly at its bottom or right edge. -->
+    <div class="relative shrink-0 overflow-hidden bg-black" :style="sceneStyle">
+    <!-- The full picture; when the layout crops it at the top (no side margins), it is shifted up inside the view. -->
+    <div ref="scene" class="glimmer-scene absolute left-0" :style="imageStyle"
+      :class="{ 'cursor-crosshair': selectedInv }" role="application" :aria-label="game.ui('game.scene')"
+      @pointerdown="pointerType = $event.pointerType" @click="onSceneClick">
+      <img :src="sceneSmall" :srcset="`${sceneSmall} 1376w, ${sceneLarge} 2752w`" :sizes="`${layout.imgW ?? layout.sceneW}px`" :alt="roomName"
+        class="absolute inset-0 h-full w-full select-none" draggable="false" />
+      <img v-for="it in room.items" :key="'p-' + it.id" :src="itemAsset(it.id, 'patch.webp')" alt="" draggable="false"
+        class="glimmer-patch pointer-events-none absolute" :class="{ on: isFound(it.id) }" :style="boxStyle(it.patch)" />
+      <!-- A used interaction spot stays lit (e.g. the lantern bloom brightening a dark corner). -->
+      <div v-for="sp in litSpots" :key="'l-' + sp.id" class="glimmer-light pointer-events-none absolute" :style="boxStyle(sp.bbox)"></div>
+      <div v-if="hint" :key="hint.key + hint.level" class="glimmer-hint pointer-events-none absolute rounded-full" :class="'l' + hint.level" :style="hintStyle"></div>
+      <div v-for="m in misses" :key="m.id" class="glimmer-miss pointer-events-none absolute" :style="{ left: m.x * 100 + '%', top: m.y * 100 + '%' }"></div>
+    </div>
+      <Toast :message="toast" />
+      <Transition name="glimmer-fade">
+        <div v-if="bubble" class="absolute inset-x-[10%] bottom-[1em] z-20 rounded-theme border border-line bg-bg/92 px-[1.4em] py-[1em] shadow-xl backdrop-blur-sm"
+          @click.stop="closeBubble">
+          <Subtitles :speaker="bubble.speaker" :cues="bubble.cues" :active="bubble.active" size="text-[1.15em]" />
+        </div>
+      </Transition>
     </div>
 
-    <!-- Bar: helper · items · inventory · counter -->
-    <div class="glimmer-bar relative z-10 flex shrink-0 items-stretch gap-[1.1em] border-t border-line bg-bg px-[1.1em] py-[.6em]">
-      <HintHelper v-if="game.helper" class="w-[15em] shrink-0" :name="game.helper.name" :image="game.helper.image" :bark="bark" :charge="charge" @ask="askHint" />
-      <ItemList ref="list" class="flex-1" :items="listItems" :selected="selectedItem" @select="selectedItem = $event" />
-      <Inventory v-if="inventory.length" class="shrink-0" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
-      <div class="grid w-[7.5em] shrink-0 content-center text-right">
-        <p class="truncate text-[.8em] text-muted" :title="roomName">{{ roomName }}</p>
-        <p class="font-display text-[1.7em] font-bold leading-none tabular-nums">{{ found.length }}/{{ room.items.length }}</p>
-        <p class="text-[.8em] text-muted">{{ game.ui('game.found') }}</p>
+    <!-- Bar: controls · helper · items · inventory (below the scene: one row; beside it: a column that may scroll). -->
+    <div class="glimmer-bar relative z-10 flex min-h-0 min-w-0 flex-1 bg-bg"
+      :class="side ? 'flex-col gap-[.9em] overflow-y-auto overscroll-contain border-l border-line p-[.9em]' : 'items-stretch gap-[1em] border-t border-line px-[1em] py-[.6em]'">
+      <div class="flex shrink-0 gap-[.6em]" :class="side ? 'order-first items-center justify-between' : 'order-last flex-col justify-center'">
+        <div class="flex gap-[.35em]" :class="side ? '' : 'justify-end'">
+          <GameButton variant="bar" :label="game.ui('game.menu')" @click="$emit('menu')"><Menu class="h-[1.25em] w-[1.25em]" aria-hidden="true" /></GameButton>
+          <GameButton variant="bar" :label="game.ui('game.settings')" @click="$emit('settings')"><Settings class="h-[1.25em] w-[1.25em]" aria-hidden="true" /></GameButton>
+          <GameButton v-if="game.fullscreenAvailable" variant="bar" :label="game.ui(game.fullscreen ? 'game.fullscreenExit' : 'game.fullscreen')" @click="game.toggleFullscreen()">
+            <component :is="game.fullscreen ? 'Minimize' : 'Maximize'" class="h-[1.25em] w-[1.25em]" aria-hidden="true" />
+          </GameButton>
+        </div>
+        <div class="grid min-w-0 text-right">
+          <p class="line-clamp-2 text-[.8em] leading-tight text-muted" :class="side ? 'max-w-[10em]' : 'max-w-[9.5em] justify-self-end'" :title="roomName">{{ roomName }}</p>
+          <p class="whitespace-nowrap"><span class="font-display text-[1.6em] font-bold leading-none tabular-nums">{{ found.length }}/{{ room.items.length }}</span>
+            <span class="ml-[.3em] text-[.8em] text-muted">{{ game.ui('game.found') }}</span></p>
+        </div>
       </div>
+      <HintHelper v-if="game.helper" class="shrink-0" :class="side ? '' : 'w-[22em]'" :vertical="side" :name="game.helper.name" :image="game.helper.image"
+        :bark="bark" :target="hintTargetText" :charge="charge" @ask="askHint" />
+      <ItemList ref="list" :class="side ? 'shrink-0' : 'min-w-0 flex-1'" :column="side" :items="listItems" :selected="selectedItem" :hinted="hintedItem" @select="selectedItem = $event" />
+      <Inventory v-if="inventory.length" class="shrink-0" :entries="inventory" :selected="selectedInv" @select="selectInventory" />
     </div>
   </section>
 </template>
@@ -53,6 +55,7 @@ import { hintCircle, hintTarget, helperCharge, DEFAULT_COOLDOWN_MS } from '../..
 import { collectableItems, isCollectable, lockingInteraction, openInteractions, interactionOutcome, allItemsFound } from '../../engine/progress.js';
 import { wordCues } from '../../engine/subtitles.js';
 import { speakLine } from '../speech.js';
+import { Menu, Settings, Maximize, Minimize } from 'lucide-vue-next';
 import GameButton from '../ui/GameButton.vue';
 import HintHelper from '../ui/HintHelper.vue';
 import ItemList from '../ui/ItemList.vue';
@@ -96,7 +99,7 @@ function boxMask(bbox, scene, scale = 8) {
 /** The hidden-object scene: find items, use inventory items on interaction spots, ask the helper. */
 export default {
   name: 'Room',
-  components: { GameButton, HintHelper, ItemList, Inventory, Subtitles, Toast },
+  components: { GameButton, HintHelper, ItemList, Inventory, Subtitles, Toast, Menu, Settings, Maximize, Minimize },
   inject: ['game'],
   props: { room: { type: Object, required: true }, index: { type: Number, required: true } },
   emits: ['complete', 'menu', 'settings'],
@@ -108,6 +111,23 @@ export default {
   },
   computed: {
     store() { return this.game.store; },
+    layout() { return this.game.layout; },
+    side() { return this.layout.mode === 'side'; },
+    sceneStyle() { return { width: `${this.layout.sceneW}px`, height: `${this.layout.sceneH}px` }; },
+    imageStyle() {
+      const l = this.layout;
+      return { width: `${l.imgW ?? l.sceneW}px`, height: `${l.imgH ?? l.sceneH}px`, top: `${-(l.offsetY ?? 0)}px` };
+    },
+    /** The item the helper points at (highlighted in the list), or null for an interaction spot. */
+    hintedItem() { return this.hint?.key.startsWith('item:') ? this.hint.key.slice(5) : null; },
+    /** "Pip is looking for: Monocle", shown with the hint until it is solved. */
+    hintTargetText() {
+      if (!this.hint) return '';
+      const name = this.game.helper?.name ?? '';
+      if (this.hintedItem) return this.game.ui('game.hintTarget', { name, item: this.game.itemName(this.hintedItem) });
+      const spot = (this.room.interactions ?? []).find((i) => `int:${i.id}` === this.hint.key);
+      return spot ? this.game.ui('game.hintSpot', { name, item: this.game.itemName(spot.needs) }) : '';
+    },
     found() { return this.store.found(this.room.id); },
     used() { return this.store.used(this.room.id); },
     litSpots() { return (this.room.interactions ?? []).filter((i) => this.used.includes(i.id)); },
@@ -149,6 +169,7 @@ export default {
     clearTimeout(this.completeTimer);
     clearTimeout(this.bubbleTimer);
     this.bubbleSpeech?.stop();
+    this.game.audio?.hold('bubble', false);
   },
   methods: {
     itemAsset(id, file) { return this.game.asset(`rooms/${this.room.id}/items/${id}/${file}`); },
@@ -262,6 +283,7 @@ export default {
       this.closeBubble();
       const token = (this.bubbleToken = (this.bubbleToken ?? 0) + 1);
       this.bubble = { speaker: this.game.speakerName(line.speaker), cues: wordCues(line.text, []), active: Infinity };
+      this.game.audio?.hold('bubble');
       const speech = await speakLine({
         base: this.game.base, lang: this.game.lang, lineId, text: line.text, audio: this.game.audio,
         hasVoice: Boolean(this.game.mission?.voices?.includes(this.game.lang)),
@@ -278,6 +300,7 @@ export default {
       this.bubbleSpeech = null;
       this.bubbleToken = (this.bubbleToken ?? 0) + 1;
       this.bubble = null;
+      this.game.audio?.hold('bubble', false);
     },
 
     showToast(msg, ms = 1300) {
@@ -330,9 +353,6 @@ export default {
 /* Warm light over a used interaction spot; screen blending brightens dark areas, fades in once. */
 .glimmer-light { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c-glow) 55%, transparent), transparent 70%); mix-blend-mode: screen; animation: glimmer-light-in 1.6s ease-out both; }
 @keyframes glimmer-light-in { from { opacity: 0; } to { opacity: 1; } }
-/* Bar under the scene; taller on touch screens so two rows of 44 px buttons fit. */
-.glimmer-bar { height: max(16%, 7.2em); }
-@media (pointer: coarse) { .glimmer-bar { height: max(16%, 116px); } }
 .glimmer-patch { opacity: 0; transition: opacity .6s ease-out; }
 .glimmer-patch.on { opacity: 1; }
 .glimmer-hint {

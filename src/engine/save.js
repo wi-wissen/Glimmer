@@ -76,10 +76,16 @@ export function writeSave(storage, save) {
   }
 }
 
-/** Player settings, shared by all missions. Volumes are linear 0…1 (the audio rules apply the curve). */
+/**
+ * Player settings, shared by all missions. Volumes are linear 0…1 (the audio rules apply the curve).
+ * Music is quiet background music by default. `rev` 2: settings stored before it with the old music
+ * default (0.6) get the new default.
+ */
 export const MUSIC_PAUSES = ['off', 'short', 'normal', 'long'];
+export const SETTINGS_REV = 2;
+const OLD_MUSIC_DEFAULT = 0.6;
 export function defaultSettings() {
-  return { music: 0.6, voice: 1, sfx: 0.8, musicPause: 'normal', muted: false };
+  return { music: 0.3, voice: 1, sfx: 0.8, musicPause: 'normal', muted: false, rev: SETTINGS_REV };
 }
 
 const SETTINGS_KEY = 'glimmer:settings';
@@ -89,12 +95,14 @@ const clamp01 = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? Math.mi
 export function normalizeSettings(data) {
   const d = defaultSettings();
   if (!data || typeof data !== 'object') return d;
+  const oldDefault = data.rev !== SETTINGS_REV && data.music === OLD_MUSIC_DEFAULT;
   return {
-    music: clamp01(data.music, d.music),
+    music: oldDefault ? d.music : clamp01(data.music, d.music),
     voice: clamp01(data.voice, d.voice),
     sfx: clamp01(data.sfx, d.sfx),
     musicPause: MUSIC_PAUSES.includes(data.musicPause) ? data.musicPause : d.musicPause,
     muted: typeof data.muted === 'boolean' ? data.muted : d.muted,
+    rev: SETTINGS_REV,
   };
 }
 

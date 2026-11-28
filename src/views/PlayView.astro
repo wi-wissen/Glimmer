@@ -1,0 +1,18 @@
+---
+/** The game page of one mission in one language; rendered by /play/<id>/ and /spielen/<id>/. */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Game from '../game/Game.vue';
+import { t, pick } from '../i18n/index.js';
+
+const { lang, id } = Astro.props;
+const mission = (await getEntry('missions', id)).data;
+---
+<BaseLayout lang={lang} path={`/play/${mission.id}/`} title={pick(mission.title, lang)} noindex>
+  <div class="grid h-dvh place-items-center overflow-hidden bg-black">
+    <Game client:only="vue" missionId={mission.id} lang={lang}>
+      <p class="text-white/70">{t(lang, 'play.loading')}</p>
+    </Game>
+    <noscript><p class="text-white">{t(lang, 'play.noscript')}</p></noscript>
+  </div>
+</BaseLayout>

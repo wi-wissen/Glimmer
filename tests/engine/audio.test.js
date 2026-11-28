@@ -33,6 +33,11 @@ describe('audio rules', () => {
     expect(mix(s).voice).toBe(0.25);
     expect(mix({ ...s, muted: true })).toEqual({ music: 0, voice: 0, sfx: 0 });
   });
+  it('silences the music while a story line is shown', () => {
+    const s = { music: 1, voice: 1, sfx: 1, muted: false };
+    expect(mix(s, { storyActive: true }).music).toBe(0);
+    expect(mix(s, { storyActive: true, voiceActive: true }).voice).toBe(1);
+  });
   it('fades linearly', () => {
     expect(fadeValue(0, 1, 50, 100)).toBe(0.5);
     expect(fadeValue(0, 1, 200, 100)).toBe(1);

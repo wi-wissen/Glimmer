@@ -1,12 +1,12 @@
 <template>
-  <div class="grid gap-2">
+  <div class="grid gap-3">
     <p class="text-sm text-muted">{{ finds.length ? countText.replace('{n}', finds.length) : emptyText }}</p>
-    <ul class="grid gap-2" style="grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr))">
-      <li v-for="f in shown" :key="f.key" class="grid aspect-square place-items-center rounded-theme border border-line bg-surface">
+    <ul v-if="finds.length" class="flex flex-wrap gap-2">
+      <li v-for="f in shown" :key="f.key" class="grid h-16 w-16 place-items-center rounded-theme border border-line bg-surface">
         <img :src="f.icon" alt="" class="h-3/4 w-3/4 object-contain" loading="lazy" />
       </li>
-      <li v-for="n in empty" :key="'e' + n" class="grid aspect-square place-items-center rounded-theme border border-dashed border-line">
-        <svg class="spark h-3.5 w-3.5 text-line"><use href="#spark" /></svg>
+      <li v-if="finds.length > shown.length" class="grid h-16 min-w-16 place-items-center rounded-theme border border-dashed border-line px-3 text-sm font-bold text-muted">
+        +{{ finds.length - shown.length }}
       </li>
     </ul>
   </div>
@@ -15,7 +15,8 @@
 <script>
 import { loadSave } from '../engine/save.js';
 
-const SLOTS = 12;
+/** Shown on the shelf: the latest finds only; the text counts all of them. */
+const RECENT = 8;
 
 /** Items found across all missions, read from the save games in this browser. */
 export default {
@@ -30,15 +31,15 @@ export default {
     for (const m of this.missions) {
       let save;
       try { save = loadSave(window.localStorage, m.id); } catch { continue; }
-      for (const [room, ids] of Object.entries(save.found)) {
-        for (const id of ids) finds.push({ key: `${m.id}/${room}/${id}`, icon: `/missions/${m.id}/rooms/${room}/items/${id}/icon.webp` });
+      // Rooms in mission order, items in the order they were found: the end of the list is the latest.
+      for (const room of m.rooms) {
+        for (const id of save.found[room] ?? []) finds.push({ key: `${m.id}/${room}/${id}`, icon: `/missions/${m.id}/rooms/${room}/items/${id}/icon.webp` });
       }
     }
     return { finds };
   },
   computed: {
-    shown() { return this.finds.slice(-SLOTS); },
-    empty() { return Math.max(0, SLOTS - this.shown.length); },
+    shown() { return this.finds.slice(-RECENT).reverse(); },
   },
 };
 </script>

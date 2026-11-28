@@ -1,5 +1,8 @@
 ---
-/** Link to the same page in the other language; the choice is remembered for the game. */
+/**
+ * Link to the same page in the other language (`path` is the route key); the choice is stored, so the home
+ * page no longer redirects by browser language.
+ */
 import { LANGS, localizedPath, t } from '../i18n/index.js';
 const { lang, path } = Astro.props;
 ---

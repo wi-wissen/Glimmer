@@ -66,6 +66,12 @@ describe('settings', () => {
     s.setItem('glimmer:settings', '{oops');
     expect(loadSettings(s)).toEqual(defaultSettings());
   });
+  it('keeps music quiet by default and lowers the old default once', () => {
+    expect(defaultSettings().music).toBeLessThanOrEqual(0.3);
+    expect(normalizeSettings({ music: 0.6, voice: 1 }).music).toBe(defaultSettings().music);
+    expect(normalizeSettings({ music: 0.6, rev: 2 }).music).toBe(0.6);
+    expect(normalizeSettings({ music: 0.5 }).music).toBe(0.5);
+  });
 });
 
 describe('save sanitizing', () => {

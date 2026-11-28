@@ -1,7 +1,7 @@
 <template>
   <div class="glimmer-game grid h-full w-full place-items-center bg-black" :style="rootStyle">
     <p v-if="narrow" class="max-w-sm px-6 text-center text-white/80" role="status">{{ ui('game.narrow') }}</p>
-    <div v-else ref="stage" class="glimmer-stage relative overflow-hidden bg-bg font-body text-ink" :lang="lang">
+    <div v-else ref="stage" class="glimmer-stage relative overflow-hidden bg-bg font-body text-ink" :style="stageStyle" :lang="lang">
       <div v-if="status === 'loading'" class="absolute inset-0 grid place-items-center text-muted" role="status">
         <p class="flex items-center gap-2"><svg class="spark glimmer-pulse text-accent"><use href="#spark" /></svg>{{ ui('game.loading') }}</p>
       </div>
@@ -31,6 +31,7 @@
 import { themeStyle, bunnyFontUrl } from '../engine/theme.js';
 import { missionStep, currentRoomIndex, roomStep, afterRoom } from '../engine/progress.js';
 import { t, localizedPath } from '../i18n/index.js';
+import { roomLayout, stageLayout } from '../engine/layout.js';
 import { createStore } from './store.js';
 import { createAudioPlayer } from './audioPlayer.js';
 import MissionMap from './screens/MissionMap.vue';
@@ -63,6 +64,8 @@ export default {
     return {
       status: 'loading', mission: null, text: null, store: null, audio: null,
       screen: 'map', scene: null, sceneCount: 0, room: null, roomIndex: 0, settingsOpen: false, narrow: false,
+      win: { w: 1280, h: 720, coarse: false }, fullscreen: false,
+      fullscreenAvailable: false,
     };
   },
   computed: {
@@ -73,6 +76,22 @@ export default {
       // The manifest has no "raised" colour: derive it from surface and text so it fits light and dark themes.
       return `${themeStyle(this.mission.theme)}; --c-raised: color-mix(in srgb, var(--c-surface) 84%, var(--c-text))`;
     },
+    /** Room screen: scene + bar, as large as the window allows (engine/layout.js). Other screens: 16:9. */
+    layout() {
+      const { w, h, coarse } = this.win;
+      return this.screen === 'room' ? roomLayout(w, h, { coarse, cropTop: this.roomCropTop }) : { mode: 'stage', ...stageLayout(w, h) };
+    },
+    /** Fraction of the scene height above the highest item (minus a margin): may be cut off to avoid side margins. */
+    roomCropTop() {
+      const r = this.room;
+      if (!r?.items?.length) return 0;
+      const spots = [...r.items.map((i) => i.bbox[1]), ...(r.interactions ?? []).map((i) => i.bbox[1])];
+      return Math.max(0, Math.min(...spots) / r.scene.height - 0.03);
+    },
+    stageStyle() {
+      const l = this.layout;
+      return { width: `${l.stageW}px`, height: `${l.stageH}px`, fontSize: `${l.fontPx}px` };
+    },
     helper() {
       const h = this.mission?.helper;
       return h ? { name: h.name[this.lang] ?? h.name.en, image: this.asset(h.image) } : null;
@@ -81,6 +100,9 @@ export default {
   async mounted() {
     this.onResize();
     window.addEventListener('resize', this.onResize);
+    this.fullscreenAvailable = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    document.addEventListener('fullscreenchange', this.onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', this.onFullscreenChange);
     window.addEventListener('pointerdown', this.unlockAudio, { once: false, capture: true });
     window.addEventListener('keydown', this.unlockAudio, { capture: true });
     try {
@@ -101,6 +123,8 @@ export default {
   },
   beforeUnmount() {
     window.removeEventListener('resize', this.onResize);
+    document.removeEventListener('fullscreenchange', this.onFullscreenChange);
+    document.removeEventListener('webkitfullscreenchange', this.onFullscreenChange);
     window.removeEventListener('pointerdown', this.unlockAudio, { capture: true });
     window.removeEventListener('keydown', this.unlockAudio, { capture: true });
     this.audio?.destroy();
@@ -113,7 +137,25 @@ export default {
     itemName(id) { return this.text?.items?.[id] ?? humanize(id); },
     roomName(id) { return this.text?.rooms?.[id] ?? humanize(id); },
     pick(list) { return list?.length ? list[Math.floor(Math.random() * list.length)] : ''; },
-    onResize() { this.narrow = window.innerWidth < NARROW_PX; },
+    onResize() {
+      this.narrow = window.innerWidth < NARROW_PX;
+      this.win = { w: window.innerWidth, h: window.innerHeight, coarse: Boolean(window.matchMedia?.('(pointer: coarse)').matches) };
+    },
+    onFullscreenChange() { this.fullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement); },
+    /** Fullscreen API with the webkit fallback (iPad); a refusal by the browser changes nothing. */
+    async toggleFullscreen() {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          await (document.exitFullscreen?.() ?? document.webkitExitFullscreen?.());
+        } else {
+          const el = document.documentElement;
+          await (el.requestFullscreen?.({ navigationUI: 'hide' }) ?? el.webkitRequestFullscreen?.());
+        }
+      } catch (e) {
+        console.warn('Fullscreen not available', e);
+      }
+      this.onFullscreenChange();
+    },
     unlockAudio() {
       if (!this.audio || this.audio.unlocked) return;
       this.audio.unlock();
@@ -191,11 +233,8 @@ export default {
 </script>
 
 <style>
-/* 16:9 stage, letterboxed on black; all game sizes are in em of the stage font size. */
+/* Stage size and font size come from engine/layout.js; all game sizes are in em of the stage font size. */
 .glimmer-stage {
-  width: min(100vw, calc(100dvh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  font-size: max(10px, calc(min(100vw, calc(100dvh * 16 / 9)) / 82));
   line-height: 1.4;
   user-select: none;
   -webkit-user-select: none;

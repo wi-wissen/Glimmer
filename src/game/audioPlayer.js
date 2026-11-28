@@ -17,19 +17,31 @@ export function createAudioPlayer({ base, tracks = [], getSettings }) {
   let musicLevel = 0;
   let fadeRaf = null;
   let ctx = null;
+  // Reasons the music is paused for a story line ('cutscene', 'bubble', …); empty = music plays.
+  const holds = new Set();
+  let nextDue = false;
 
-  const levels = () => mix(getSettings(), { voiceActive: Boolean(voice && !voice.paused) });
+  const levels = () => mix(getSettings(), { voiceActive: Boolean(voice && !voice.paused), storyActive: holds.size > 0 });
 
-  function fadeMusicTo(target) {
+  function fadeMusicTo(target, then) {
     cancelAnimationFrame(fadeRaf);
     if (!music) return;
-    const from = musicLevel, t0 = performance.now();
+    const el = music, from = musicLevel, t0 = performance.now();
     const step = (now) => {
       musicLevel = fadeValue(from, target, now - t0, FADE_MS);
-      if (music) music.volume = Math.min(1, Math.max(0, musicLevel));
+      if (music === el) el.volume = Math.min(1, Math.max(0, musicLevel));
       if (musicLevel !== target) fadeRaf = requestAnimationFrame(step);
+      else then?.(el);
     };
     fadeRaf = requestAnimationFrame(step);
+  }
+
+  /** Fade to the current level; while held, fade out and pause, after the hold play on. */
+  function applyMusic() {
+    if (!music) return;
+    if (holds.size) { fadeMusicTo(0, (el) => { if (holds.size && music === el) el.pause(); }); return; }
+    if (music.paused) music.play().catch(() => {});
+    fadeMusicTo(levels().music);
   }
 
   function scheduleNext(delay) {
@@ -38,6 +50,8 @@ export function createAudioPlayer({ base, tracks = [], getSettings }) {
   }
 
   function playNextTrack() {
+    // A track that is due during a story line waits for its end.
+    if (holds.size) { nextDue = true; return; }
     const pool = tracks.filter((t) => !failedTracks.has(t));
     if (!pool.length) return;
     const id = nextTrack(pool, lastTrack);
@@ -54,7 +68,7 @@ export function createAudioPlayer({ base, tracks = [], getSettings }) {
       music = null;
       scheduleNext(1000);
     });
-    el.play().then(() => fadeMusicTo(levels().music)).catch(() => { /* blocked or missing: stay silent */ });
+    el.play().then(() => { if (music === el) applyMusic(); }).catch(() => { /* blocked or missing: stay silent */ });
   }
 
   return {
@@ -68,7 +82,7 @@ export function createAudioPlayer({ base, tracks = [], getSettings }) {
     },
     /** Apply changed settings (volume sliders, mute). */
     refresh() {
-      if (music) fadeMusicTo(levels().music);
+      applyMusic();
       if (voice) voice.volume = Math.min(1, levels().voice);
     },
     /**
@@ -80,18 +94,29 @@ export function createAudioPlayer({ base, tracks = [], getSettings }) {
       const el = new Audio(url);
       voice = el;
       el.volume = Math.min(1, levels().voice);
-      const restore = () => { if (voice === el) { voice = null; } if (music) fadeMusicTo(levels().music); };
+      const restore = () => { if (voice === el) { voice = null; } applyMusic(); };
       el.addEventListener('ended', restore);
       el.addEventListener('error', restore);
       el.addEventListener('pause', restore);
       try {
         await el.play();
-        if (music) fadeMusicTo(levels().music);
+        applyMusic();
         return voice === el ? el : null;
       } catch {
         restore();
         return null;
       }
+    },
+    /**
+     * Pause the music (with a fade) while a story line is shown, for one reason; `on = false` releases that
+     * reason. The music resumes once no reason is left.
+     */
+    hold(reason, on = true) {
+      const had = holds.size;
+      if (on) holds.add(reason); else holds.delete(reason);
+      if (Boolean(had) === Boolean(holds.size)) return;
+      if (!holds.size && nextDue) { nextDue = false; scheduleNext(1200); }
+      applyMusic();
     },
     stopVoice() {
       if (voice) { const v = voice; voice = null; v.pause(); }

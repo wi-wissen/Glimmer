@@ -5,9 +5,14 @@
 
     <header class="relative flex items-start justify-between gap-[1em] px-[3em] pt-[2em]">
       <a :href="game.homeUrl" class="tap btn btn-ghost !px-[1em] !py-[.4em]">← {{ game.ui('game.back') }}</a>
-      <GameButton variant="icon" :label="game.ui('game.settings')" @click="$emit('settings')">
-        <svg viewBox="0 0 24 24" class="h-[1.3em] w-[1.3em]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
-      </GameButton>
+      <div class="flex gap-[.6em]">
+        <GameButton v-if="game.fullscreenAvailable" variant="icon" :label="game.ui(game.fullscreen ? 'game.fullscreenExit' : 'game.fullscreen')" @click="game.toggleFullscreen()">
+          <component :is="game.fullscreen ? 'Minimize' : 'Maximize'" class="h-[1.3em] w-[1.3em]" aria-hidden="true" />
+        </GameButton>
+        <GameButton variant="icon" :label="game.ui('game.settings')" @click="$emit('settings')">
+          <Settings class="h-[1.3em] w-[1.3em]" aria-hidden="true" />
+        </GameButton>
+      </div>
     </header>
 
     <div class="relative grid max-w-[60em] gap-[.7em] px-[3em] pt-[1.4em]">
@@ -42,12 +47,13 @@
 
 <script>
 import { isRoomFinished, isRoomUnlocked, foundCount } from '../../engine/progress.js';
+import { Settings, Maximize, Minimize } from 'lucide-vue-next';
 import GameButton from '../ui/GameButton.vue';
 
 /** Mission start screen: title, rooms in order (locked until the previous one is done), start/continue. */
 export default {
   name: 'MissionMap',
-  components: { GameButton },
+  components: { GameButton, Settings, Maximize, Minimize },
   inject: ['game'],
   emits: ['start', 'settings'],
   methods: {

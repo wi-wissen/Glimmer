@@ -6,7 +6,7 @@
 </template>
 
 <script>
-/** Button in the game look: primary (with sparkle), ghost, or a round icon button (needs `label`). */
+/** Button in the game look: primary (with sparkle), ghost, a round icon button or a small bar icon button (both need `label`). */
 export default {
   name: 'GameButton',
   props: {
@@ -19,6 +19,7 @@ export default {
     classes() {
       if (this.variant === 'primary') return 'btn-primary';
       if (this.variant === 'icon') return 'btn-ghost !p-0 h-[2.9em] w-[2.9em] !bg-bg/80 backdrop-blur-sm';
+      if (this.variant === 'bar') return 'btn-ghost !p-0 h-[2.3em] w-[2.3em] !rounded-theme !bg-surface hover:!border-accent/60';
       return 'btn-ghost';
     },
   },

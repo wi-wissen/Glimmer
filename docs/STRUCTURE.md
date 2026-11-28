@@ -43,16 +43,22 @@ glimmer/
 │   ├── content.config.js         Content collections: missions, rooms, texts
 │   ├── content/schemas.js        The content contract (zod), shared with tests/content
 │   │
-│   ├── pages/                    One file per route; [...lang] creates / (en) and /de/ from one file
-│   │   └── [...lang]/
-│   │       ├── index.astro               Collection home
-│   │       ├── how-to-play.astro
-│   │       ├── missions/
-│   │       │   └── [mission].astro       Static mission page (story teaser, rooms, screenshots)
-│   │       ├── play/
-│   │       │   └── [mission].astro       Page shell + <Game client:only="vue">
-│   │       └── …
-│   ├── 404.astro                 Bilingual not-found page (GitHub Pages serves /404.html)
+│   ├── pages/                    One file per route and language; each only picks its view and language
+│   │   ├── index.astro                   / (English home, redirects German browsers to /de/)
+│   │   ├── de/index.astro                /de/
+│   │   ├── how-to-play.astro             /how-to-play/
+│   │   ├── so-wird-gespielt.astro        /so-wird-gespielt/
+│   │   ├── missions/[mission].astro      /missions/<id>/
+│   │   ├── missionen/[mission].astro     /missionen/<id>/
+│   │   ├── play/[mission].astro          /play/<id>/
+│   │   ├── spielen/[mission].astro       /spielen/<id>/
+│   │   └── 404.astro                     Bilingual not-found page (GitHub Pages serves /404.html)
+│   │
+│   ├── views/                    Page bodies shared by the English and German route files
+│   │   ├── HomeView.astro                Collection home
+│   │   ├── HowToPlayView.astro
+│   │   ├── MissionView.astro             Static mission page (story teaser, rooms, screenshots)
+│   │   └── PlayView.astro                Page shell + <Game client:only="vue">
 │   │
 │   ├── layouts/
 │   │   ├── BaseLayout.astro      <html lang>, head, SEO meta, hreflang, social tags, fonts, theme
@@ -68,9 +74,9 @@ glimmer/
 │   │   └── SparkleField.astro    Background sparkles (brand motif)
 │   │
 │   ├── islands/                  Vue components mounted on static pages
-│   │   ├── ContinuePlaying.vue   "Continue" card from the save game
+│   │   ├── ContinuePlaying.vue   "Continue" card on the home page from the save games
 │   │   ├── FindsShelf.vue        Found items across all missions
-│   │   └── MissionProgress.vue   Progress sparkles on a mission card
+│   │   └── MissionProgress.vue   Progress sparkles of one mission
 │   │
 │   ├── game/                     The game app (inside the Game island)
 │   │   ├── vueApp.js             Astro appEntrypoint for all Vue islands
@@ -100,6 +106,7 @@ glimmer/
 │   │   ├── progress.js           Room unlocking, mission completion, inventory rules
 │   │   ├── hitTest.js            Mask hit testing with tolerance
 │   │   ├── hints.js              Generic hint helper (levels, target, recharge)
+│   │   ├── layout.js             Room screen layout: largest 16:9 scene, item bar below or beside it
 │   │   ├── theme.js              Manifest theme → CSS variables, font URLs
 │   │   ├── audio.js              Music/voice/sfx mixing rules, loudness, ducking
 │   │   ├── subtitles.js          Word timings → subtitle cues
@@ -110,7 +117,8 @@ glimmer/
 │   ├── i18n/                     UI texts of site and engine (story texts live in the missions)
 │   │   ├── en.json
 │   │   ├── de.json
-│   │   └── index.js              t(lang, key), localized paths
+│   │   ├── routes.js             Localized paths and route keys (pure, also used by astro.config.mjs)
+│   │   └── index.js              t(lang, key), re-exports routes.js
 │   │
 │   └── styles/
 │       └── global.css            Tailwind + collection theme (light/dark), fonts
@@ -182,11 +190,15 @@ public/missions/<mission-id>/
 | Route | Page | Kind |
 |---|---|---|
 | `/`, `/de/` | Collection home | static + islands (continue, finds) |
-| `/how-to-play/`, `/de/how-to-play/` | How to play | static |
-| `/missions/<id>/`, `/de/missions/<id>/` | Mission page | static + island (progress) |
-| `/play/<id>/`, `/de/play/<id>/` | The game | static shell + game island |
+| `/how-to-play/`, `/so-wird-gespielt/` | How to play | static |
+| `/missions/<id>/`, `/missionen/<id>/` | Mission page | static + island (progress) |
+| `/play/<id>/`, `/spielen/<id>/` | The game | static shell + game island |
 
-English has no prefix, German lives under `/de/`. Slugs are English in both languages.
+English pages have English slugs, German pages German slugs; neither has a language prefix, only the German
+home is `/de/`. Mission ids are the same in both languages. Every page is identified by its route key (its
+English path); `src/i18n/routes.js` maps keys to paths and back (links, language switch, hreflang, sitemap).
+The English home redirects to `/de/` before paint when the stored choice (`glimmer:lang`) is German, or when
+none is stored and a browser language is German. No other page redirects. Game pages are not in the sitemap.
 
 ## Naming rules
 

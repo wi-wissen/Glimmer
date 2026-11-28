@@ -1,18 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
-import PageLayout from '../../../layouts/PageLayout.astro';
-import ContinuePlaying from '../../../islands/ContinuePlaying.vue';
-import { LANGS, DEFAULT_LANG, t, pick, localizedPath } from '../../../i18n/index.js';
+/** The static page of one mission in one language; rendered by /missions/<id>/ and /missionen/<id>/. */
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import MissionProgress from '../islands/MissionProgress.vue';
+import { t, pick, localizedPath } from '../i18n/index.js';
 
-export async function getStaticPaths() {
-  const missions = await getCollection('missions');
-  const texts = await getCollection('texts');
-  return missions.flatMap((m) => LANGS.map((lang) => ({
-    params: { lang: lang === DEFAULT_LANG ? undefined : lang, mission: m.id },
-    props: { lang, mission: m.data, text: texts.find((x) => x.id === `${m.id}/${lang}`)?.data },
-  })));
-}
-const { lang, mission, text } = Astro.props;
+const { lang, id } = Astro.props;
+const mission = (await getEntry('missions', id)).data;
+const text = (await getEntry('texts', `${id}/${lang}`))?.data;
 const base = `/missions/${mission.id}`;
 ---
 <PageLayout lang={lang} path={`/missions/${mission.id}/`} title={pick(mission.title, lang)}
@@ -26,7 +21,7 @@ const base = `/missions/${mission.id}`;
         <h1 class="font-display text-4xl leading-tight">{pick(mission.title, lang)}</h1>
         <p class="text-lg">{pick(mission.tagline, lang)}</p>
         <p class="leading-relaxed text-muted">{pick(mission.description, lang)}</p>
-        <ContinuePlaying client:only="vue" missionId={mission.id} rooms={mission.rooms.length} lang={lang} />
+        <MissionProgress client:only="vue" missionId={mission.id} rooms={mission.rooms.length} lang={lang} />
         <a class="btn btn-primary justify-self-start" href={localizedPath(lang, `/play/${mission.id}/`)}>
           <svg class="spark"><use href="#spark" /></svg>{t(lang, 'mission.play')}
         </a>

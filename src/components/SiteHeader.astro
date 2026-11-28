@@ -2,10 +2,11 @@
 import Logo from './Logo.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { t, localizedPath } from '../i18n/index.js';
-const { lang, path } = Astro.props;
+/** `hideLogo`: the home page shows the large logo in its hero instead. */
+const { lang, path, hideLogo = false } = Astro.props;
 ---
 <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
-  <a href={localizedPath(lang, '/')} aria-label="Glimmer"><Logo class="h-9 w-auto sm:h-11" /></a>
+  {hideLogo ? <span></span> : <a href={localizedPath(lang, '/')} aria-label="Glimmer"><Logo class="h-9 w-auto sm:h-11" /></a>}
   <nav class="flex items-center gap-2">
     <a class="btn btn-ghost !px-4 !py-2 text-sm" href={localizedPath(lang, '/how-to-play/')}>{t(lang, 'nav.howto')}</a>
     <LanguageSwitch lang={lang} path={path} />

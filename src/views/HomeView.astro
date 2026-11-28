@@ -1,0 +1,77 @@
+---
+/**
+ * Collection home in one language; rendered by / and /de/. First-time visitors see what Glimmer is;
+ * returning players see their "Continue" card first (island). Every mission appears exactly once: the
+ * featured one large, the others in a list; the continued one only in the "Continue" card.
+ */
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Logo from '../components/Logo.astro';
+import MissionCard from '../components/MissionCard.astro';
+import ContinuePlaying from '../islands/ContinuePlaying.vue';
+import MissionProgress from '../islands/MissionProgress.vue';
+import FindsShelf from '../islands/FindsShelf.vue';
+import { t, pick, localizedPath } from '../i18n/index.js';
+
+const { lang } = Astro.props;
+const missions = (await getCollection('missions')).map((m) => m.data).sort((a, b) => a.order - b.order);
+const rooms = await getCollection('rooms');
+const itemCount = (m) => rooms.filter((r) => r.id.startsWith(`${m.id}/`)).reduce((n, r) => n + r.data.items.length, 0);
+const [featured, ...others] = missions;
+const continueData = missions.map((m) => ({
+  id: m.id, title: pick(m.title, lang), rooms: m.rooms.length, items: itemCount(m), href: localizedPath(lang, `/play/${m.id}/`),
+}));
+---
+<PageLayout lang={lang} path="/" hideLogo langRedirect={lang === 'en'}>
+  <div class="grid gap-10">
+    <section class="grid justify-items-start gap-4 pt-2">
+      <Logo class="h-16 w-auto sm:h-20" />
+      <h1 class="max-w-3xl font-display text-4xl leading-tight text-balance sm:text-5xl">{t(lang, 'home.hero')}</h1>
+      <p class="max-w-2xl text-lg text-muted">{t(lang, 'home.heroText')}</p>
+    </section>
+
+    <ContinuePlaying client:only="vue" missions={continueData} lang={lang} />
+
+    {featured && (
+      <section class="grid gap-3" data-mission-section>
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="font-display text-xl">{t(lang, 'home.collection')}</h2>
+        </div>
+        <article data-mission-card={featured.id} class="grid overflow-hidden rounded-theme border border-line bg-surface md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <a href={localizedPath(lang, `/missions/${featured.id}/`)} tabindex="-1" aria-hidden="true">
+            <img src={`/missions/${featured.id}/cover.webp`} alt="" class="h-full min-h-56 w-full object-cover" />
+          </a>
+          <div class="grid content-center gap-4 p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-muted">{pick(featured.genre, lang)} · {t(lang, 'mission.rooms', { n: featured.rooms.length })}</p>
+            <h3 class="font-display text-3xl leading-tight text-balance hyphens-auto break-words" lang={lang}>
+              <a class="hover:underline underline-offset-4" href={localizedPath(lang, `/missions/${featured.id}/`)}>{pick(featured.title, lang)}</a>
+            </h3>
+            <p class="text-muted">{pick(featured.tagline, lang)}</p>
+            <MissionProgress client:only="vue" missionId={featured.id} rooms={featured.rooms.length} lang={lang} />
+            <div class="flex flex-wrap items-center gap-3">
+              <a class="btn btn-primary" href={localizedPath(lang, `/play/${featured.id}/`)}>
+                <svg class="spark"><use href="#spark" /></svg>{t(lang, 'mission.play')}
+              </a>
+              <a class="btn btn-ghost" href={localizedPath(lang, '/how-to-play/')}>{t(lang, 'nav.howto')}</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="grid gap-3" data-mission-section>
+        <h2 class="font-display text-xl">{t(lang, 'home.more')}</h2>
+        <div class="grid gap-3 md:grid-cols-2">
+          {others.map((m) => <div data-mission-card={m.id}><MissionCard mission={m} lang={lang} /></div>)}
+        </div>
+      </section>
+    )}
+
+    <section class="grid gap-3">
+      <h2 class="font-display text-xl">{t(lang, 'home.finds')}</h2>
+      <FindsShelf client:only="vue" missions={missions.map((m) => ({ id: m.id, rooms: m.rooms }))}
+        emptyText={t(lang, 'home.findsEmpty')} countText={t(lang, 'home.findsCount')} />
+    </section>
+  </div>
+</PageLayout>

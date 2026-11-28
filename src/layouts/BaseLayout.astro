@@ -1,14 +1,15 @@
 ---
 /**
  * Every page: <html lang>, SEO meta, hreflang alternates, social preview, fonts, global styles.
- * `path` is the page path without language prefix ("/", "/how-to-play/").
+ * `path` is the page's route key: its English path ("/", "/how-to-play/"), see src/i18n/routes.js.
+ * `langRedirect` (English home only): German browsers without a stored language choice go to /de/ before paint.
  */
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { LANGS, localizedPath, t } from '../i18n/index.js';
 
-const { lang, path, title, description = t(lang, 'site.description'), image = '/social/og-default.png', noindex = false } = Astro.props;
+const { lang, path, title, description = t(lang, 'site.description'), image = '/social/og-default.png', noindex = false, langRedirect = false } = Astro.props;
 const site = Astro.site;
 const canonical = new URL(localizedPath(lang, path), site).href;
 const fullTitle = title ? `${title} · Glimmer` : `Glimmer · ${t(lang, 'site.tagline')}`;
@@ -17,6 +18,15 @@ const fullTitle = title ? `${title} · Glimmer` : `Glimmer · ${t(lang, 'site.ta
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    {langRedirect && <script is:inline>
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('glimmer:lang'); } catch (e) { /* storage unavailable */ }
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        var german = langs.some(function (l) { return /^de(-|$)/i.test(l); });
+        if (stored === 'de' || (!stored && german)) location.replace('/de/');
+      })();
+    </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
