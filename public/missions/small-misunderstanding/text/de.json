@@ -7,16 +7,16 @@
     "core": "Der Kern"
   },
   "items": {
-    "brass-bezel": "Messingfassung",
+    "brass-bezel": "Messingring",
     "lodestone": "Magnetstein",
     "tuning-fork": "Silberne Stimmgabel",
-    "starflower": "Gepresste Sternblüte",
-    "clockwork-beetle": "Uhrwerkkäfer",
+    "starflower": "Gepresste Blume",
+    "clockwork-beetle": "Goldkäfer",
     "monocle": "Monokel",
     "fossil-shell": "Fossile Muschel",
-    "pocket-orrery": "Taschen-Planetarium",
+    "pocket-orrery": "Kleines Planetenmodell",
     "chess-knight": "Schachpferd",
-    "music-box-key": "Spieluhrschlüssel",
+    "music-box-key": "Aufziehschlüssel",
     "ship-in-bottle": "Buddelschiff",
     "quill": "Federkiel",
     "seed-crystal": "Saatkristall",
@@ -116,7 +116,7 @@
     },
     "cabinet-leave.ship-bezel": {
       "speaker": "ship",
-      "text": "Die Messingfassung. Der Rahmen der Linse. Ein Teil gefunden, vier fehlen noch."
+      "text": "Der Messingring. Der Rahmen der Linse, versteckt als Ring meiner Armillarsphäre. Ein Teil gefunden, vier fehlen noch."
     },
     "cabinet-leave.pip-tools": {
       "speaker": "pip",

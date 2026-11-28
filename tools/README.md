@@ -61,3 +61,10 @@ python3 tools/images/build_room.py <mission> <room> status
   icon.webp (cut from the sheet, max 256 px), and room.json (keeps existing `enter`/`leave`/`minigame`, defaults
   `<room>-enter`/`<room>-leave`). Item folders not in the plan are deleted.
 - Cost: about $0.055 per image; a 12-item room is scene + 2 sheets + 2 edits ≈ $0.28, plus ~$0.056 per fix.
+
+## Paint-in rooms (preferred)
+
+`python3 tools/images/paint_room.py <mission> <room> <step>`: paint the room WITH all items, remove them all in one
+edit (follow-up `remove --only a,b` for missed ones), look at `raw/<room>/passN-regions.jpg`, `assign item=pass:region …`
+(`--scrub pass:region` takes duplicates out of the scene), then `export`. About $0.11–0.17 per room. Items share style,
+size and light with the scene, which `build_room.py` (separately painted sheets) could not achieve.

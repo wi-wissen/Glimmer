@@ -7,16 +7,16 @@
     "core": "The Core"
   },
   "items": {
-    "brass-bezel": "Brass bezel",
+    "brass-bezel": "Brass ring",
     "lodestone": "Lodestone",
     "tuning-fork": "Silver tuning fork",
-    "starflower": "Pressed starflower",
-    "clockwork-beetle": "Clockwork beetle",
+    "starflower": "Pressed flower",
+    "clockwork-beetle": "Golden beetle",
     "monocle": "Monocle",
     "fossil-shell": "Fossil shell",
-    "pocket-orrery": "Pocket orrery",
+    "pocket-orrery": "Little orrery",
     "chess-knight": "Ivory chess knight",
-    "music-box-key": "Music box key",
+    "music-box-key": "Winding key",
     "ship-in-bottle": "Tiny ship in a bottle",
     "quill": "Feathered quill",
     "seed-crystal": "Seed crystal",
@@ -116,7 +116,7 @@
     },
     "cabinet-leave.ship-bezel": {
       "speaker": "ship",
-      "text": "The brass bezel. The frame of the lens. One piece found, four to go."
+      "text": "The brass ring. The frame of the lens, hidden as a ring of my armillary sphere. One piece found, four to go."
     },
     "cabinet-leave.pip-tools": {
       "speaker": "pip",

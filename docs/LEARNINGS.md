@@ -125,3 +125,15 @@ item fly-to-list animation, 3-level hint system, voice/music comparison.
 
 - Pip: ElevenLabs instant clone of the Seed draft "raspy, eager apprentice" (voice "HOG Mission 1 Pip"), confirmed by ear.
 - Ship: ElevenLabs voice design "female 3" (voice "HOG Mission 1 Ship"), always played with the ship-wide room effect.
+
+## Round 6: paint-in, take-out (replaces the item sheet approach)
+
+- Owner feedback on the sheet approach: inserted items did not match the style, sizes were off, three quarters
+  could be found just by spotting what looks different.
+- New method: paint the room WITH all items in one image, then remove all of them in ONE edit; the diff gives
+  every item mask, the edited image is the clean background. Cabinet test: 10 of 12 removed in one pass, the
+  missing 2 in a follow-up pass with only those two; ~$0.17 per room instead of $0.40–0.67.
+- The model sometimes paints an item twice: take the duplicate out of the scene (scrub) so only one copy is clickable.
+- Removal edits may also remove a non-item object (e.g. a magnifier): such regions are simply not used.
+- Name items after what the picture shows ("brass ring", not "bezel").
+- Style: always the full original style line, no style reference image (it pulled the result towards ink outlines).

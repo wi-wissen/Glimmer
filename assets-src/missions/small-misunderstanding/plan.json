@@ -2,449 +2,111 @@
   "mission": "small-misunderstanding",
   "style": "Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, rich detail, cozy and whimsical, set aboard a vast, friendly, utopian starship with organic architecture. No people, no text, no letters, no UI. Wide 16:9 scene.",
   "variety": "Each room has its own viewpoint, main palette and light source. The only large window of the mission is the panoramic window of the observation deck (not round). No round portholes anywhere. No ringed planet except through the observation deck window.",
-  "music": [
-    "aboard",
-    "drift",
-    "resonance"
-  ],
+  "music": ["aboard", "drift", "resonance"],
   "rooms": [
     {
       "id": "cabinet",
-      "name": {
-        "en": "Cabinet of Curiosities",
-        "de": "Kuriositätenkabinett"
-      },
-      "brief": "Eye-level view into the ship's gallery of curiosities: curved ribbed hull walls, exhibits from many worlds floating in softly glowing force-field display niches, a few glass display pods, built-in curved shelves with brass edges, a reading console desk, an orrery on a stand. Warm amber light strips and pools of golden light, accents of deep red. Deliberately not: windows to space, plants dominating, wooden Victorian furniture, oil lamps.",
+      "name": { "en": "Cabinet of Curiosities", "de": "Kuriositätenkabinett" },
+      "brief": "Eye-level view into a long cabinet of curiosities: tall glass display cases, wooden drawers with brass handles, shelves of strange artifacts from many worlds, a reading desk, an orrery on a stand. Warm brass, honey wood and deep red velvet. Light: hanging oil-style lamps, warm and golden. Deliberately not: windows, plants dominating, space view.",
       "items": [
-        {
-          "id": "brass-bezel",
-          "en": "Brass bezel",
-          "de": "Messingfassung",
-          "key": true,
-          "look": "a thin brass ring with fine engravings, sitting as one ring of the orrery"
-        },
-        {
-          "id": "lodestone",
-          "en": "Lodestone",
-          "de": "Magnetstein",
-          "inventory": true,
-          "look": "a dark grey magnetic stone with iron filings clinging to it"
-        },
-        {
-          "id": "tuning-fork",
-          "en": "Silver tuning fork",
-          "de": "Silberne Stimmgabel",
-          "inventory": true,
-          "look": "a slim silver tuning fork"
-        },
-        {
-          "id": "starflower",
-          "en": "Pressed starflower",
-          "de": "Gepresste Sternblüte",
-          "look": "a pressed five-petalled blue flower behind a small glass frame"
-        },
-        {
-          "id": "clockwork-beetle",
-          "en": "Clockwork beetle",
-          "de": "Uhrwerkkäfer",
-          "look": "a small brass beetle with visible gears"
-        },
-        {
-          "id": "monocle",
-          "en": "Monocle",
-          "de": "Monokel",
-          "look": "a monocle on a thin chain"
-        },
-        {
-          "id": "fossil-shell",
-          "en": "Fossil shell",
-          "de": "Fossile Muschel",
-          "look": "a spiral fossil shell in pale stone"
-        },
-        {
-          "id": "pocket-orrery",
-          "en": "Pocket orrery",
-          "de": "Taschen-Planetarium",
-          "look": "a palm-sized brass orrery with tiny planets"
-        },
-        {
-          "id": "chess-knight",
-          "en": "Ivory chess knight",
-          "de": "Schachpferd",
-          "look": "a cream-coloured chess knight piece"
-        },
-        {
-          "id": "music-box-key",
-          "en": "Music box key",
-          "de": "Spieluhrschlüssel",
-          "look": "a small butterfly-shaped winding key"
-        },
-        {
-          "id": "ship-in-bottle",
-          "en": "Tiny ship in a bottle",
-          "de": "Buddelschiff",
-          "look": "a little starship model inside a glass bottle"
-        },
-        {
-          "id": "quill",
-          "en": "Feathered quill",
-          "de": "Federkiel",
-          "look": "a long feather quill pen"
-        }
+        { "id": "brass-bezel", "en": "Brass bezel", "de": "Messingfassung", "key": true, "look": "a thin brass ring with fine engravings, sitting as one ring of the orrery" },
+        { "id": "lodestone", "en": "Lodestone", "de": "Magnetstein", "inventory": true, "look": "a dark grey magnetic stone with iron filings clinging to it" },
+        { "id": "tuning-fork", "en": "Silver tuning fork", "de": "Silberne Stimmgabel", "inventory": true, "look": "a slim silver tuning fork" },
+        { "id": "starflower", "en": "Pressed starflower", "de": "Gepresste Sternblüte", "look": "a pressed five-petalled blue flower behind a small glass frame" },
+        { "id": "clockwork-beetle", "en": "Clockwork beetle", "de": "Uhrwerkkäfer", "look": "a small brass beetle with visible gears" },
+        { "id": "monocle", "en": "Monocle", "de": "Monokel", "look": "a monocle on a thin chain" },
+        { "id": "fossil-shell", "en": "Fossil shell", "de": "Fossile Muschel", "look": "a spiral fossil shell in pale stone" },
+        { "id": "pocket-orrery", "en": "Pocket orrery", "de": "Taschen-Planetarium", "look": "a palm-sized brass orrery with tiny planets" },
+        { "id": "chess-knight", "en": "Ivory chess knight", "de": "Schachpferd", "look": "a cream-coloured chess knight piece" },
+        { "id": "music-box-key", "en": "Music box key", "de": "Spieluhrschlüssel", "look": "a small butterfly-shaped winding key" },
+        { "id": "ship-in-bottle", "en": "Tiny ship in a bottle", "de": "Buddelschiff", "look": "a little starship model inside a glass bottle" },
+        { "id": "quill", "en": "Feathered quill", "de": "Federkiel", "look": "a long feather quill pen" }
       ]
     },
     {
       "id": "arboretum",
-      "name": {
-        "en": "Arboretum",
-        "de": "Arboretum"
-      },
-      "brief": "High viewpoint into the ship's arboretum: a lush garden inside a huge curved hull bay, the ceiling a ribbed dome of glowing light panels that imitate daylight (not a view to space), winding paths edged with soft light strips, fruit trees, ferns, a pond hanging in mid air like a wobbling jelly held by a faint force field, leaves drifting upward, a small goat grazing on a floating platform. Greens, moss and soft yellow. Deliberately not: a view to space, wild forest without any ship architecture.",
+      "name": { "en": "Arboretum", "de": "Arboretum" },
+      "brief": "High viewpoint looking down into a lush indoor arboretum: winding paths, ferns, fruit trees, a pond that hangs in the air like a wobbling jelly, leaves drifting upward, a small goat grazing on a hanging platform. Greens, moss and soft yellow. Light: diffuse daylight from a high glass ceiling grid (not visible as a window to space). Deliberately not: space view, brass cabinets.",
       "items": [
-        {
-          "id": "seed-crystal",
-          "en": "Seed crystal",
-          "de": "Saatkristall",
-          "key": true,
-          "look": "a pale violet crystal cluster floating among the leaves high up"
-        },
-        {
-          "id": "lantern-bloom",
-          "en": "Lantern bloom",
-          "de": "Laternenblüte",
-          "inventory": true,
-          "look": "a bell-shaped flower glowing softly like a lantern"
-        },
-        {
-          "id": "painted-snail",
-          "en": "Snail with a painted shell",
-          "de": "Schnecke mit bemaltem Haus",
-          "look": "a snail whose shell is painted with stripes"
-        },
-        {
-          "id": "watering-can",
-          "en": "Watering can",
-          "de": "Gießkanne",
-          "look": "a small copper watering can"
-        },
-        {
-          "id": "birds-nest",
-          "en": "Bird's nest",
-          "de": "Vogelnest",
-          "look": "a woven bird's nest with two speckled eggs"
-        },
-        {
-          "id": "lost-sandal",
-          "en": "Lost sandal",
-          "de": "Verlorene Sandale",
-          "look": "a single leather sandal"
-        },
-        {
-          "id": "garden-gnome",
-          "en": "Garden gnome",
-          "de": "Gartenzwerg",
-          "look": "a small cheerful garden gnome"
-        },
-        {
-          "id": "fallen-pear",
-          "en": "Fallen pear",
-          "de": "Heruntergefallene Birne",
-          "look": "a ripe pear lying on the ground"
-        },
-        {
-          "id": "trowel",
-          "en": "Copper trowel",
-          "de": "Kupferkelle",
-          "look": "a small copper garden trowel"
-        },
-        {
-          "id": "dragonfly",
-          "en": "Dragonfly",
-          "de": "Libelle",
-          "look": "a dragonfly with iridescent wings resting on a leaf"
-        },
-        {
-          "id": "goat-bell",
-          "en": "Goat bell",
-          "de": "Ziegenglocke",
-          "look": "a small brass bell on a leather strap"
-        }
+        { "id": "seed-crystal", "en": "Seed crystal", "de": "Saatkristall", "key": true, "look": "a pale violet crystal cluster floating among the leaves high up" },
+        { "id": "lantern-bloom", "en": "Lantern bloom", "de": "Laternenblüte", "inventory": true, "look": "a bell-shaped flower glowing softly like a lantern" },
+        { "id": "painted-snail", "en": "Snail with a painted shell", "de": "Schnecke mit bemaltem Haus", "look": "a snail whose shell is painted with stripes" },
+        { "id": "watering-can", "en": "Watering can", "de": "Gießkanne", "look": "a small copper watering can" },
+        { "id": "birds-nest", "en": "Bird's nest", "de": "Vogelnest", "look": "a woven bird's nest with two speckled eggs" },
+        { "id": "lost-sandal", "en": "Lost sandal", "de": "Verlorene Sandale", "look": "a single leather sandal" },
+        { "id": "garden-gnome", "en": "Garden gnome", "de": "Gartenzwerg", "look": "a small cheerful garden gnome" },
+        { "id": "fallen-pear", "en": "Fallen pear", "de": "Heruntergefallene Birne", "look": "a ripe pear lying on the ground" },
+        { "id": "trowel", "en": "Copper trowel", "de": "Kupferkelle", "look": "a small copper garden trowel" },
+        { "id": "dragonfly", "en": "Dragonfly", "de": "Libelle", "look": "a dragonfly with iridescent wings resting on a leaf" },
+        { "id": "goat-bell", "en": "Goat bell", "de": "Ziegenglocke", "look": "a small brass bell on a leather strap" }
       ],
       "interactions": [
-        {
-          "id": "floating-cluster",
-          "needs": "lodestone",
-          "unlocks": "seed-crystal",
-          "spot": "the floating crystal cluster high in the canopy"
-        }
+        { "id": "floating-cluster", "needs": "lodestone", "unlocks": "seed-crystal", "spot": "the floating crystal cluster high in the canopy" }
       ]
     },
     {
       "id": "workshop",
-      "name": {
-        "en": "Workshop and Fabricator",
-        "de": "Werkstatt und Fabrikator"
-      },
-      "brief": "Low angle from floor level into the ship's workshop: curved bulkhead walls, workbenches with holographic schematics (no text), pegboards full of tools, a big rounded fabricator machine with a closed tray in the centre, cables and glowing conduits, a shelf with a hundred identical teacups. Cool steel blue and slate with warm orange accents. Light: bright work lamps and glowing orange energy conduits. Deliberately not: windows, plants, brass display cases.",
+      "name": { "en": "Workshop and Fabricator", "de": "Werkstatt und Fabrikator" },
+      "brief": "Low angle from floor level into a busy workshop: workbenches, pegboards full of tools, a big rounded fabricator machine with a closed tray in the centre, cables, a shelf with a hundred identical teacups. Cool steel blue and slate with warm orange accents from glowing conduits. Light: bright work lamps and glowing orange energy conduits. Deliberately not: windows, plants, brass display cases.",
       "items": [
-        {
-          "id": "door-shim",
-          "en": "Door shim",
-          "de": "Türkeil",
-          "inventory": true,
-          "look": "a small wooden wedge"
-        },
-        {
-          "id": "spirit-level",
-          "en": "Spirit level",
-          "de": "Wasserwaage",
-          "look": "a spirit level with a green bubble"
-        },
-        {
-          "id": "tiny-top-hat",
-          "en": "Tiny top hat",
-          "de": "Winziger Zylinder",
-          "look": "a doll-sized black top hat"
-        },
-        {
-          "id": "sorry-card",
-          "en": "Sorry card",
-          "de": "Entschuldigungskarte",
-          "look": "a small folded greeting card with a heart on it"
-        },
-        {
-          "id": "coil-spring",
-          "en": "Coil spring",
-          "de": "Spiralfeder",
-          "look": "a shiny metal coil spring"
-        },
-        {
-          "id": "magnifying-visor",
-          "en": "Magnifying visor",
-          "de": "Lupenbrille",
-          "look": "a headband visor with flip-down lenses"
-        },
-        {
-          "id": "oil-can",
-          "en": "Oil can",
-          "de": "Ölkännchen",
-          "look": "a small oil can with a long spout"
-        },
-        {
-          "id": "chipped-teacup",
-          "en": "Chipped teacup",
-          "de": "Angeschlagene Teetasse",
-          "look": "one teacup with a visible chip among identical cups"
-        },
-        {
-          "id": "spanner",
-          "en": "Spanner",
-          "de": "Schraubenschlüssel",
-          "look": "a steel spanner"
-        },
-        {
-          "id": "measuring-tape",
-          "en": "Measuring tape",
-          "de": "Maßband",
-          "look": "a yellow retractable measuring tape"
-        },
-        {
-          "id": "soldering-iron",
-          "en": "Soldering iron",
-          "de": "Lötkolben",
-          "look": "a soldering iron in its stand"
-        },
-        {
-          "id": "blueprint-roll",
-          "en": "Blueprint roll",
-          "de": "Bauplanrolle",
-          "look": "a rolled-up blue blueprint"
-        }
+        { "id": "door-shim", "en": "Door shim", "de": "Türkeil", "inventory": true, "look": "a small wooden wedge" },
+        { "id": "spirit-level", "en": "Spirit level", "de": "Wasserwaage", "look": "a spirit level with a green bubble" },
+        { "id": "tiny-top-hat", "en": "Tiny top hat", "de": "Winziger Zylinder", "look": "a doll-sized black top hat" },
+        { "id": "sorry-card", "en": "Sorry card", "de": "Entschuldigungskarte", "look": "a small folded greeting card with a heart on it" },
+        { "id": "coil-spring", "en": "Coil spring", "de": "Spiralfeder", "look": "a shiny metal coil spring" },
+        { "id": "magnifying-visor", "en": "Magnifying visor", "de": "Lupenbrille", "look": "a headband visor with flip-down lenses" },
+        { "id": "oil-can", "en": "Oil can", "de": "Ölkännchen", "look": "a small oil can with a long spout" },
+        { "id": "chipped-teacup", "en": "Chipped teacup", "de": "Angeschlagene Teetasse", "look": "one teacup with a visible chip among identical cups" },
+        { "id": "spanner", "en": "Spanner", "de": "Schraubenschlüssel", "look": "a steel spanner" },
+        { "id": "measuring-tape", "en": "Measuring tape", "de": "Maßband", "look": "a yellow retractable measuring tape" },
+        { "id": "soldering-iron", "en": "Soldering iron", "de": "Lötkolben", "look": "a soldering iron in its stand" },
+        { "id": "blueprint-roll", "en": "Blueprint roll", "de": "Bauplanrolle", "look": "a rolled-up blue blueprint" }
       ],
-      "minigame": {
-        "type": "conduits",
-        "note": "Reroute glowing conduits so the fabricator opens its tray (rotate tiles); reveals the Harmonic Coil (story, not a hidden object)."
-      }
+      "minigame": { "type": "conduits", "note": "Reroute glowing conduits so the fabricator opens its tray (rotate tiles); reveals the Harmonic Coil (story, not a hidden object)." }
     },
     {
       "id": "observation-deck",
-      "name": {
-        "en": "Observation Deck",
-        "de": "Aussichtsdeck"
-      },
-      "brief": "Wide view along the ship's long observation deck with one huge panoramic window (wide, arched, NOT round) set in the curved hull, showing a nebula and a ringed planet. Cosy lounge chairs, blankets, telescopes, softly glowing star-map holograms (no text), a writing desk buried in crumpled paper drafts. The right half of the room is in deep shadow. Night blues and purples with warm pools of lamp light. Deliberately not: brass cabinets, plants dominating.",
+      "name": { "en": "Observation Deck", "de": "Aussichtsdeck" },
+      "brief": "Wide view along a long observation deck with one huge panoramic window (wide, arched, NOT round) showing a nebula and a ringed planet. Cosy lounge chairs, blankets, telescopes, a writing desk buried in crumpled paper drafts. The right half of the room is in deep shadow. Night blues and purples with warm pools of lamp light. Light: starlight from the window and two small reading lamps. Deliberately not: brass cabinets, plants dominating.",
       "items": [
-        {
-          "id": "focusing-prism",
-          "en": "Focusing prism",
-          "de": "Bündelprisma",
-          "key": true,
-          "look": "a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room"
-        },
-        {
-          "id": "speech-draft",
-          "en": "Speech draft no. 47",
-          "de": "Redeentwurf Nr. 47",
-          "inventory": true,
-          "look": "a single neat sheet of paper, not crumpled"
-        },
-        {
-          "id": "star-chart",
-          "en": "Star chart",
-          "de": "Sternkarte",
-          "look": "a rolled star chart tied with string"
-        },
-        {
-          "id": "telescope-eyepiece",
-          "en": "Telescope eyepiece",
-          "de": "Okular",
-          "look": "a brass telescope eyepiece"
-        },
-        {
-          "id": "blanket",
-          "en": "Blanket",
-          "de": "Decke",
-          "look": "a folded knitted blanket"
-        },
-        {
-          "id": "cold-tea",
-          "en": "Cold cup of tea",
-          "de": "Kalte Tasse Tee",
-          "look": "a mug of tea, forgotten"
-        },
-        {
-          "id": "paper-crane",
-          "en": "Paper crane",
-          "de": "Papierkranich",
-          "look": "a small origami crane"
-        },
-        {
-          "id": "binoculars",
-          "en": "Binoculars",
-          "de": "Fernglas",
-          "look": "a pair of binoculars"
-        },
-        {
-          "id": "crumpled-draft",
-          "en": "Crumpled draft no. 12",
-          "de": "Zerknüllter Entwurf Nr. 12",
-          "look": "a crumpled ball of paper"
-        },
-        {
-          "id": "constellation-marble",
-          "en": "Constellation marble",
-          "de": "Sternbild-Murmel",
-          "look": "a glass marble with tiny glowing stars inside"
-        },
-        {
-          "id": "reading-glasses",
-          "en": "Reading glasses",
-          "de": "Lesebrille",
-          "look": "a pair of round reading glasses"
-        },
-        {
-          "id": "brass-bell",
-          "en": "Small brass bell",
-          "de": "Kleine Messingglocke",
-          "look": "a small desk bell"
-        }
+        { "id": "focusing-prism", "en": "Focusing prism", "de": "Bündelprisma", "key": true, "look": "a clear triangular prism catching light, inside a telescope eyepiece holder, in the dark half of the room" },
+        { "id": "speech-draft", "en": "Speech draft no. 47", "de": "Redeentwurf Nr. 47", "inventory": true, "look": "a single neat sheet of paper, not crumpled" },
+        { "id": "star-chart", "en": "Star chart", "de": "Sternkarte", "look": "a rolled star chart tied with string" },
+        { "id": "telescope-eyepiece", "en": "Telescope eyepiece", "de": "Okular", "look": "a brass telescope eyepiece" },
+        { "id": "blanket", "en": "Blanket", "de": "Decke", "look": "a folded knitted blanket" },
+        { "id": "cold-tea", "en": "Cold cup of tea", "de": "Kalte Tasse Tee", "look": "a mug of tea, forgotten" },
+        { "id": "paper-crane", "en": "Paper crane", "de": "Papierkranich", "look": "a small origami crane" },
+        { "id": "binoculars", "en": "Binoculars", "de": "Fernglas", "look": "a pair of binoculars" },
+        { "id": "crumpled-draft", "en": "Crumpled draft no. 12", "de": "Zerknüllter Entwurf Nr. 12", "look": "a crumpled ball of paper" },
+        { "id": "constellation-marble", "en": "Constellation marble", "de": "Sternbild-Murmel", "look": "a glass marble with tiny glowing stars inside" },
+        { "id": "reading-glasses", "en": "Reading glasses", "de": "Lesebrille", "look": "a pair of round reading glasses" },
+        { "id": "brass-bell", "en": "Small brass bell", "de": "Kleine Messingglocke", "look": "a small desk bell" }
       ],
       "interactions": [
-        {
-          "id": "dark-corner",
-          "needs": "lantern-bloom",
-          "unlocks": "focusing-prism",
-          "spot": "the dark right half of the room"
-        }
+        { "id": "dark-corner", "needs": "lantern-bloom", "unlocks": "focusing-prism", "spot": "the dark right half of the room" }
       ]
     },
     {
       "id": "core",
-      "name": {
-        "en": "The Core",
-        "de": "Der Kern"
-      },
-      "brief": "Close, symmetrical view into the heart of the ship: a warm chamber of curved ribbed walls around a gently glowing crystalline core column with light flowing up inside it, soft light strips, walls covered with keepsakes, pinned drawings and letters, small shelves with mementos, a sticking round hatch at the side, a small console at the base of the core. Amber, rose gold and warm cream. Light: the warm pulsing glow of the core itself. Deliberately not: windows, space view, workshop tools, plants, readable text.",
+      "name": { "en": "The Core", "de": "Der Kern" },
+      "brief": "Close, symmetrical view into the heart of the ship: a warm chamber around a gently glowing crystalline core column, soft curved walls covered with keepsakes, pinned drawings and letters, small shelves with mementos. Amber, rose gold and warm cream. Light: the warm pulsing glow of the core itself. Deliberately not: windows, space view, workshop tools, plants.",
       "items": [
-        {
-          "id": "mounting-ring",
-          "en": "Lens mounting ring",
-          "de": "Linsenhalterung",
-          "key": true,
-          "look": "a sturdy ring-shaped lens mount"
-        },
-        {
-          "id": "old-name-plate",
-          "en": "Old name plate",
-          "de": "Altes Namensschild",
-          "look": "a small tarnished metal plate (no readable text)"
-        },
-        {
-          "id": "prototype-wing",
-          "en": "Pip's prototype wing",
-          "de": "Pips Prototyp-Flügel",
-          "look": "a small mechanical drone wing"
-        },
-        {
-          "id": "childs-drawing",
-          "en": "Child's drawing of the ship",
-          "de": "Kinderzeichnung des Schiffs",
-          "look": "a crayon drawing of a spaceship (no text)"
-        },
-        {
-          "id": "thank-you-letter",
-          "en": "Thank-you letter",
-          "de": "Dankesbrief",
-          "look": "a folded letter with a wax seal"
-        },
-        {
-          "id": "beach-pebble",
-          "en": "Pebble from a far beach",
-          "de": "Kiesel von einem fernen Strand",
-          "look": "a smooth striped pebble"
-        },
-        {
-          "id": "toy-rocket",
-          "en": "Toy rocket",
-          "de": "Spielzeugrakete",
-          "look": "a small red-and-white toy rocket"
-        },
-        {
-          "id": "folded-map",
-          "en": "Folded map",
-          "de": "Gefaltete Karte",
-          "look": "a folded paper map"
-        },
-        {
-          "id": "origami-star",
-          "en": "Origami star",
-          "de": "Origami-Stern",
-          "look": "a small folded paper star"
-        },
-        {
-          "id": "polishing-cloth",
-          "en": "Polishing cloth",
-          "de": "Poliertuch",
-          "look": "a soft folded yellow cloth"
-        }
+        { "id": "mounting-ring", "en": "Lens mounting ring", "de": "Linsenhalterung", "key": true, "look": "a sturdy ring-shaped lens mount" },
+        { "id": "old-name-plate", "en": "Old name plate", "de": "Altes Namensschild", "look": "a small tarnished metal plate (no readable text)" },
+        { "id": "prototype-wing", "en": "Pip's prototype wing", "de": "Pips Prototyp-Flügel", "look": "a small mechanical drone wing" },
+        { "id": "childs-drawing", "en": "Child's drawing of the ship", "de": "Kinderzeichnung des Schiffs", "look": "a crayon drawing of a spaceship (no text)" },
+        { "id": "thank-you-letter", "en": "Thank-you letter", "de": "Dankesbrief", "look": "a folded letter with a wax seal" },
+        { "id": "beach-pebble", "en": "Pebble from a far beach", "de": "Kiesel von einem fernen Strand", "look": "a smooth striped pebble" },
+        { "id": "toy-rocket", "en": "Toy rocket", "de": "Spielzeugrakete", "look": "a small red-and-white toy rocket" },
+        { "id": "folded-map", "en": "Folded map", "de": "Gefaltete Karte", "look": "a folded paper map" },
+        { "id": "origami-star", "en": "Origami star", "de": "Origami-Stern", "look": "a small folded paper star" },
+        { "id": "polishing-cloth", "en": "Polishing cloth", "de": "Poliertuch", "look": "a soft folded yellow cloth" }
       ],
       "interactions": [
-        {
-          "id": "core-door",
-          "needs": "door-shim",
-          "spot": "the sticking round hatch at the side of the chamber"
-        },
-        {
-          "id": "song-console",
-          "needs": "tuning-fork",
-          "spot": "a small console at the base of the core column"
-        }
+        { "id": "core-door", "needs": "door-shim", "spot": "the sticking round hatch at the side of the chamber" },
+        { "id": "song-console", "needs": "tuning-fork", "spot": "a small console at the base of the core column" }
       ],
-      "minigame": {
-        "type": "tuning",
-        "note": "Match three sliders (pitch, warmth, volume) to the ship's waveform within a tolerance; after the song console interaction."
-      }
+      "minigame": { "type": "tuning", "note": "Match three sliders (pitch, warmth, volume) to the ship's waveform within a tolerance; after the song console interaction." }
     }
-  ],
-  "shipIdentity": "Every room clearly reads as part of a vast, friendly starship, cozy and lived-in but unmistakably futuristic: curved organic hull walls with soft ribs, warm light strips glowing in walls and floor edges, rounded iris doors instead of wooden doors, pearl-white and warm-toned composite surfaces with brass accents, gentle floating elements held by soft force fields, small softly glowing holograms without any text, conduits with tiny travelling lights. Not a historical, medieval or Victorian interior."
+  ]
 }
