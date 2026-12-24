@@ -2,7 +2,7 @@
   <SaveShelf v-if="shelf" :lang="lang" :run="run" :storage-key="slotsKey" :code="arrivingCode"
     @play="resume" @load="loadRun" @adopt="adopt" @received="forgetArrival" @back="closeShelf" />
   <TitleScreen v-else-if="!playing && released" :lang="lang" :mission-title="missionTitle" :goal="ui.goal" :resumable="Boolean(saved)" :retold="retold"
-    :problem="storageFailed ? ui.storage : invalid ? ui.invalid : ''" @resume="resume" @start="saved || invalid ? confirmStart() : start()" @saves="openShelf" />
+    :problem="storageFailed ? ui.storage : invalid ? ui.invalid : ''" @resume="resume" @start="saved || invalid ? confirmStart() : start()" @saves="openShelf" @ready="preloadStart" />
   <main v-else-if="!playing" class="launch grid min-h-dvh place-items-center px-6 py-10">
     <div class="grid w-full max-w-xl gap-6 rounded-theme border border-line bg-surface p-8 shadow-xl">
       <header class="grid gap-2">
@@ -195,12 +195,13 @@ import SceneFigures from './figures/SceneFigures.vue';
 import { guests, places, residents, shot, transformOf } from './figures/stage.js';
 import { ArrowLeft, ChevronsUp, ChevronsDown, LockKeyhole, MessageCircle, RotateCcw } from 'lucide-vue-next';
 import { markRaw } from 'vue';
-import lens from './resonance-lens.svg?url';
-import cellIcon from './arrival/cell-icon.webp?url';
-import serviceKey from './service-key.svg?url';
+import lens from './repaints/case/resonance-lens/icon.webp?url';
+import cellIcon from './repaints/case/scanner-cell/icon.webp?url';
+import serviceKey from './repaints/case/service-key/icon.webp?url';
 import cabinetResonance from './cabinet/resonance.webp?url';
 import cabinetDecor from './cabinet/decor.webp?url';
 import { paintedItems } from './cabinet/paintedItems.js';
+import { repaintedDecor, repaintedItems } from './repaints/repaints.js';
 import AdventureBar from './AdventureBar.vue';
 import { devices } from './devices/devices.js';
 import ToolCase from './ToolCase.vue';
@@ -265,6 +266,9 @@ function savedConversations(value) {
     && typeof entry?.node === 'string' && Array.isArray(entry.used)));
 }
 
+/** Where a run stands. The close-up of the lift belongs to its corridor. */
+const placeOf = ({ location, arrival }, upper) => location ?? (arrival?.inside ? vestibule : upper ? upperHall : corridor);
+
 export default {
   name: 'Playtest',
   props: {
@@ -281,7 +285,7 @@ export default {
       // save, the code of a save from another device, and what a load has just replaced.
       shelf: false, interrupted: false, run: null, arrivingCode: null, loaded: null, slotsKey: `${storageKey}:slots`,
       lang: this.pageLang ?? (encounter || passageNumber ? resolveLanguage(params.get('lang'), navigator.languages) : detectLanguage(navigator.languages)),
-      session: { ...fixture, icons: { [fixture.recipe.output]: lens, [cell]: cellIcon, [panel.needs]: serviceKey }, devices, signs: { [fixture.echo.search]: cabinetResonance }, decor: { cabinet: cabinetDecor }, assets: paintedItems, lights: { [fixture.transfer.room]: markRaw(DeckLight), [fixture.garden.room]: markRaw(GardenLight) }, toolbar: markRaw(AdventureBar), overlay: markRaw(RoomDialogue), onMiss: this.countMiss, store: checkpoint(fixture, 'start') },
+      session: { ...fixture, icons: { [fixture.recipe.output]: lens, [cell]: cellIcon, [panel.needs]: serviceKey }, devices, signs: { [fixture.echo.search]: cabinetResonance }, decor: { ...repaintedDecor, cabinet: cabinetDecor }, assets: { ...paintedItems, ...repaintedItems }, lights: { [fixture.transfer.room]: markRaw(DeckLight), [fixture.garden.room]: markRaw(GardenLight) }, toolbar: markRaw(AdventureBar), overlay: markRaw(RoomDialogue), onMiss: this.countMiss, store: checkpoint(fixture, 'start') },
       runId: 0, playing: false, saved: null, invalid: '', storageFailed: false, step: 'start',
       revision, steps, dialogues, encounter, passage, passageProblem, conversation: null, conversationKey: 0, conversations: {}, caseFlights: [],
       // Pip's hint in the airlock: `{ id, level }`, and when he gave it.
@@ -353,7 +357,7 @@ export default {
     storyRoom() { return this.location ?? (this.story && !this.upper ? (this.inVestibule ? vestibule : corridor) : null); },
     /** Where the player is, with a name for each of the two corridors. */
     place() {
-      return this.location ?? (this.inVestibule ? vestibule : this.upper ? upperHall : this.liftClose ? liftCloseup : corridor);
+      return this.liftClose ? liftCloseup : placeOf(this.save, this.upper);
     },
     /** Changes when there is something new to load ahead; null while a room is still opening. */
     preloadKey() {
@@ -539,6 +543,19 @@ export default {
       const next = neighbours(this.place, { ...ship, story: this.story, liftReady: this.liftReady });
       this.preloader.start([this.place, ...next].map(place => placePictures(place, view)));
     },
+    /** Behind the title screen: the place where the player goes on, or where a new game begins. */
+    preloadStart() {
+      if (this.playing) return;
+      const { store } = this.saved ?? this.session;
+      const { save, upper } = store.state;
+      const place = this.saved ? placeOf(save, upper) : vestibule;
+      this.preloader.start([placePictures(place, {
+        asset: this.asset, rooms: store.rooms, signs: this.session.signs, save,
+        liftReady: factsOf(fixture, store.state).liftReady, doorExample: false,
+        // The game has not measured its window yet: the picture fills it up to its own shape.
+        sizes: 'min(100vw, 178vh)',
+      })]);
+    },
     recordCue(cue) {
       if (recording) emit({ type: 'cue', ...cue });
     },
@@ -655,7 +672,7 @@ export default {
     },
     /** The figure that joins beside the card because the speaker has none in the scene. */
     guestOf(speaker) { return this.residents[speaker] ? null : guests[speaker] ?? null; },
-    asset(path) { return paintedItems[path] ?? withBase('/missions/' + fixture.mission.id + '/' + path); },
+    asset(path) { return repaintedItems[path] ?? paintedItems[path] ?? withBase('/missions/' + fixture.mission.id + '/' + path); },
     releaseOnMiss(event) {
       const { store } = this.session;
       if (this.conversing || !store.state.selected || event.target.closest('.tool-case, .scene-inspect, .pip-companion, .lift-spot, .ship-talk, .show-target')) return;

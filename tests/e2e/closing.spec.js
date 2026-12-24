@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import closing from '../../tools/playtest-p1/closing/closing.json' with { type: 'json' };
 import { closingSummary } from '../../tools/playtest-p1/closing/summary.js';
 import { closingSave } from '../engine/closingRun.js';
@@ -49,7 +50,7 @@ async function growStory(page) {
   });
   await page.route(/rooms\/.*\.(webp|png)/, route => {
     const file = new URL(new URL(route.request().url()).pathname.replace(/^.*?rooms\//, 'rooms/'), pack);
-    return existsSync(file) ? route.fulfill({ path: file.pathname }) : route.continue();
+    return existsSync(file) ? route.fulfill({ path: fileURLToPath(file) }) : route.continue();
   });
   return grown;
 }

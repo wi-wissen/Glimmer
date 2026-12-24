@@ -143,7 +143,8 @@ Pass each `*-gone` patch, `toolbox-open` and `hatch-open` with its corner from t
   bounding boxes of pincers and paintbrush overlap. Outside the patches no pixel changes.
 - `cell` lies in the free compartment of the toolbox and needs `toolbox-open` below it. `hatch-open` replaces the closed disc inside the copper ring.
   Both fit any state of the search.
-- `cell-icon` (115×60) is the cell without the toolbox, cut from edit 6, for the tool case.
+- `cell-icon` (115×60) is the cell without the toolbox, cut from edit 6. The tool case shows it enlarged
+  ([unclear-things.md](unclear-things.md#sharpness)).
 - `flashlight-whole` is the complete flashlight on transparency, for the flight to the list. In the
   room its lower end is hidden behind the sponge. The other nine objects are fully visible and can be cut from the
   original along their outlines.

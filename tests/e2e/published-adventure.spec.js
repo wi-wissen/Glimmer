@@ -113,3 +113,41 @@ test('the adventure starts offline once it has been opened', async ({ page, cont
   await button(page, labels.en['game.start']).click();
   await expect(page.locator('.vestibule')).toBeVisible();
 });
+
+test.describe('loading behind the menu', () => {
+  // The service worker would answer in place of the routes below.
+  test.use({ serviceWorkers: 'block' });
+
+  /** Painting of the place, after its name: the build adds a hash to it. */
+  const painting = name => new RegExp(`/${name}\\.[^/]+\\.webp$`);
+
+  test('the first place loads after the picture of the menu, and the game opens on it', async ({ page }) => {
+    const asked = [];
+    page.on('request', request => asked.push(new URL(request.url()).pathname));
+    const times = name => asked.filter(path => painting(name).test(path)).length;
+    let release;
+    const waiting = new Promise(resolve => { release = resolve; });
+    await page.route(painting('lower'), async route => { await waiting; await route.continue(); });
+    await page.goto(pages.en.play, { waitUntil: 'commit' });
+    await expect(button(page, labels.en['game.start'])).toBeVisible();
+    await expect.poll(() => times('lower')).toBe(1);
+    expect(times('room')).toBe(0);
+    release();
+    await expect.poll(() => times('room')).toBe(1);
+    await page.waitForLoadState('networkidle');
+    await button(page, labels.en['game.start']).click();
+    await expect(page.locator('.vestibule .painting')).toBeVisible();
+    // Neither faded in nor asked for again: it was already there.
+    await expect(page.locator('.vestibule .painting')).not.toHaveClass(/waiting|arriving/);
+    expect(times('room')).toBe(1);
+
+    // A saved run loads the place it goes on in instead.
+    await reachLowerCorridor(page, 'en');
+    await page.waitForLoadState('networkidle');
+    asked.length = 0;
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(button(page, labels.en['game.continue'])).toBeVisible();
+    expect(times('lower')).toBeGreaterThan(0);
+    expect(times('room')).toBe(0);
+  });
+});

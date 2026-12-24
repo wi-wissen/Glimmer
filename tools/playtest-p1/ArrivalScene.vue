@@ -3,7 +3,7 @@
     <AmbientLight :src="painting" />
     <div ref="view" class="vestibule-view">
       <!-- What can be clicked lies above the picture, so a click on the picture itself has hit nothing. -->
-      <img class="painting" :src="painting" alt="" draggable="false" @click="phase === 'search' && $emit('miss')" />
+      <SoftPicture class="painting" :src="painting" @click="phase === 'search' && $emit('miss')" />
       <!-- Painted states (`arrival/`); lamp, sign and the glow of the cell come from here. -->
       <!-- As in the other rooms every patch is there from the start: a find fades in, a later visit shows it at once. -->
       <img v-for="(place, id) in places" :key="id" class="part gone" :class="{ on: found.includes(id) }" :src="place.gone" :style="place.patch"
@@ -46,6 +46,7 @@ import { LockKeyhole } from 'lucide-vue-next';
 import AmbientLight from '../../src/game/ui/AmbientLight.vue';
 import { flyToSlot } from '../../src/game/flyToSlot.js';
 import DoorShape from './DoorShape.vue';
+import SoftPicture from './SoftPicture.vue';
 import { hintCircle } from '../../src/engine/hints.js';
 import { corridor, vestibule } from './arrival.js';
 import { hatch, parts, tools } from './arrival/places.js';
@@ -59,7 +60,7 @@ const percent = style => ['left', 'top', 'width', 'height'].map(side => parseFlo
 /** The painted arrival airlock. Only Pip's own things can be taken; everything else just lies around. */
 export default {
   name: 'ArrivalScene',
-  components: { AmbientLight, DoorShape, LockKeyhole },
+  components: { AmbientLight, DoorShape, LockKeyhole, SoftPicture },
   inject: ['game', 'playtest'],
   props: {
     phase: String, found: Array,
@@ -124,7 +125,7 @@ export default {
 
 <style scoped>
 .vestibule { position: relative; container-type: size; display: grid; place-items: center; overflow: hidden; background: var(--c-background); }
-.vestibule-view { position: relative; width: min(100cqw, 177.777cqh); aspect-ratio: 16/9; overflow: hidden; container-type: inline-size; }
+.vestibule-view { position: relative; width: min(100cqw, 177.777cqh); aspect-ratio: 16/9; overflow: hidden; container-type: inline-size; background: var(--soft-vestibule) center / 100% 100%; }
 .painting { position: absolute; inset: 0; width: 100%; height: 100%; }
 .part { position: absolute; pointer-events: none; }
 .gone { opacity: 0; }

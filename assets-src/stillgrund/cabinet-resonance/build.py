@@ -5,7 +5,8 @@ Makes no Codex call. Usage, from the repository root:
     python assets-src/stillgrund/cabinet-resonance/build.py <work folder outside the repository>
 
 Needs Pillow and numpy. Writes, in tools/playtest-p1/cabinet/:
-  decor.webp       the recoloured decor, part of the room's background from the first visit on
+  decor.webp       the recoloured decor, part of the room's background from the first visit on, with the parts
+                   ../unclear-things repainted later on top (without them: decor-before.webp beside this script)
   resonance.webp   the room after the resonance, while its search is open
   items.json and items/<id>/  targets painted by Codex: mask, patch, sprite and icon of each
 and, in the work folder, the input crops sent to Codex (checked against their checksums) and review pictures.
@@ -247,6 +248,23 @@ def write_media(item_id, layer_below):
     icon.save(os.path.join(folder, 'icon.webp'), 'WEBP', quality=90, method=6)
 
 
+def later_parts():
+    """What ../unclear-things repainted after this change was painted, as a picture of the whole scene."""
+    path = os.path.join(HERE, '..', 'unclear-things', 'cabinet-layer.webp')
+    return Image.open(path).convert('RGBA') if os.path.exists(path) else Image.new('RGBA', scene.size, (0, 0, 0, 0))
+
+
+def without_later(layer, crop, edit, original):
+    """The change was painted over the decor before those later parts: where it left them alone, it lets them through."""
+    own = Image.fromarray(((difference(edit, original, 2) > 30) * 255).astype(np.uint8))
+    own = own.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(13)).filter(ImageFilter.MaxFilter(17))
+    kept = np.asarray(crop.put_mask(own.filter(ImageFilter.GaussianBlur(3))), float) / 255
+    later = np.asarray(later_parts().split()[3], float) / 255
+    layer = layer.copy()
+    layer.putalpha(Image.fromarray((np.asarray(layer.split()[3], float) * (1 - later * (1 - kept))).round().astype(np.uint8)))
+    return layer
+
+
 # 1. Decor: the first visit (targets of the second search patched over) with its pale decor repainted. The layer
 #    lies directly on the scene, below every patch, so it never covers a patch of the released room.
 visit_sent = with_patches(scene, story, exact=False)
@@ -271,7 +289,7 @@ for name, part in spec['decor'].items():
     layer, (mean, p95) = cut_layer(crop, edit, original, region, clear)
     print(f'decor {name}: seam mean {mean:.1f}, 95th percentile {p95:.0f} (crop pixels)')
     decor.alpha_composite(layer)
-decor = ship(decor, 'decor.webp')
+decor = ship(decor, os.path.abspath(os.path.join(HERE, 'decor-before.webp')))
 over = np.asarray(decor.split()[3])[np.asarray(footprint([i for i in first + story if i not in first_painted], 0)) > 0]
 print(f'decor alpha over the released patches that can still show: max {over.max()}')
 
@@ -298,6 +316,7 @@ if os.path.exists(os.path.join(HERE, 'changed.png')):
     edit = fit(source('changed.png'), original)
     region = polygon(SIZE, change['outline'], 3)
     layer, (mean, p95) = cut_layer(crop, edit, original, region, footprint(story))
+    layer = without_later(layer, crop, edit, original)
     print(f'change: seam mean {mean:.1f}, 95th percentile {p95:.0f} (crop pixels)')
     resonance = ship(layer, 'resonance.webp')
     covered = np.asarray(resonance.split()[3])[np.asarray(footprint(story, 0)) > 0]
@@ -429,10 +448,15 @@ if os.path.exists(os.path.join(HERE, 'figures.png')):
         figure.resize((width, round(width * figure.height / figure.width)), Image.LANCZOS).save(
             os.path.join(folder, 'sprite.webp'), 'WEBP', quality=90, method=6)
         icon = figure.copy()
-        icon.thumbnail((128, 128), Image.LANCZOS)
+        icon.thumbnail((192, 192), Image.LANCZOS)
         icon.save(os.path.join(folder, 'icon.webp'), 'WEBP', quality=90, method=6)
         print(f'  {item_id}: whole {w}x{h} at {left},{top} (visible box {painted[item_id]["bbox"]}), fit {cost:.1f}')
 
+
+# The decor as the game shows it.
+shipped = decor.copy()
+shipped.alpha_composite(later_parts())
+ship(shipped, 'decor.webp')
 
 # 3. The preview's item data, from the outlines and the cut targets.
 names = spec['names']

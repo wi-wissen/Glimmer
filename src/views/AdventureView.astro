@@ -11,7 +11,7 @@ const title = pick(mission.title, lang);
 ---
 <BaseLayout lang={lang} path={`/play/${mission.id}/`} title={title} noindex>
   <Adventure client:only="vue" pageLang={lang} missionTitle={title}>
-    <p class="grid min-h-dvh place-items-center bg-black text-white/70">{t(lang, 'play.loading')}</p>
+    <p class="grid title-backdrop min-h-dvh place-items-center text-white/80">{t(lang, 'play.loading')}</p>
   </Adventure>
   <noscript><p class="p-6">{t(lang, 'play.noscript')}</p></noscript>
 </BaseLayout>

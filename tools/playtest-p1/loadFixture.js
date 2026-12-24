@@ -36,13 +36,14 @@ function joinDecks(lower, upper) {
 
 /**
  * Targets the preview painted itself (`cabinet/items.json`): new ones with their names, and released ones whose
- * place was painted again, with their own box and patch. Their pictures come with `Playtest.vue`.
+ * place was painted again, with their own box and patch. Their pictures come with `Playtest.vue`. An entry without a
+ * patch only says where the item's new sprite starts its flight (`repaints/<room>/items.json`).
  */
 function withPainted(room, file, read, names) {
   if (!file) return room;
   const { items: entries } = read(fileURLToPath(new URL(`./${file}`, import.meta.url)));
   const ids = new Set(room.items.map(item => item.id));
-  const painted = ({ name, ...entry }) => ({ ...entry, painted: true });
+  const painted = ({ name, ...entry }) => ({ ...entry, ...(entry.patch && { painted: true }) });
   const items = room.items.map(item => {
     const entry = entries.find(candidate => candidate.id === item.id);
     return entry ? { ...item, ...painted(entry) } : item;

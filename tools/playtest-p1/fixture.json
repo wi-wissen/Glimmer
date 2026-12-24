@@ -40,6 +40,7 @@
       ]
     },
     "core": {
+      "painted": "repaints/core/items.json",
       "searchFirst": true,
       "items": [
         "prototype-wing",
@@ -57,6 +58,7 @@
       "exit": "core-door"
     },
     "arboretum": {
+      "painted": "repaints/arboretum/items.json",
       "items": [
         "watering-can",
         "trowel",
@@ -65,6 +67,9 @@
         "goat-bell",
         "painted-snail",
         "dragonfly"
+      ],
+      "hidden": [
+        "seed-crystal"
       ],
       "searchFirst": true,
       "interactions": [],

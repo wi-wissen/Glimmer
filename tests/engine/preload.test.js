@@ -4,6 +4,7 @@ import { placePictures } from '../../tools/playtest-p1/placePictures.js';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
 import { corridor, vestibule } from '../../tools/playtest-p1/arrival.js';
 import { paintedItems } from '../../tools/playtest-p1/cabinet/paintedItems.js';
+import { repaintedItems } from '../../tools/playtest-p1/repaints/repaints.js';
 
 const map = { lower: ['cabinet', 'core'], upper: ['arboretum', 'deck'], hatch: 'workshop' };
 
@@ -37,15 +38,17 @@ describe('the ship as it is now', () => {
 
   it('has every painting at some place', () => {
     const view = {
-      asset: (path) => paintedItems[path] ?? path, rooms: fixture.rooms, save: { found: {} }, sizes: '100px', liftReady: true, doorExample: true,
+      asset: (path) => repaintedItems[path] ?? paintedItems[path] ?? path, rooms: fixture.rooms, save: { found: {} }, sizes: '100px', liftReady: true, doorExample: true,
       signs: {},
     };
     const places = [vestibule, corridor, liftCloseup, upperHall, ...Object.keys(fixture.rooms)];
     const claimed = new Set(places.flatMap((place) => placePictures(place, view)));
     // Icons of painted targets load when they are found, their sprites with the search they belong to (below).
-    const all = import.meta.glob(['../../tools/playtest-p1/**/*.webp', '!../../tools/playtest-p1/dist/**', '!../../tools/playtest-p1/**/items/*/{icon,sprite}.webp'], { eager: true, import: 'default' });
+    const all = import.meta.glob(['../../tools/playtest-p1/**/*.webp', '!../../tools/playtest-p1/dist/**', '!../../tools/playtest-p1/**/{items,case}/*/{icon,sprite}.webp'], { eager: true, import: 'default' });
     expect(Object.keys(all).length).toBeGreaterThan(20);
-    expect(Object.entries(all).filter(([, url]) => !claimed.has(url)).map(([path]) => path)).toEqual([]);
+    // A patch painted again takes the place of the preview's own earlier one, which stays as input of its build.
+    const replaced = Object.keys(repaintedItems).map((path) => paintedItems[path]);
+    expect(Object.entries(all).filter(([, url]) => !claimed.has(url) && !replaced.includes(url)).map(([path]) => path)).toEqual([]);
   });
 
   it('has the picture of every open find before the click, so that it is seen to fly', () => {

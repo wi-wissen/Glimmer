@@ -125,7 +125,7 @@ come in two paintings, and the shutter layer lies above `lit` and below `dark`:
 | `shutters` | Closed shutters in the light of the original, darkened like the walls around them by `lamp-off` | while closed |
 | `shutters-lit` | Closed shutters in the light of the bloom; faded in at the left like the `lit` layer | while closed and lit |
 | `shutters-mask` | Window openings without the telescopes, the globe and two shelf ends in front | always |
-| `dark` | Over the windows its shade now continues from the walls (`items`, `reach` 40) | until the bloom is placed |
+| `dark` | Over the windows its shade now continues from the walls (`items`, `reach` 40). Since 2026-12-24 a box also shades the outline the blanket left on the armchair | until the bloom is placed |
 
 - Over the windows the old shade held the stars of the original and darkened the glass far more than the walls. Under it
   the shutters would have been blotchy and nearly black. Darkness and open shutters never meet: the shutters open only

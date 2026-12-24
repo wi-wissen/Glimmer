@@ -101,7 +101,7 @@ The three upper rooms are up to date since [#91](https://github.com/mcguenther/G
 | --- | --- | --- | --- |
 | Cabinet | 12 | 7 | `starflower`, `pocket-orrery`, `chess-knight`, `ship-in-bottle`. `brass-bezel` is left out because it is the old mission's lens part. |
 | Core | 10 | 3 | `toy-rocket`, `polishing-cloth`, `beach-pebble`, `childs-drawing`, `old-name-plate`. `thank-you-letter` and `mounting-ring` stay reserved. |
-| Arboretum | 11 | 7, plus the bloom as a gift | `birds-nest` stays decoration. `garden-gnome` is reserved and `seed-crystal` is locked. |
+| Arboretum | 11 | 7, plus the bloom as a gift | `birds-nest` stays decoration. `garden-gnome` is reserved and `seed-crystal` stays hidden (owner decision 2026-12-24). |
 | Workshop | 12 | 10 | None. `blueprint-roll` is reserved and `sorry-card` stays hidden (owner decision 2026-12-24). `door-shim` is tidied away and never goes into the case. |
 | Observation Deck | 12 | 12 | None. Nine come before the light, three in it. |
 

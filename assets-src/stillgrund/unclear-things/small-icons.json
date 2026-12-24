@@ -1,0 +1,20 @@
+{
+  "note": "Icons and one sprite that were smaller than the screen shows them, for tools/images/upscale_icons.py. Longest side in pixels.",
+  "pictures": [
+    { "from": "public/missions/small-misunderstanding/rooms/cabinet/items/clockwork-beetle/sprite.webp", "to": { "tools/playtest-p1/repaints/cabinet/items/clockwork-beetle/icon.webp": 288, "tools/playtest-p1/repaints/cabinet/items/clockwork-beetle/sprite.webp": 400 } },
+    { "from": "public/missions/small-misunderstanding/rooms/cabinet/items/lodestone/sprite.webp", "to": { "tools/playtest-p1/repaints/cabinet/items/lodestone/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/cabinet/items/tuning-fork/sprite.webp", "to": { "tools/playtest-p1/repaints/cabinet/items/tuning-fork/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/cabinet/items/music-box-key/sprite.webp", "to": { "tools/playtest-p1/repaints/cabinet/items/music-box-key/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/arboretum/items/watering-can/sprite.webp", "to": { "tools/playtest-p1/repaints/arboretum/items/watering-can/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/cabinet/items/monocle/sprite.webp", "to": { "tools/playtest-p1/repaints/cabinet/items/monocle/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/arboretum/items/lantern-bloom/sprite.webp", "to": { "tools/playtest-p1/repaints/arboretum/items/lantern-bloom/icon.webp": 288 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/focusing-prism/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/focusing-prism/icon.webp": 300 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/crumpled-draft/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/crumpled-draft/icon.webp": 192 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/telescope-eyepiece/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/telescope-eyepiece/icon.webp": 192 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/cold-tea/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/cold-tea/icon.webp": 192 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/constellation-marble/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/constellation-marble/icon.webp": 192 } },
+    { "from": "public/missions/small-misunderstanding/rooms/observation-deck/items/paper-crane/sprite.webp", "to": { "tools/playtest-p1/repaints/observation-deck/items/paper-crane/icon.webp": 192 } },
+    { "from": "public/missions/small-misunderstanding/rooms/workshop/items/chipped-teacup/sprite.webp", "to": { "tools/playtest-p1/repaints/workshop/items/chipped-teacup/icon.webp": 192 } },
+    { "from": "tools/playtest-p1/arrival/cell-icon.webp", "to": { "tools/playtest-p1/repaints/case/scanner-cell/icon.webp": 288 } }
+  ]
+}

@@ -38,6 +38,8 @@ What was made during the trial:
 - On 2026-12-24, after the blind search, the owner approved up to twelve more for the Cabinet: whole figures for the
   sprites of finds that drawers or the picture's edge cut off, and a clean book on the desk. Two were used, both at the first try
   ([note](../assets-src/stillgrund/cabinet-resonance.md)).
+- On 2026-12-24 the owner approved up to 40 pictures to repaint every unclear thing in Workshop, Observation Deck, Core and
+  Cabinet, and four icons. 20 were made, 18 are used ([note](../assets-src/stillgrund/unclear-things.md)).
 
 Use the actual original room scenes as visual evidence when preparing a prompt, and inspect the existing art alongside each draft with the owner. Prior generation experiments found style-reference images in the old model could pull results toward ink outlines; use the established style prompt and only test image references if the chosen method warrants it. This document does not assert that a direct visual comparison has already been completed.
 

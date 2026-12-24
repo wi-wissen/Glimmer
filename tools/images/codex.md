@@ -102,7 +102,8 @@ The tool sees only what the walkthrough shows: optional conversations and their 
 2026-12-23 it found the Codex backgrounds and patches and a few item icons too small, and of the mission rooms only the
 workshop, a paint-in room (0.54 in its close-up, 3058 px wanted). The arrival room, upper corridor and lift close-up need 2528 px (2752 is fine), the lower corridor 3641 px
 because of the close-up on the ship (`--width 3650` makes 934 kB). The item icons are cut from small objects and shown
-large while they fly into the case; what to do with them is open. The preview's Codex backgrounds, the
+large while they fly into the case; those the walkthrough found too small are enlarged for the preview since 2026-12-24
+(see [small cut-outs](#enlarging)). The preview's Codex backgrounds, the
 workshop ([its note](../../assets-src/missions/small-misunderstanding/rooms/workshop.md))
 and the deck light are enlarged since then; the other notes are in `assets-src/stillgrund/`.
 
@@ -137,6 +138,9 @@ downloads the packages (several GB for Nvidia) and the model; nothing goes into 
   [Observation Deck](../../assets-src/stillgrund/observation-deck.md#layers) does. Things that can be collected under a
   `cover` layer need patches in its light; `relit_patches.py` computes them from the shipped ones.
 - Devices painted from an enlarged crop are sharp already.
+- **Small cut-outs** (icons, sprites) have transparent edges: [upscale_icons.py](upscale_icons.py) continues the object's
+  colours under them first and takes its pictures from a list like
+  [small-icons.json](../../assets-src/stillgrund/unclear-things/small-icons.json).
 - **Another picture, or doubts:** leave out `--apply` to compare all methods on a page with detail crops; name the crops
   in [upscale-spots.json](upscale-spots.json) and add `--reference <published scene.webp>`.
 
@@ -192,6 +196,11 @@ areas inside an outline, transparent over every target patch grown by 8 px. Draw
 background, *below* the patches, so a collected target still shows what was behind it, not the old grey paint. A
 target that sits inside a repainted area (the Cabinet's quill) needs its own new patch: remove it in one more edit of
 the repainted crop and cut patch, mask and sprite from that pair.
+
+**Many unclear things in several rooms.** [unclear-things/build.py](../../assets-src/stillgrund/unclear-things/build.py) does the
+above for any room from a list of crops and outlines, and adds three things: it moves the edit back to the colours of the
+original, measured where both show the same; it keeps the decor off each target's sprite instead of its generous hit mask;
+and it makes new patches for targets that stand on something repainted ([note](../../assets-src/stillgrund/unclear-things.md)).
 
 **Whole sprites for half-hidden targets.** A sprite cut from the room shows only the visible part, so a figure in a
 drawer flies to the list cut off. Send the cutouts in a grid of cells on green, ask for each object whole and alone,

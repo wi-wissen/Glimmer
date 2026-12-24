@@ -82,6 +82,8 @@ Its requirements are gone from this list; Act I is the game.
 ## Menu
 - Continue, start over (asks first) (published-adventure.spec.js).
 - Nothing about restarting is hidden in the settings.
+- The picture behind the menu fades in softly over a blurred preview of itself. Once it is there, the place where the game
+  starts or goes on loads ahead, so that the game opens on its picture and never on black (published-adventure.spec.js).
 
 ## Saves (adventure)
 - Six tiles on one screen. The automatic save is always the first one, five slots belong to the player (saves.spec.js).

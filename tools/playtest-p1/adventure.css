@@ -122,3 +122,13 @@
 .glimmer-travel.by-door::view-transition-new(glimmer-place) {
   mask-image: radial-gradient(closest-side, #000 40%, rgb(0 0 0 / .55) 68%, transparent); mask-repeat: no-repeat;
 }
+
+/* What a large picture shows until it is there (SoftPicture.vue): the same picture, blurred and 64 pixels
+   wide. The browser smooths it when it enlarges it. Made from corridor/lower.webp and arrival/room.webp; renew it with them. */
+:root {
+  --soft-corridor: url("data:image/webp;base64,UklGRrACAABXRUJQVlA4IKQCAADQDwCdASpAACQAPjkYikMiIaEWqzdsIAOEsQBOmUI6g908wStdMQJZCf2xHmA8FX3Ab0xvTNeFYr2wVwG0uPaCB8C1NkJ71Fvk/o98bCrcVQ93B8Y9VsR4EjjXVAZzNFOxxCJ5+ORQ99OmrdY3jgZZFZg2y/0HCTDAN0cTrUxLQv5S0NMa+aAA/v5OPyqXRksRcNvqz4jhauklnlOYzYED/+ysR/ny5FQkSfhO+bdwXatvqJMA/tST/aDvpDuQJ20d1QBydY5KrGZJDtPzT3c0/z8UUpgWisk0SjUPuU13cYxVnb1t8dVw07g7QZNQ/JXGwUapGrLo0CfBOZSdPAnc0KtHb+bFdkowppdzKpHSwrud/WwugyRDFQGv3m6tCEXhXr5Rs88thTcCkQtw0hUtLywACxXsoNKC67UVhz8esb3HkpvtFNSyjdDLqTPx3xBE4Ts6ztzs4UAueAtoisDCIULrfSRBN7a9o7tbijIAK4RT1AGmDZsQRf55abwdv+tJ1lY/7PcE/xD2oqsXwiBLlgxzNlKBc74DISfT3/lkJrIe36NOnrudhSF3mWNCNZjDejmWUXWSN3qrMsAX554rxOZEuleNmZfwTYGVAXmRqB+2Mmm5hEup3DVIV8RPNTcIKHQzb2Wdpwl5/OFNQZ24McjS/yXw2TUQ4U01I/fJapuegLrcWWiCJKwiZPk6C6vi+roMPi/9lcHesBVM5wa3vg6M9ihMuftbxsxPxiAnt4WUeJsXwZXY/VcUuCr3GAF8LM6/MSfGhmoix4rTX5YpToJMnYg+L3/bZRFbsg3rC8LQzgNnSzzkSt37+H/32Z5nshbrbWAxzlHbIYLzUho1KKyzAj2LwuJgygPHFtLdgsvL+Ie8joZMmqX15THVjoUAFiAA");
+  --soft-vestibule: url("data:image/webp;base64,UklGRp4CAABXRUJQVlA4IJICAACQDgCdASpAACQAPj0YiUMiIaEYDAaoIAPEsYBOmVVAvks3BqlhFITO2Q51HTlN6Hrt3FHy8h4nB7Ry9YKVU66Viez5yios3s5/S/CbXc10Ejep+tQTWDH+QFFSn0X5GuglZ8Czn9H/oVG/yI61xsaPsV8l2J77YBm9cSbGoADOPl3g+5uzcXijOX07RiXg5pqcsi7l8j4EI555lbRReD+QK3rfc+qBj+YxyoeIExy+c1O/Z8EZzAIGF43f6/B4JxYnp2G1OjjRYFaSb4mdvzcNPOQXfh/qF8o3YERfnLA88XVhW0dWTRUf7cNMwifCEtm2T9asyDzMooXI7xGszqevgBhIuFdPeAcUoCGNjs4exDfMtQESNwtBasyBKZmNPTuDFjCIKpobxxZ4pwX5M/dmnkMDQ9lyhj6BWc1oJf2KZlXgquZTPHXMR4t08lX8D3NMnRLAaX62kxmoqTBJ2pjJ8oz3Nuhm6UjpFJ9W11GSIXQxLzjmYOFNc9jvLeU9vMd8s3iSiE2Y7uH+QKZrgmEk/KGD2xq/6/LDRrvA5yC6nvHVVlLaLuVMx3cVvyWLNxEyESpWgQ7iLg2i0C+Fy57jYPBVnXH/Gw4OQejl5TCaCvjZbdOMF/dnpQoJgO5Aen+UCByHq0FFBqgUfyf7mb+6w1pYE8sU/ksT3i45IwDG4tr8C8OtcuotNdlrbccOffOcX5MAodVVDU1tGXSEE8bBEhQWrbf4Omua6FDHEP8/it3nGrtK8QEY5JJWwHESR0Mc6HkCy2HBqMkdnWish4ZguPohE0hAWyWNzVloCNzPWdI3yzNv3Jlw9EvHn0ygE6+uZhKo6Yr4KBMy5khp58DSRt3W5wtiQWJUfJY+OwCuAAAA");
+}
+
+/* The backdrop of the title screen. The page shows it before the game has started (AdventureView.astro). */
+.title-backdrop { background: linear-gradient(#071a2466, #071a24b3), var(--soft-corridor) center / cover #1c3038; }

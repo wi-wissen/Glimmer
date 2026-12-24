@@ -65,7 +65,7 @@ and review pictures in `<work>/review/`. A second run reproduces the shipped fil
 
 | Shipped file | What it is |
 | --- | --- |
-| [decor.webp](../../tools/playtest-p1/cabinet/decor.webp) | The repainted decor, 2752×1536, transparent elsewhere (255 kB) |
+| [decor.webp](../../tools/playtest-p1/cabinet/decor.webp) | The repainted decor, 2752×1536, transparent elsewhere (289 kB). Includes the later parts from [unclear-things.md](unclear-things.md); without them it is `decor-before.webp` beside the script |
 | [resonance.webp](../../tools/playtest-p1/cabinet/resonance.webp) | The change, 2752×1536, transparent elsewhere (130 kB) |
 | [items.json](../../tools/playtest-p1/cabinet/items.json) | The targets with pictures of the preview's own: the quill again, and the seven toys |
 | `items/<id>/` | `mask.png` (half size), `patch.webp`, `sprite.webp`, `icon.webp` per target |

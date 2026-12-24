@@ -13,7 +13,7 @@ import { guests, residents } from './figures/stage.js';
 import { devices } from './devices/devices.js';
 import vestibuleSketch from './corridor.svg?url';
 
-const art = import.meta.glob(['./arrival/*.webp', './corridor/*.webp', './deck/*.webp', './figures/*.webp', './garden/*.webp', './cabinet/*.webp'], { eager: true, import: 'default', query: '?url' });
+const art = import.meta.glob(['./arrival/*.webp', './corridor/*.webp', './deck/*.webp', './figures/*.webp', './garden/*.webp', './cabinet/*.webp', './repaints/*/decor.webp'], { eager: true, import: 'default', query: '?url' });
 /** Every painting whose path begins with one of these. */
 const painted = (...starts) => Object.entries(art).filter(([path]) => starts.some((start) => path.startsWith(start))).map(([, url]) => url);
 
@@ -25,7 +25,7 @@ const guestParts = () => Object.values(guests).flatMap(figureParts);
 
 /**
  * Rooms with painted layers over the picture: light (`DeckLight.vue`, `GardenLight.vue`) and the Cabinet after the
- * resonance, which `Playtest.vue` shows as the sign of the second search, and its repainted decor (`decor.webp`).
+ * resonance, which `Playtest.vue` shows as the sign of the second search. Every room may have repainted decor.
  */
 const lightArt = { 'observation-deck': ['./deck/'], arboretum: ['./garden/'], cabinet: ['./cabinet/'] };
 
@@ -45,7 +45,7 @@ function roomPictures(id, { asset, rooms, save, sizes, signs }) {
     ...figuresIn(id).flatMap(figureParts),
     // A find leaves the picture at once, so its own picture has to be there before the click. Flick wears his hat later, too.
     ...room.items.filter((item) => item.id === rescued || !found.includes(item.id)).map((item) => itemFile(item, 'sprite.webp')),
-    ...painted(...(lightArt[id] ?? [])),
+    ...painted(...(lightArt[id] ?? []), `./repaints/${id}/`),
     // Every painted state of the room's devices, and the sign that the room has changed.
     ...(room.interactions ?? []).flatMap((spot) => Object.values(devices[spot.id] ?? {}).map(({ src }) => src)),
     ...(signs[room.change] ? [signs[room.change]] : []),
