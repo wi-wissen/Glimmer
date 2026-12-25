@@ -41,14 +41,31 @@ export const arms = {
   left: { shoulder: [572, 468], mirrored: true, upper: { from: [106, 132], length: 155 }, fore: { from: [109, 291], length: 209 } },
 };
 
-/** Degrees at the shoulder and at the elbow. `reach` takes the hat out of the chamber, `show` holds it out. */
-export const poses = {
-  rest: { right: [-52, 104], left: [-49, 106] },
-  talk: { right: [-54, 84], left: [-68, 83] },
-  listen: { right: [-41, 111], left: [-32, 104] },
-  reach: { right: [58, 111], left: [-49, 106] },
-  show: { right: [-75, 90], left: [-49, 106] },
-};
+/**
+ * Degrees at the shoulder and at the elbow, and what the hood does: `lift` and `tilt`, where the lenses look (`gx`, `gy`
+ * in their radius), the pupils, the lids (`lid` from above, `low` from below, 0–1; `slant` tilts them, `odd` closes one
+ * more than the other) and the light in the chamber.
+ */
+const face = { lift: 0, tilt: 0, gx: 0, gy: .03, pupil: 1, lid: 0, low: 0, slant: 0, odd: 0, glow: .55 };
+export const poses = Object.fromEntries(Object.entries({
+  // Between his words he watches his own work.
+  rest: { right: [-52, 104], left: [-49, 106], gy: .26, glow: .4 },
+  // `reach` takes the hat out of the chamber, `show` holds it out.
+  reach: { right: [58, 111], left: [-49, 106], gy: .26 },
+  show: { right: [-75, 90], left: [-49, 106], tilt: 5, gx: .26, gy: .02, low: .24 },
+  // His moods.
+  neutral: { right: [-54, 84], left: [-68, 83] },
+  listen: { right: [-41, 111], left: [-32, 104], tilt: -7, gx: -.26, gy: .12, glow: .16 },
+  happy: { right: [-80, 66], left: [-86, 60], lift: -14, tilt: 4, gy: -.05, pupil: 1.18, low: .3, glow: .75 },
+  thinking: { right: [-60, 128], left: [-34, 104], tilt: -9, gx: .24, gy: -.3, pupil: .9, lid: .2, odd: .12, glow: .35 },
+  surprised: { right: [-92, 48], left: [-94, 46], lift: -30, tilt: -2, gx: -.1, gy: 0, pupil: .58, glow: .9 },
+  // His own claw gives him away: he looks at it and pulls both arms in.
+  caught: { right: [-26, 118], left: [-20, 118], lift: 12, tilt: 8, gx: .34, gy: .3, pupil: .72, lid: .24, slant: -14, glow: .15 },
+  proud: { right: [-40, 126], left: [-96, 36], lift: -22, tilt: -6, gx: -.06, gy: -.2, pupil: 1.05, lid: .28, low: .28, glow: .95 },
+  earnest: { right: [-42, 116], left: [-40, 114], lift: -4, tilt: 2, gx: -.05, gy: 0, pupil: 1.22, lid: .12, slant: 3, glow: .5 },
+}).map(([pose, values]) => [pose, { ...face, ...values }]));
+/** What he does with the hat is no mood. */
+export const acts = ['rest', 'reach', 'show'];
 
 /** The glasses of the hood: x, y, radius. */
 export const lenses = [[692, 225, 54], [848, 227, 38]];

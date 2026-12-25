@@ -11,6 +11,7 @@ const guidanceAt = (...parts) => 'tools/playtest-p1/guidance.json#' + pointer(pa
 const exampleAt = (...parts) => 'tools/playtest-p1/dialogues.json#' + pointer(parts);
 const arrivalAt = (...parts) => 'tools/playtest-p1/arrival.json#' + pointer(parts);
 const reactionAt = (...parts) => 'tools/playtest-p1/reactions.json#' + pointer(parts);
+const pipTalkAt = (...parts) => 'tools/playtest-p1/pipTalk.json#' + pointer(parts);
 const roomView = 'src/game/screens/Room.vue#';
 const toolCase = 'tools/playtest-p1/ToolCase.vue#';
 const help = 'tools/playtest-p1/PipAdvice.vue';
@@ -20,7 +21,7 @@ const params = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map(([, ke
 const keys = (read) => new Set(langs.flatMap(lang => Object.keys(read(lang) ?? {})));
 
 /** Walk effective content and playback bindings without simulating player actions. */
-export function createDialogueCatalogue({ definition, mission, roomIds, texts, uiTexts, interactions, inventory, guidance, examples, arrival, lowerDeck, decks, reactions, voiceWords }) {
+export function createDialogueCatalogue({ definition, mission, roomIds, texts, uiTexts, interactions, inventory, guidance, pipTalk, examples, arrival, lowerDeck, decks, reactions, voiceWords }) {
   const issues = [];
   const recordedIds = new Set();
   const lines = Object.create(null);
@@ -125,13 +126,21 @@ export function createDialogueCatalogue({ definition, mission, roomIds, texts, u
       pip(`adventure.guidance.${kebab(topic)}.${stage}`, lang => guidance[lang]?.[topic]?.[stage],
         lang => guidanceAt(lang, topic, stage), 'ask-pip', help, { topic, level }));
   }
-  for (const [topic, canonical] of Object.entries(guidance.aliases)) {
-    if (!refs.guidance[canonical]) {
-      issues.push(`${guidanceAt('aliases', topic)}: unresolved guidance topic ${canonical}`);
-      continue;
-    }
-    refs.guidance[topic] = refs.guidance[canonical].map((id, level) => bind(id, 'ask-pip', help, { topic, level }));
+  // The conversation in which Pip sums up and offers his tips (pipTalk.js). Stages of one problem share lines.
+  for (const [id, { speaker, text }] of Object.entries(pipTalk.lines)) {
+    add(id, speaker, text, localized(lang => pipTalkAt('lines', id, 'text', lang)));
   }
+  for (const [key, id] of Object.entries(pipTalk.shared)) bind(id, 'pip-talk', pipTalkAt('shared', key));
+  for (const [key, id] of Object.entries(pipTalk.recaps)) bind(id, 'pip-recap', pipTalkAt('recaps', key), { key });
+  pipTalk.stages.forEach(({ id: topic, tips, ...said }, index) => {
+    for (const [part, value] of Object.entries(said)) {
+      // How the player knows about a problem can change its words.
+      for (const [variant, id] of typeof value === 'string' ? [[null, value]] : Object.entries(value)) {
+        bind(id, 'pip-problem', pipTalkAt('stages', index, part, ...(variant ? [variant] : [])), { topic });
+      }
+    }
+    tips.forEach((id, level) => bind(id, 'ask-pip', pipTalkAt('stages', index, 'tips', level), { topic, level }));
+  });
   for (const [target, uiKey] of Object.entries({ item: 'game.hintTarget', spot: 'game.hintSpot' })) {
     refs.hint[target] = pip(`adventure.hint.${target}`, lang => uiTexts[lang][uiKey],
       lang => `src/i18n/${lang}.json#${pointer([uiKey])}`, 'search-hint-target', roomView + 'hintTargetText', { target });
@@ -260,15 +269,12 @@ export function createDialogueCatalogue({ definition, mission, roomIds, texts, u
   for (const [item, id] of Object.entries(lowerDeck.inspect)) {
     refs.inspect[item] = bind(id, 'inspect-case-item', toolCase + 'inspect', { item });
   }
-  for (const [topic, ids] of Object.entries(lowerDeck.hints)) {
-    refs.guidance[topic] = ids.map((id, level) => bind(id, 'ask-pip', help, { topic, level }));
-  }
-  refs.guidance.liftKey = [bind(lowerDeck.inspect[lowerDeck.lift.fixtures[1].needs], 'ask-pip', help, { topic: 'liftKey', level: 0 })];
-  refs.guidance.liftLocked = [bind(refs.guidance.ascend[0], 'ask-pip', help, { topic: 'liftLocked', level: 0 })];
-  const conversations = Object.fromEntries(Object.entries(lowerDeck.conversations).map(([id, { scene, speaker, opens, prompt, choices }]) => {
+  const conversations = Object.fromEntries(Object.entries(lowerDeck.conversations).map(([id, { scene, speaker, opens, prompt, prompts, choices }]) => {
     const line = (lineId, ...path) => ({ speaker: lines[lineId]?.speaker, lineId: bind(lineId, 'story-questions', deckAt('conversations', id, ...path), { room: scene, key: id }) });
     return [id, {
       scene, speaker, start: 'questions', ...(opens && { opens }),
+      // What is said instead of the prompt once a fact is true (`knownReplies`). The first one counts.
+      ...(prompts && { prompts: Object.fromEntries(Object.entries(prompts).map(([fact, lineId]) => [fact, line(lineId, 'prompts', fact)])) }),
       nodes: {
         questions: {
           // Without a prompt the replies appear at once.
@@ -333,11 +339,11 @@ export function createDialogueCatalogue({ definition, mission, roomIds, texts, u
     nodes: {
       questions: {
         line: questionLine(prompt, ['questions', 'prompt']),
-        choices: choices.map(({ id, label, response }, index) => {
+        choices: choices.map(({ id, label, response, when }, index) => {
           const labelLine = questionLine(label, ['questions', 'choices', index, 'label']);
           if (labelLine.speaker !== 'visitor') issues.push(`${arrivalAt('questions', 'choices', index)}: expected visitor reply`);
           return {
-            id, labelId: labelLine.lineId,
+            id, when, labelId: labelLine.lineId,
             response: questionLine(response, ['questions', 'choices', index, 'response']),
             next: id === 'start' ? null : 'questions',
             repeat: id === 'start',
@@ -348,5 +354,6 @@ export function createDialogueCatalogue({ definition, mission, roomIds, texts, u
   };
 
   if (issues.length) throw new Error(issues.join('\n'));
-  return freezeDialogue({ lines, refs, examples: compiledExamples, questions, conversations, handovers });
+  const { shared, recaps, stages: problems } = pipTalk;
+  return freezeDialogue({ lines, refs, examples: compiledExamples, questions, conversations, pipTalk: { shared, recaps, stages: problems }, handovers });
 }

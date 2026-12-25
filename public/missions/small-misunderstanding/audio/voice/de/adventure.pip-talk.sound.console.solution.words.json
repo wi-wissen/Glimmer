@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.43
+ },
+ {
+  "w": "dem",
+  "start": 0.43,
+  "end": 0.62
+ },
+ {
+  "w": "Hauptdeck",
+  "start": 0.62,
+  "end": 1.16
+ },
+ {
+  "w": "in",
+  "start": 1.16,
+  "end": 1.33
+ },
+ {
+  "w": "den",
+  "start": 1.33,
+  "end": 1.52
+ },
+ {
+  "w": "Kern",
+  "start": 1.52,
+  "end": 1.86
+ },
+ {
+  "w": "und",
+  "start": 1.86,
+  "end": 2.06
+ },
+ {
+  "w": "klick",
+  "start": 2.06,
+  "end": 2.31
+ },
+ {
+  "w": "auf",
+  "start": 2.31,
+  "end": 2.51
+ },
+ {
+  "w": "die",
+  "start": 2.51,
+  "end": 2.7
+ },
+ {
+  "w": "Konsole",
+  "start": 2.7,
+  "end": 3.13
+ },
+ {
+  "w": "unter",
+  "start": 3.13,
+  "end": 3.44
+ },
+ {
+  "w": "dem",
+  "start": 3.44,
+  "end": 3.64
+ },
+ {
+  "w": "Kristall.",
+  "start": 3.64,
+  "end": 4.03
+ }
+]

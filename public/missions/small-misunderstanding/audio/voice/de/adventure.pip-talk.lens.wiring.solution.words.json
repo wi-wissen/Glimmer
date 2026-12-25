@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.22
+ },
+ {
+  "w": "auf",
+  "start": 0.22,
+  "end": 0.4
+ },
+ {
+  "w": "dem",
+  "start": 0.4,
+  "end": 0.58
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.58,
+  "end": 1.0
+ },
+ {
+  "w": "in",
+  "start": 1.0,
+  "end": 1.16
+ },
+ {
+  "w": "die",
+  "start": 1.16,
+  "end": 1.34
+ },
+ {
+  "w": "Werkstatt,",
+  "start": 1.34,
+  "end": 1.73
+ },
+ {
+  "w": "klick",
+  "start": 1.86,
+  "end": 2.13
+ },
+ {
+  "w": "auf",
+  "start": 2.13,
+  "end": 2.33
+ },
+ {
+  "w": "die",
+  "start": 2.33,
+  "end": 2.53
+ },
+ {
+  "w": "eingesetzte",
+  "start": 2.53,
+  "end": 3.14
+ },
+ {
+  "w": "Linse",
+  "start": 3.14,
+  "end": 3.46
+ },
+ {
+  "w": "und",
+  "start": 3.46,
+  "end": 3.66
+ },
+ {
+  "w": "verbinde",
+  "start": 3.66,
+  "end": 4.13
+ },
+ {
+  "w": "die",
+  "start": 4.13,
+  "end": 4.33
+ },
+ {
+  "w": "Leitungen.",
+  "start": 4.33,
+  "end": 4.82
+ }
+]

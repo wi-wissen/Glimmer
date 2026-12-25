@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Der",
+  "start": 0.05,
+  "end": 0.27
+ },
+ {
+  "w": "Fall",
+  "start": 0.27,
+  "end": 0.51
+ },
+ {
+  "w": "ist",
+  "start": 0.51,
+  "end": 0.72
+ },
+ {
+  "w": "gelöst.",
+  "start": 0.72,
+  "end": 1.08
+ },
+ {
+  "w": "Die",
+  "start": 1.32,
+  "end": 1.51
+ },
+ {
+  "w": "Ziege",
+  "start": 1.51,
+  "end": 1.81
+ },
+ {
+  "w": "war",
+  "start": 1.81,
+  "end": 1.99
+ },
+ {
+  "w": "es",
+  "start": 1.99,
+  "end": 2.15
+ },
+ {
+  "w": "nicht.",
+  "start": 2.15,
+  "end": 2.39
+ },
+ {
+  "w": "Ich",
+  "start": 2.66,
+  "end": 2.86
+ },
+ {
+  "w": "behalte",
+  "start": 2.86,
+  "end": 3.3
+ },
+ {
+  "w": "sie",
+  "start": 3.3,
+  "end": 3.5
+ },
+ {
+  "w": "trotzdem",
+  "start": 3.5,
+  "end": 3.9
+ },
+ {
+  "w": "im",
+  "start": 3.9,
+  "end": 4.07
+ },
+ {
+  "w": "Auge.",
+  "start": 4.07,
+  "end": 4.35
+ }
+]

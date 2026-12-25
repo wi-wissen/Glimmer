@@ -1,10 +1,10 @@
 <template>
-  <dialog ref="dialog" class="pip-advice" :aria-label="ui.helpTitle" @close="shown = false">
-    <SpeechCard v-if="shown" class="advice" inline speaker="pip" :text="tips[level]"><template #symbol><PipPortrait /></template></SpeechCard>
+  <dialog ref="dialog" class="pip-advice" :aria-label="ui.helpTitle" @close="close">
+    <SpeechCard v-if="shown" class="advice" inline speaker="pip" :cues="panelCues" :active="panelActive"><template #symbol><PipPortrait /></template></SpeechCard>
     <footer>
       <small>{{ level + 1 }} / {{ tips.length }}</small>
       <button type="button" autofocus @click="$refs.dialog.close()">{{ ui.close }}</button>
-      <button v-if="level < tips.length - 1" type="button" class="more" @click="level++">
+      <button v-if="level < tips.length - 1" type="button" class="more" @click="more">
         {{ level === tips.length - 2 ? ui.solution : ui.nextHint }}
       </button>
     </footer>
@@ -14,21 +14,20 @@
 <script>
 import PipPortrait from './PipPortrait.vue';
 import SpeechCard from '../../src/game/ui/SpeechCard.vue';
+import { panelVoice } from './panelVoice.js';
 
 /** Pip's tips on one topic, one step more helpful each time. */
 export default {
   name: 'PipAdvice',
   components: { PipPortrait, SpeechCard },
+  mixins: [panelVoice],
   inject: ['playtest', 'game'],
   props: { topic: { type: String, required: true } },
   expose: ['open'],
   data() { return { level: 0, shown: false }; },
   computed: {
     ui() { return this.playtest.ui; },
-    tips() {
-      const ids = this.game.roomSession.dialogue.refs.guidance[this.topic] ?? [];
-      return ids.map(id => this.game.line(id).text);
-    },
+    tips() { return this.game.roomSession.dialogue.refs.guidance[this.topic] ?? []; },
   },
   watch: {
     topic() { this.level = 0; this.$refs.dialog?.close(); },
@@ -37,7 +36,16 @@ export default {
     open() {
       this.playtest.count('hints');
       this.shown = true;
+      this.voice(this.tips[this.level]);
       this.$refs.dialog.showModal();
+    },
+    more() {
+      this.level++;
+      this.voice(this.tips[this.level]);
+    },
+    close() {
+      this.shown = false;
+      this.hush();
     },
   },
 };

@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Na",
+  "start": 0.01,
+  "end": 0.25
+ },
+ {
+  "w": "gut.",
+  "start": 0.25,
+  "end": 0.53
+ },
+ {
+  "w": "Der",
+  "start": 0.82,
+  "end": 1.03
+ },
+ {
+  "w": "Messingring",
+  "start": 1.03,
+  "end": 1.59
+ },
+ {
+  "w": "von",
+  "start": 1.59,
+  "end": 1.79
+ },
+ {
+  "w": "meinem",
+  "start": 1.79,
+  "end": 2.14
+ },
+ {
+  "w": "Monokel",
+  "start": 2.14,
+  "end": 2.58
+ },
+ {
+  "w": "geht",
+  "start": 2.58,
+  "end": 2.81
+ },
+ {
+  "w": "ab.",
+  "start": 2.81,
+  "end": 2.98
+ },
+ {
+  "w": "Ich",
+  "start": 3.3,
+  "end": 3.53
+ },
+ {
+  "w": "leihe",
+  "start": 3.53,
+  "end": 3.9
+ },
+ {
+  "w": "ihn",
+  "start": 3.9,
+  "end": 4.13
+ },
+ {
+  "w": "dir.",
+  "start": 4.13,
+  "end": 4.35
+ },
+ {
+  "w": "Leihe!",
+  "start": 4.78,
+  "end": 5.27
+ }
+]

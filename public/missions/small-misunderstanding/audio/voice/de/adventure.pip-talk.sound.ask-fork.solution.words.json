@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.42
+ },
+ {
+  "w": "dem",
+  "start": 0.42,
+  "end": 0.61
+ },
+ {
+  "w": "Hauptdeck",
+  "start": 0.61,
+  "end": 1.03
+ },
+ {
+  "w": "ins",
+  "start": 1.03,
+  "end": 1.22
+ },
+ {
+  "w": "Kuriositätenkabinett,",
+  "start": 1.22,
+  "end": 2.28
+ },
+ {
+  "w": "sprich",
+  "start": 2.38,
+  "end": 2.66
+ },
+ {
+  "w": "mit",
+  "start": 2.66,
+  "end": 2.85
+ },
+ {
+  "w": "Register",
+  "start": 2.85,
+  "end": 3.28
+ },
+ {
+  "w": "und",
+  "start": 3.28,
+  "end": 3.47
+ },
+ {
+  "w": "frag",
+  "start": 3.47,
+  "end": 3.69
+ },
+ {
+  "w": "nach",
+  "start": 3.69,
+  "end": 3.9
+ },
+ {
+  "w": "der",
+  "start": 3.9,
+  "end": 4.09
+ },
+ {
+  "w": "Stimmgabel.",
+  "start": 4.09,
+  "end": 4.58
+ }
+]

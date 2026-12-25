@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Etwas,",
+  "start": 0.11,
+  "end": 0.5
+ },
+ {
+  "w": "das",
+  "start": 0.5,
+  "end": 0.75
+ },
+ {
+  "w": "Metall",
+  "start": 0.75,
+  "end": 1.17
+ },
+ {
+  "w": "anzieht,",
+  "start": 1.17,
+  "end": 1.63
+ },
+ {
+  "w": "wäre",
+  "start": 1.63,
+  "end": 1.98
+ },
+ {
+  "w": "gut.",
+  "start": 1.98,
+  "end": 2.22
+ },
+ {
+  "w": "Und",
+  "start": 2.49,
+  "end": 2.69
+ },
+ {
+  "w": "ich",
+  "start": 2.69,
+  "end": 2.88
+ },
+ {
+  "w": "glaube,",
+  "start": 2.88,
+  "end": 3.22
+ },
+ {
+  "w": "so",
+  "start": 3.22,
+  "end": 3.38
+ },
+ {
+  "w": "etwas",
+  "start": 3.38,
+  "end": 3.69
+ },
+ {
+  "w": "tragen",
+  "start": 3.69,
+  "end": 4.03
+ },
+ {
+  "w": "wir",
+  "start": 4.03,
+  "end": 4.22
+ },
+ {
+  "w": "schon",
+  "start": 4.22,
+  "end": 4.47
+ },
+ {
+  "w": "mit",
+  "start": 4.47,
+  "end": 4.66
+ },
+ {
+  "w": "uns",
+  "start": 4.66,
+  "end": 4.86
+ },
+ {
+  "w": "herum.",
+  "start": 4.86,
+  "end": 5.16
+ }
+]

@@ -58,6 +58,7 @@ words in italics. No two speakers share a colour or symbol.
 
 The adventure preview shows figures instead of the symbol. `tools/playtest-p1/figures/stage.js` says who has a figure in
 which scene, who joins as a guest, and where the camera goes; originals are in `assets-src/stillgrund/figures/`.
+`figures/moods.json` holds what they feel, sentence by sentence (format in `moods.js`); a line without an entry looks neutral.
 
 `assets-src/missions/<mission-id>/` holds `plan.json` (ids, picture descriptions and briefs, no names),
 `music.json`, `voices.json`, `voices.lock.json`, `cutouts.json` (corrections for `tools/images/cutout.py`), per-room state in `rooms/` and `raw/` (git-ignored).

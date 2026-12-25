@@ -1,0 +1,92 @@
+[
+ {
+  "w": "In",
+  "start": 0.02,
+  "end": 0.2
+ },
+ {
+  "w": "der",
+  "start": 0.2,
+  "end": 0.42
+ },
+ {
+  "w": "Ecke",
+  "start": 0.42,
+  "end": 0.72
+ },
+ {
+  "w": "auf",
+  "start": 0.72,
+  "end": 0.93
+ },
+ {
+  "w": "dem",
+  "start": 0.93,
+  "end": 1.14
+ },
+ {
+  "w": "Aussichtsdeck",
+  "start": 1.14,
+  "end": 1.78
+ },
+ {
+  "w": "funkelt",
+  "start": 1.78,
+  "end": 2.18
+ },
+ {
+  "w": "etwas,",
+  "start": 2.18,
+  "end": 2.51
+ },
+ {
+  "w": "aber",
+  "start": 2.69,
+  "end": 2.98
+ },
+ {
+  "w": "da",
+  "start": 2.98,
+  "end": 3.15
+ },
+ {
+  "w": "hinten",
+  "start": 3.15,
+  "end": 3.49
+ },
+ {
+  "w": "ist",
+  "start": 3.49,
+  "end": 3.69
+ },
+ {
+  "w": "es",
+  "start": 3.69,
+  "end": 3.86
+ },
+ {
+  "w": "dunkler",
+  "start": 3.86,
+  "end": 4.23
+ },
+ {
+  "w": "als",
+  "start": 4.23,
+  "end": 4.43
+ },
+ {
+  "w": "in",
+  "start": 4.43,
+  "end": 4.6
+ },
+ {
+  "w": "meiner",
+  "start": 4.6,
+  "end": 4.94
+ },
+ {
+  "w": "Ersatzteilkiste.",
+  "start": 4.94,
+  "end": 5.71
+ }
+]

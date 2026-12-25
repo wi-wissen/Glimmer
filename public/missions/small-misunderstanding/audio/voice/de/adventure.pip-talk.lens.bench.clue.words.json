@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Er",
+  "start": 0.1,
+  "end": 0.27
+ },
+ {
+  "w": "steht",
+  "start": 0.27,
+  "end": 0.53
+ },
+ {
+  "w": "in",
+  "start": 0.53,
+  "end": 0.69
+ },
+ {
+  "w": "der",
+  "start": 0.69,
+  "end": 0.89
+ },
+ {
+  "w": "Werkstatt,",
+  "start": 0.89,
+  "end": 1.31
+ },
+ {
+  "w": "aber",
+  "start": 1.31,
+  "end": 1.6
+ },
+ {
+  "w": "da",
+  "start": 1.6,
+  "end": 1.76
+ },
+ {
+  "w": "liegt",
+  "start": 1.76,
+  "end": 2.12
+ },
+ {
+  "w": "noch",
+  "start": 2.12,
+  "end": 2.34
+ },
+ {
+  "w": "alles",
+  "start": 2.34,
+  "end": 2.65
+ },
+ {
+  "w": "Mögliche",
+  "start": 2.65,
+  "end": 3.1
+ },
+ {
+  "w": "davor.",
+  "start": 3.1,
+  "end": 3.41
+ }
+]

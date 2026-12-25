@@ -99,6 +99,13 @@ export function dialogueStep(dialogue, state) {
   };
 }
 
+/** Every line of the dialogue with its speaker. */
+export function dialogueLines({ speaker, again, nodes }) {
+  const said = Object.values(nodes).flatMap(({ speaker: own, line, choices = [] }) =>
+    [line, ...choices.map(({ response }) => response)].filter(Boolean).map((entry) => ({ lineId: entry.lineId, speaker: entry.speaker ?? own ?? speaker })));
+  return again ? [{ lineId: again.lineId, speaker: again.speaker ?? speaker }, ...said] : said;
+}
+
 /**
  * The short greeting for a conversation addressed again: the step to show before the remaining replies,
  * or null on a first visit, without a greeting, or when lines are still due to follow on by themselves.

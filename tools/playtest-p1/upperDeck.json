@@ -1136,6 +1136,9 @@
     "arboretum.ranke-talk": {
       "scene": "arboretum",
       "speaker": "ranke",
+      "prompts": {
+        "watered": "stillgrund.garden.ranke-return"
+      },
       "choices": [
         {
           "id": "bloom",

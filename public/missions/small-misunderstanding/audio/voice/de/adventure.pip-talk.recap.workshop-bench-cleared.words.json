@@ -1,0 +1,67 @@
+[
+ {
+  "w": "In",
+  "start": 0.18,
+  "end": 0.35
+ },
+ {
+  "w": "der",
+  "start": 0.35,
+  "end": 0.53
+ },
+ {
+  "w": "Werkstatt",
+  "start": 0.53,
+  "end": 0.95
+ },
+ {
+  "w": "kann",
+  "start": 0.95,
+  "end": 1.16
+ },
+ {
+  "w": "man",
+  "start": 1.16,
+  "end": 1.35
+ },
+ {
+  "w": "wieder",
+  "start": 1.35,
+  "end": 1.68
+ },
+ {
+  "w": "laufen,",
+  "start": 1.68,
+  "end": 2.0
+ },
+ {
+  "w": "ohne",
+  "start": 2.1,
+  "end": 2.36
+ },
+ {
+  "w": "auf",
+  "start": 2.36,
+  "end": 2.54
+ },
+ {
+  "w": "einen",
+  "start": 2.54,
+  "end": 2.82
+ },
+ {
+  "w": "Hut",
+  "start": 2.82,
+  "end": 3.0
+ },
+ {
+  "w": "zu",
+  "start": 3.0,
+  "end": 3.16
+ },
+ {
+  "w": "treten.",
+  "start": 3.16,
+  "end": 3.46
+ }
+]

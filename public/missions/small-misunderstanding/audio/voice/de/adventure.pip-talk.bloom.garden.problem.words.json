@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Im",
+  "start": 0.2,
+  "end": 0.4
+ },
+ {
+  "w": "Arboretum",
+  "start": 0.4,
+  "end": 1.05
+ },
+ {
+  "w": "wartet",
+  "start": 1.05,
+  "end": 1.46
+ },
+ {
+  "w": "eine",
+  "start": 1.46,
+  "end": 1.79
+ },
+ {
+  "w": "durstige",
+  "start": 1.79,
+  "end": 2.34
+ },
+ {
+  "w": "Blüte",
+  "start": 2.34,
+  "end": 2.71
+ },
+ {
+  "w": "auf",
+  "start": 2.71,
+  "end": 2.94
+ },
+ {
+  "w": "uns.",
+  "start": 2.94,
+  "end": 3.17
+ }
+]

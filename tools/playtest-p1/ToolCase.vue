@@ -20,7 +20,7 @@
           <button type="button" autofocus @click="close">{{ selectedEntry ? ui.toScene : ui.close }}</button>
         </header>
 
-        <div>
+        <div ref="contents" class="case-contents" @scroll="lookBelow">
           <p v-if="!entries.length" class="case-empty">{{ ui.empty }}</p>
           <ul v-else class="case-items">
             <li v-for="entry in entries" :key="entry.id" class="case-card" :class="{ 'is-selected': selected === entry.id, 'is-new': entry.id === assembled }">
@@ -41,18 +41,14 @@
           </ul>
         </div>
 
+        <div class="case-more" :class="{ 'is-shown': more }" aria-hidden="true"><ChevronDown /></div>
+
         <div v-if="entries.length" class="case-pip" :class="{ 'case-success': combinationSucceeded }" role="status">
           <PipPortrait />
           <p><strong>{{ playtest.session.mission.helper.name[playtest.lang] }}</strong>
-            <template v-if="combinationSucceeded">
-              <span class="sr-only">{{ feedback }}</span>
-              <span aria-hidden="true">
-                <template v-for="(word, index) in successWords" :key="index">
-                  <span class="case-success-word" :style="{ animationDelay: index * 125 + 'ms' }">{{ word }}</span>{{ index < successWords.length - 1 ? ' ' : '' }}
-                </template>
-              </span>
-            </template>
-            <template v-else>{{ feedback }}</template>
+            <span :key="feedbackId" class="spoken-words">
+              <template v-for="(word, index) in words" :key="index"><span :class="{ on: index <= panelActive }">{{ word.text }}</span>{{ index < words.length - 1 ? ' ' : '' }}</template>
+            </span>
           </p>
         </div>
         <Teleport to="body" :disabled="opened">
@@ -65,12 +61,19 @@
 </template>
 
 <script>
+import { ChevronDown } from 'lucide-vue-next';
 import { useId } from 'vue';
+import { wordCues } from '../../src/engine/subtitles.js';
 import PipPortrait from './PipPortrait.vue';
+import { panelVoice } from './panelVoice.js';
+
+/** General hints which have been spoken since the page was opened. The case shows them each time, but Pip says them once. */
+const spokenHints = new Set();
 
 export default {
   name: 'ToolCase',
-  components: { PipPortrait },
+  components: { ChevronDown, PipPortrait },
+  mixins: [panelVoice],
   inject: ['playtest', 'game'],
   props: {
     ui: { type: Object, required: true },
@@ -86,6 +89,8 @@ export default {
       pointer: null,
       comment: null,
       combinationSucceeded: false,
+      /** More items lie below the visible part of the case. */
+      more: false,
       receiveAnimations: [],
     };
   },
@@ -97,8 +102,7 @@ export default {
     feedbackId() {
       return this.comment ?? (this.selectedEntry ? this.dialogue.case.combineHint : this.dialogue.case.inspectHint);
     },
-    feedback() { return this.game.line(this.feedbackId).text; },
-    successWords() { return this.feedback.trim().split(/\s+/); },
+    words() { return this.panelCues ?? wordCues(this.game.line(this.feedbackId).text, []); },
     openerLabel() {
       const label = `${this.ui.caseLabel} (${this.entries.length})`;
       return this.selectedEntry ? `${label} · ${this.selectedEntry.name}` : label;
@@ -107,18 +111,27 @@ export default {
   mounted() {
     window.addEventListener('pointermove', this.follow);
     window.addEventListener('keydown', this.cancelHeld);
+    this.sizes = new ResizeObserver(this.lookBelow);
+    this.sizes.observe(this.$refs.contents);
   },
   beforeUnmount() {
     window.removeEventListener('pointermove', this.follow);
     window.removeEventListener('keydown', this.cancelHeld);
+    this.sizes.disconnect();
     for (const animation of this.receiveAnimations) animation.cancel();
   },
   methods: {
+    lookBelow() {
+      const { contents } = this.$refs;
+      this.more = Boolean(contents) && contents.scrollHeight - contents.clientHeight - contents.scrollTop > 12;
+    },
     recordFeedback() {
       this.$nextTick(() => {
-        if (this.$refs.dialog?.open && this.entries.length) {
-          this.game.roomSession.onDialogue?.(this.game.line(this.feedbackId), {}, 'text');
-        }
+        if (!this.$refs.dialog?.open || !this.entries.length) return;
+        this.game.roomSession.onDialogue?.(this.game.line(this.feedbackId), {}, 'text');
+        if (!this.comment && spokenHints.has(this.feedbackId)) return this.hush();
+        if (!this.comment) spokenHints.add(this.feedbackId);
+        this.voice(this.feedbackId);
       });
     },
     clearComment() {
@@ -133,12 +146,14 @@ export default {
       this.recordFeedback();
     },
     close() {
+      this.hush();
       this.clearComment();
       this.opened = false;
       this.$refs.dialog.close();
       this.playtest.recordCue({ action: 'close-case', room: this.playtest.storyRoom });
     },
     returnFocus() {
+      this.hush();
       this.clearComment();
       this.opened = false;
       // The close event only arrives with the next frame. By then the focus may have moved on; leave it there.
@@ -188,6 +203,10 @@ export default {
       this.comment = this.combinationSucceeded ? this.dialogue.case.assemblyResult : this.playtest.mismatch(first, entry.id);
       this.release();
       this.recordFeedback();
+      this.$nextTick(() => {
+        this.$refs.contents?.querySelector('.is-new')?.scrollIntoView({ block: 'nearest' });
+        this.lookBelow();
+      });
     },
     take(entry, event) {
       this.clearComment();
@@ -336,12 +355,31 @@ export default {
   max-height: 88dvh;
   margin: auto;
   padding: clamp(.85rem, 3vw, 1.4rem);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid #ca9161;
   border-radius: .9rem;
   background: linear-gradient(150deg, #27474a, #101f27 78%);
   box-shadow: inset 0 0 0 4px #0e2429, 0 1rem 3rem #0009;
   color: #fff3da;
+}
+/* Only the items scroll. The way out and what Pip says stay in view. */
+.case-dialog[open] { display: flex; flex-direction: column; }
+.case-dialog[open] > * { flex: none; }
+.case-dialog[open] > .case-contents {
+  flex: 0 1 auto;
+  min-height: 0;
+  /* Room for the focus outline and the glow of a new item, which would be cut off at the edge. */
+  margin: 0 -.5rem;
+  padding: .3rem .5rem;
+  overflow-y: auto;
+}
+.case-more { position: relative; z-index: 1; height: 0; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.case-more.is-shown { opacity: 1; }
+.case-more::before {
+  content: ''; position: absolute; inset: auto -.5rem 0; height: 2.6rem; background: linear-gradient(transparent, #142930 85%);
+}
+.case-more svg {
+  position: absolute; left: 50%; bottom: .1rem; width: 1.7rem; height: 1.7rem; transform: translateX(-50%); color: #ffdc97;
 }
 .case-dialog::backdrop { background: #041316b8; }
 .case-header {
@@ -351,7 +389,7 @@ export default {
   align-items: center;
   gap: .55rem;
   padding-bottom: .65rem;
-  margin-bottom: .85rem;
+  margin-bottom: .55rem;
   border-bottom: 1px solid #658b86;
 }
 .case-header h2 {
@@ -425,7 +463,7 @@ export default {
   display: flex;
   align-items: center;
   gap: .85rem;
-  margin-top: .9rem;
+  margin-top: .6rem;
   padding: .65rem .85rem;
   min-height: 5rem;
   border-radius: .6rem;
@@ -437,10 +475,9 @@ export default {
 .case-success {
   box-shadow: inset 0 0 0 1px #be9355;
 }
-.case-success-word { color: #ffe0a2; }
+.case-success .spoken-words { color: #ffe0a2; }
 @media (prefers-reduced-motion: no-preference) {
   .case-success { animation: case-success-glow 900ms ease-out; }
-  .case-success-word { animation: case-success-emphasis 120ms ease-out both; }
   .case-card.is-new { animation: case-new-card 1.8s ease-out; }
   .case-card.is-new img { animation: case-new-item 1.8s ease-out; }
 }
@@ -454,9 +491,6 @@ export default {
   from { transform: scale(.3); opacity: 0; }
   25% { transform: scale(1.28); opacity: 1; filter: drop-shadow(0 0 .5rem #fff3af) drop-shadow(0 0 1.1rem #ffae46) brightness(1.25); }
   60% { transform: scale(1.12); filter: drop-shadow(0 0 .4rem #fff3af) drop-shadow(0 0 .8rem #ffae46) brightness(1.1); }
-}
-@keyframes case-success-emphasis {
-  from { color: #b0b9b4; }
 }
 .held-cursor {
   position: fixed;

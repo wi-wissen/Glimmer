@@ -8,7 +8,7 @@ import path from 'node:path';
 import { Mission, Room, Names, RoomText, StoryText, LANGS } from '../../src/content/schemas.js';
 import { NAMES, STORY, lineFile, mergeMissionText, textFiles } from '../../src/engine/missionText.js';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
-import { spokenLines } from '../../tools/playtest-p1/spokenLines.js';
+import { awaitsRecording, spokenLines } from '../../tools/playtest-p1/spokenLines.js';
 
 const ROOT = path.resolve('public/missions');
 const ITEM_FILES = ['mask.png', 'sprite.webp', 'patch.webp', 'icon.webp'];
@@ -63,9 +63,11 @@ describe.each(missionIds)('mission %s', (id) => {
   });
 
   it('has a recording of every spoken line of the adventure, in its current words', () => {
-    for (const { id: lineId, text } of spokenLines(loadFixture().fixture.dialogue.lines)) {
+    for (const line of spokenLines(loadFixture().fixture.dialogue.lines)) {
+      const { id: lineId, text } = line;
       for (const l of mission.voices) {
         const files = ['mp3', 'words.json'].map((ending) => `audio/voice/${l}/${lineId}.${ending}`);
+        if (awaitsRecording(line, l) && !files.some((f) => fs.existsSync(path.join(dir, f)))) continue;
         for (const f of files) {
           expect(fs.existsSync(path.join(dir, f)), f).toBe(true);
           referenced.add(f);

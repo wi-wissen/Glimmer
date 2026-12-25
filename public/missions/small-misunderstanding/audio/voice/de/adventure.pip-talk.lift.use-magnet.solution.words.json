@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Nimm",
+  "start": 0.02,
+  "end": 0.26
+ },
+ {
+  "w": "den",
+  "start": 0.26,
+  "end": 0.47
+ },
+ {
+  "w": "Magnetstein",
+  "start": 0.47,
+  "end": 1.05
+ },
+ {
+  "w": "aus",
+  "start": 1.05,
+  "end": 1.25
+ },
+ {
+  "w": "dem",
+  "start": 1.25,
+  "end": 1.46
+ },
+ {
+  "w": "Koffer",
+  "start": 1.46,
+  "end": 1.82
+ },
+ {
+  "w": "und",
+  "start": 1.82,
+  "end": 2.27
+ },
+ {
+  "w": "halt",
+  "start": 2.27,
+  "end": 2.51
+ },
+ {
+  "w": "ihn",
+  "start": 2.51,
+  "end": 2.72
+ },
+ {
+  "w": "im",
+  "start": 2.72,
+  "end": 2.9
+ },
+ {
+  "w": "Schiffsflur",
+  "start": 2.9,
+  "end": 3.41
+ },
+ {
+  "w": "am",
+  "start": 3.41,
+  "end": 3.59
+ },
+ {
+  "w": "Aufzug",
+  "start": 3.59,
+  "end": 3.95
+ },
+ {
+  "w": "an",
+  "start": 3.95,
+  "end": 4.13
+ },
+ {
+  "w": "das",
+  "start": 4.13,
+  "end": 4.33
+ },
+ {
+  "w": "Gitter.",
+  "start": 4.33,
+  "end": 4.69
+ }
+]

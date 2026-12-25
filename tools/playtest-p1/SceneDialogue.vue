@@ -1,12 +1,12 @@
 <template>
   <section v-show="!paused" ref="root" class="scene-dialogue" :aria-label="name" :data-phase="choosing ? 'choices' : 'speaking'"
-    :data-line="line.lineId" :data-guest="guest" :class="{ 'has-guest': guest, 'has-tail': tail !== null, choosing }" :style="{ '--tail': tail }"
+    :data-line="line.lineId" :data-guest="guest" :class="{ 'has-guest': guest, 'from-right': guest === 'pip' && crowded, 'has-tail': tail !== null, choosing }" :style="{ '--tail': tail }"
     @click.stop="skip" @pointerdown.stop="downs++">
     <div class="dialogue-frame">
-      <!-- The horn is rooted at the edge of the picture; Pip hovers beside the card. -->
-      <GuestFigure ref="horn" id="horn" :shown="guest === 'horn'" :class="guestState" />
+      <!-- Whoever takes part stays until the end. The horn is rooted at the edge of the picture; Pip hovers beside the card. -->
+      <GuestFigure ref="horn" id="horn" :shown="guests.includes('horn')" v-bind="stateOf('horn')" />
       <div class="speaker-row">
-        <GuestFigure ref="pip" id="pip" :shown="guest === 'pip'" :class="guestState" />
+        <GuestFigure ref="pip" id="pip" :shown="guests.includes('pip')" :right="crowded" v-bind="stateOf('pip')" />
         <SpeechCard v-if="line.lineId" ref="card" class="is-steady" :speaker="line.speaker" :cues="cues" :active="active" :data-voice="voiced || null" />
       </div>
       <!-- One box for the chosen reply and the next replies: it stays and only changes its height. -->
@@ -27,22 +27,27 @@
 
 <script>
 import {
-  chooseReply, closesAfterLine, continuesAfterLine, dialogueStep, finishLine, greetingStep, openChoices, savedDialogue, startDialogue,
+  chooseReply, closesAfterLine, continuesAfterLine, dialogueLines, dialogueStep, finishLine, greetingStep, openChoices, savedDialogue, startDialogue,
 } from '../../src/engine/dialogue.js';
-import { wordCues } from '../../src/engine/subtitles.js';
+import { readingTimeMs, sentenceNumbers, wordCues } from '../../src/engine/subtitles.js';
 import SpeechCard from '../../src/game/ui/SpeechCard.vue';
-import { speakLine } from '../../src/game/speech.js';
+import { revealWords, speakLine } from '../../src/game/speech.js';
 import { dialogueUi } from './dialogues.js';
 import GuestFigure from './figures/GuestFigure.vue';
+import { companyOf, moodsAt, moodsOf } from './figures/moods.js';
 
 /** How far apart, in CSS px, the two clicks of a double click can be and still mean the same spot. */
 const SAME_SPOT = 40;
+/** How long a line at least stays once a click has completed it. */
+const COMPLETED_MS = 1500;
 
 /**
- * In-scene conversation: the latest counterpart line in the shared speech card, which reveals word by
- * word like every other spoken line, and the remaining replies in a list directly below it. Once a line
- * has been spoken the next replies appear by themselves; the last reply always leaves.
- * A speaker without a figure in the scene joins at the left of the card; otherwise the card points at the figure.
+ * In-scene conversation: the latest counterpart line in the shared speech card, whose words light up as they
+ * are spoken, and the remaining replies in a list directly below it. A click completes a line that is still
+ * running and leads on from a complete one. Once a line has been spoken the next replies appear by themselves;
+ * the last reply always leaves.
+ * Everyone who takes part stays in the picture, listens and reacts (figures/moods.js). Whoever has no figure in the
+ * scene joins beside the card, the card points at the speaker.
  * Timing follows the words or the reading time, never audio events, so muted or missing audio works.
  */
 export default {
@@ -68,7 +73,7 @@ export default {
       // The reply just given; it stays on screen until the next replies are offered.
       chosen: null,
       // Pointer presses so far, and how many there had been when the replies appeared.
-      downs: 0, downsAtChoices: 0, pickClicked: false, paused: false, voiced: null, cues: [], active: Infinity, choosing: false };
+      downs: 0, downsAtChoices: 0, pickClicked: false, paused: false, voiced: null, quiet: false, cues: [], active: Infinity, choosing: false };
   },
   computed: {
     lang() { return this.playtest.lang; },
@@ -77,30 +82,49 @@ export default {
       if (this.lineId) return { line: { lineId: this.lineId, speaker: this.game.line(this.lineId).speaker } };
       return this.greeting ?? dialogueStep(this.dialogue, this.state);
     },
-    /** The line on screen: the one last spoken, which can outlast the step that produced it. */
     /** Without a first line the replies stand alone until someone answers. */
     silent() { return !this.lineId && !this.step.line; },
+    /** The line on screen: the one last spoken, which can outlast the step that produced it. */
     line() { return this.said ?? this.step.line ?? { speaker: this.dialogue.speaker }; },
     name() { return this.game.speakerName(this.line.speaker); },
     spoken() { return this.game.line(this.step.line.lineId); },
     guest() { return this.playtest.guestOf(this.line.speaker); },
-    /** The words are running: every line reveals or speaks word by word. */
-    talking() { return !this.choosing && !this.paused && (Boolean(this.voiced) || this.active < this.cues.length - 1); },
-    voice() { return { speaker: this.line.speaker, talking: this.talking, lineId: this.line.lineId }; },
-    guestState() { return { talking: this.talking, whisper: this.playtest.quietVoice }; },
+    /** Everyone beside the card, also while someone else speaks. */
+    guests() {
+      const speakers = this.dialogue ? companyOf(dialogueLines(this.dialogue).map(({ lineId: id, speaker }) => ({ id, speaker }))) : this.playtest.company;
+      return [...new Set([...speakers, this.line.speaker].map(speaker => this.playtest.guestOf(speaker)).filter(Boolean))];
+    },
+    /** The horn has the left side, so Pip moves to the right. */
+    crowded() { return this.guests.includes('horn'); },
+    /** Some words of the line are still to be spoken. */
+    running() { return !this.choosing && !this.paused && this.active < this.cues.length - 1; },
+    talking() { return this.running || (!this.choosing && !this.paused && Boolean(this.voiced)); },
+    script() { return moodsOf({ id: this.line.lineId, speaker: this.line.speaker }, this.lang); },
+    sentences() { return sentenceNumbers(this.cues.map(({ text }) => text)); },
+    moods() { return moodsAt(this.script, this.sentences, this.active); },
+    voice() {
+      const { talking, quiet, moods, line: { speaker, lineId } } = this;
+      return { speaker, talking, quiet, lineId, moods, side: this.guest === 'pip' && this.crowded ? 1 : -1 };
+    },
     /** What the box below the card shows. */
     panel() { return this.choosing ? 'choices' : this.chosen && 'reply'; },
     /** Remaining replies, then the way out. */
     offered() {
       const offered = openChoices(this.dialogue, this.state).filter(({ choice }) => !choice.hidden)
         .map(({ index, choice }) => ({ index, choice, text: this.game.line(choice.labelId).text }));
-      if (this.dialogue.farewellId) offered.push({ farewell: true, text: this.game.line(this.dialogue.farewellId).text });
+      const farewellId = this.dialogue.nodes[this.state.node].farewellId ?? this.dialogue.farewellId;
+      if (farewellId) offered.push({ farewell: true, text: this.game.line(farewellId).text });
       else if (this.dialogue.closeLabel) offered.push({ farewell: true, text: this.dialogue.closeLabel });
       return offered;
     },
   },
   watch: {
     panel: 'resizePanel',
+    /** The next line of the same scene. */
+    lineId() {
+      this.recordedStep = false;
+      this.begin();
+    },
     voice: { immediate: true, handler(voice) { this.playtest.voice = voice; } },
     paused(paused) {
       // A dialog on top stops the line; afterwards the line starts again from its beginning.
@@ -124,6 +148,11 @@ export default {
     this.playtest.voice = null;
   },
   methods: {
+    stateOf(guest) {
+      const speaking = this.guest === guest;
+      const mood = this.moods[guest === 'horn' ? 'ship' : guest] ?? (speaking ? 'neutral' : 'listen');
+      return { mood, class: { speaking, talking: speaking && this.talking, quiet: this.quiet, whisper: speaking && this.playtest.quietVoice } };
+    },
     begin() {
       if (this.silent) this.showChoices();
       else this.speak();
@@ -136,7 +165,9 @@ export default {
       this.said = this.step.line;
       const { id: lineId, text, voiced } = this.spoken;
       this.cues = wordCues(text, []);
-      this.active = Infinity;
+      this.active = this.paused ? Infinity : -1;
+      this.quiet = true;
+      this.startedAt = performance.now();
       if (this.paused) return;
       const token = this.token;
       const { game } = this;
@@ -147,7 +178,7 @@ export default {
       const speech = await speakLine({
         base: game.base, lang: this.lang, lineId, text, audio: game.audio, hasVoice: voiced,
         isCurrent: () => token === this.token && !this.paused && document.visibilityState !== 'hidden',
-        onTick: (index) => { if (token === this.token) this.active = index; },
+        onTick: this.lightUp.bind(this, token),
       });
       if (token !== this.token) { speech.stop(); return; }
       this.speech = speech;
@@ -160,15 +191,24 @@ export default {
       if (speech.voiced) {
         if (choicesNext) doneMs = Math.round(Math.max(0, ...speech.cues.map((cue) => cue.end)) * 1000);
       } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && speech.cues.length > 1) {
-        // The same reveal as an ordinary unrecorded line.
-        const stepMs = Math.min(190, speech.durationMs * .65 / speech.cues.length);
-        this.active = 0;
-        this.readTimer = setInterval(() => {
-          if (++this.active >= speech.cues.length - 1) clearInterval(this.readTimer);
-        }, stepMs);
-        if (choicesNext) doneMs = Math.ceil(stepMs * (speech.cues.length - 1));
+        this.reveal = revealWords(speech.cues.map(({ text: word }) => word), this.lightUp.bind(this, token));
+        doneMs = choicesNext ? this.reveal.doneMs : Math.max(doneMs, this.reveal.stayMs);
       } else if (choicesNext) doneMs = 0;
       this.lineTimer = setTimeout(() => { if (token === this.token) this.lineDone(true); }, doneMs);
+    },
+    /** Words up to `index` are spoken; `quiet` in a pause between them. */
+    lightUp(token, index, quiet = false) {
+      if (token !== this.token) return;
+      this.active = index;
+      this.quiet = quiet;
+    },
+    /** The player has read ahead: the whole line is lit and its recording ends. It leads on after the usual reading time. */
+    completeLine() {
+      this.silence();
+      this.active = Infinity;
+      const { token } = this;
+      const restMs = readingTimeMs(this.spoken.text) - (performance.now() - this.startedAt);
+      this.lineTimer = setTimeout(() => { if (token === this.token) this.lineDone(true); }, Math.max(COMPLETED_MS, restMs));
     },
     /** True when the replies come right after the current line. */
     leadsToChoices() {
@@ -177,12 +217,12 @@ export default {
       const { dialogue, state } = this;
       if (!continuesAfterLine(dialogue, state)) return true;
       const next = finishLine(dialogue, state);
-      return state.reply !== null && next.node === state.node && !continuesAfterLine(dialogue, next);
+      return state.reply !== null && (next.node === state.node || !dialogue.nodes[next.node].line) && !continuesAfterLine(dialogue, next);
     },
     /** Stop the line's timers; the recording too, unless its last word has simply been spoken. */
     silence(keepVoice = false) {
       this.token = (this.token ?? 0) + 1;
-      clearInterval(this.readTimer);
+      this.reveal?.stop();
       clearTimeout(this.lineTimer);
       if (keepVoice) this.lingering = this.speech;
       else {
@@ -214,8 +254,8 @@ export default {
         const before = this.state;
         this.setState(finishLine(this.dialogue, before), handover);
         // A reply that loops back to the same question keeps the response on screen and offers the
-        // remaining replies at once instead of repeating the question.
-        const looped = before.reply !== null && this.state.node === before.node && !continuesAfterLine(this.dialogue, this.state);
+        // remaining replies at once instead of repeating the question. So does one that leads to replies without a line.
+        const looped = before.reply !== null && (this.state.node === before.node || this.silent) && !continuesAfterLine(this.dialogue, this.state);
         if (looped) this.showChoices();
         else this.speak();
       } else this.showChoices(handover);
@@ -239,13 +279,17 @@ export default {
       this.clickedAt = { x: event.clientX, y: event.clientY };
       return event.detail > 1 && (!last || Math.hypot(event.clientX - last.x, event.clientY - last.y) <= SAME_SPOT);
     },
-    /** A click or tap on the conversation ends the line on screen; one line per click. */
+    /**
+     * A click or tap on the conversation: it completes a running line, and leads on from a complete one. Replies follow
+     * a complete line at once.
+     */
     skip(event) {
       // The second click of a double click on a reply leaves its answer alone.
       const afterPick = this.repeats(event) && this.pickClicked;
       this.pickClicked = false;
       if (this.paused || this.choosing || afterPick) return;
-      this.lineDone();
+      if (this.running && !this.leadsToChoices()) this.completeLine();
+      else this.lineDone();
     },
     setState(state, handover) {
       this.state = state;
@@ -313,7 +357,7 @@ export default {
         || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
         || event.target?.closest?.('input, textarea, select, [contenteditable], dialog')
         || document.querySelector('dialog[open]')) return;
-      // Enter skips the line on screen, like a click; it never activates a reply that appears afterwards.
+      // Enter works like a click on the conversation; it never activates a reply that appears afterwards.
       if (event.key === 'Enter' && !this.choosing && !event.target?.closest?.('button, a')) {
         event.preventDefault();
         this.skip();
@@ -348,6 +392,7 @@ export default {
 .speech-card :deep(.speech-bubble) { z-index: 2; }
 .speech-card :deep(.speech-bubble)::before { display: none; }
 .has-guest .speech-card :deep(.speech-bubble)::before { display: block; }
+.from-right .speech-card :deep(.speech-bubble)::before { left: auto; right: -.42em; transform: rotate(225deg); }
 .has-tail .speech-card :deep(.speech-bubble)::before {
   display: block; top: -.42em; transform: rotate(135deg);
   left: clamp(1.2em, var(--tail) * 100cqw - 50cqw + var(--card) / 2 - .4em, var(--card) - 2em);

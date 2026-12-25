@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Bei",
+  "start": 0.04,
+  "end": 0.23
+ },
+ {
+  "w": "Register",
+  "start": 0.23,
+  "end": 0.66
+ },
+ {
+  "w": "liegt",
+  "start": 0.66,
+  "end": 1.01
+ },
+ {
+  "w": "alles",
+  "start": 1.01,
+  "end": 1.3
+ },
+ {
+  "w": "wieder",
+  "start": 1.3,
+  "end": 1.62
+ },
+ {
+  "w": "am",
+  "start": 1.62,
+  "end": 1.78
+ },
+ {
+  "w": "Platz,",
+  "start": 1.78,
+  "end": 2.02
+ },
+ {
+  "w": "und",
+  "start": 2.02,
+  "end": 2.2
+ },
+ {
+  "w": "ein",
+  "start": 2.2,
+  "end": 2.39
+ },
+ {
+  "w": "paar",
+  "start": 2.39,
+  "end": 2.6
+ },
+ {
+  "w": "Fundstücke",
+  "start": 2.6,
+  "end": 3.08
+ },
+ {
+  "w": "durften",
+  "start": 3.08,
+  "end": 3.43
+ },
+ {
+  "w": "wir",
+  "start": 3.43,
+  "end": 3.62
+ },
+ {
+  "w": "behalten.",
+  "start": 3.62,
+  "end": 4.04
+ }
+]

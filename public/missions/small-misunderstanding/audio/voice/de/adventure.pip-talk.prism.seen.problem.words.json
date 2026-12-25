@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Auf",
+  "start": 0.29,
+  "end": 0.49
+ },
+ {
+  "w": "dem",
+  "start": 0.49,
+  "end": 0.68
+ },
+ {
+  "w": "Aussichtsdeck",
+  "start": 0.68,
+  "end": 1.39
+ },
+ {
+  "w": "funkelt",
+  "start": 1.39,
+  "end": 1.75
+ },
+ {
+  "w": "etwas,",
+  "start": 1.75,
+  "end": 2.05
+ },
+ {
+  "w": "und",
+  "start": 2.27,
+  "end": 2.44
+ },
+ {
+  "w": "wir",
+  "start": 2.44,
+  "end": 2.6
+ },
+ {
+  "w": "wissen",
+  "start": 2.6,
+  "end": 2.87
+ },
+ {
+  "w": "immer",
+  "start": 2.87,
+  "end": 3.13
+ },
+ {
+  "w": "noch",
+  "start": 3.13,
+  "end": 3.31
+ },
+ {
+  "w": "nicht,",
+  "start": 3.31,
+  "end": 3.52
+ },
+ {
+  "w": "was",
+  "start": 3.52,
+  "end": 3.68
+ },
+ {
+  "w": "es",
+  "start": 3.68,
+  "end": 3.81
+ },
+ {
+  "w": "ist.",
+  "start": 3.81,
+  "end": 3.97
+ }
+]

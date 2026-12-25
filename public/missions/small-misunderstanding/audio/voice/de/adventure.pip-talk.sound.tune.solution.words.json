@@ -1,0 +1,92 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.42
+ },
+ {
+  "w": "dem",
+  "start": 0.42,
+  "end": 0.61
+ },
+ {
+  "w": "Hauptdeck",
+  "start": 0.61,
+  "end": 1.03
+ },
+ {
+  "w": "in",
+  "start": 1.03,
+  "end": 1.19
+ },
+ {
+  "w": "den",
+  "start": 1.19,
+  "end": 1.38
+ },
+ {
+  "w": "Kern,",
+  "start": 1.38,
+  "end": 1.6
+ },
+ {
+  "w": "öffne",
+  "start": 1.87,
+  "end": 2.2
+ },
+ {
+  "w": "die",
+  "start": 2.2,
+  "end": 2.41
+ },
+ {
+  "w": "Konsole",
+  "start": 2.41,
+  "end": 2.86
+ },
+ {
+  "w": "und",
+  "start": 2.86,
+  "end": 3.07
+ },
+ {
+  "w": "verschieb",
+  "start": 3.07,
+  "end": 3.52
+ },
+ {
+  "w": "die",
+  "start": 3.52,
+  "end": 3.73
+ },
+ {
+  "w": "Regler,",
+  "start": 3.73,
+  "end": 4.08
+ },
+ {
+  "w": "bis",
+  "start": 4.32,
+  "end": 4.54
+ },
+ {
+  "w": "beide",
+  "start": 4.54,
+  "end": 4.88
+ },
+ {
+  "w": "Wellen",
+  "start": 4.88,
+  "end": 5.26
+ },
+ {
+  "w": "übereinanderliegen.",
+  "start": 5.26,
+  "end": 6.32
+ }
+]

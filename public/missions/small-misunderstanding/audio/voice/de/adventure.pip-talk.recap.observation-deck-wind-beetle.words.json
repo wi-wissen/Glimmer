@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Der",
+  "start": 0.05,
+  "end": 0.27
+ },
+ {
+  "w": "Käfer",
+  "start": 0.27,
+  "end": 0.6
+ },
+ {
+  "w": "tickt,",
+  "start": 0.6,
+  "end": 0.87
+ },
+ {
+  "w": "und",
+  "start": 0.87,
+  "end": 1.08
+ },
+ {
+  "w": "das",
+  "start": 1.08,
+  "end": 1.29
+ },
+ {
+  "w": "Schiff",
+  "start": 1.29,
+  "end": 1.6
+ },
+ {
+  "w": "hat",
+  "start": 1.6,
+  "end": 1.81
+ },
+ {
+  "w": "seinen",
+  "start": 1.81,
+  "end": 2.17
+ },
+ {
+  "w": "Takt.",
+  "start": 2.17,
+  "end": 2.41
+ },
+ {
+  "w": "Ich",
+  "start": 2.66,
+  "end": 2.9
+ },
+ {
+  "w": "zähle",
+  "start": 2.9,
+  "end": 3.27
+ },
+ {
+  "w": "heimlich",
+  "start": 3.27,
+  "end": 3.74
+ },
+ {
+  "w": "mit.",
+  "start": 3.74,
+  "end": 3.97
+ }
+]

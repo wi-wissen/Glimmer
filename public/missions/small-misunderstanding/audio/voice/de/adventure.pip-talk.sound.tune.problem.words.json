@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Die",
+  "start": 0.04,
+  "end": 0.25
+ },
+ {
+  "w": "Konsole",
+  "start": 0.25,
+  "end": 0.7
+ },
+ {
+  "w": "hat",
+  "start": 0.7,
+  "end": 0.9
+ },
+ {
+  "w": "jetzt",
+  "start": 0.9,
+  "end": 1.17
+ },
+ {
+  "w": "ihren",
+  "start": 1.17,
+  "end": 1.49
+ },
+ {
+  "w": "Ton.",
+  "start": 1.49,
+  "end": 1.69
+ },
+ {
+  "w": "Das",
+  "start": 1.98,
+  "end": 2.16
+ },
+ {
+  "w": "Schiff",
+  "start": 2.16,
+  "end": 2.41
+ },
+ {
+  "w": "trifft",
+  "start": 2.41,
+  "end": 2.67
+ },
+ {
+  "w": "ihn",
+  "start": 2.67,
+  "end": 2.84
+ },
+ {
+  "w": "nur",
+  "start": 2.84,
+  "end": 3.02
+ },
+ {
+  "w": "noch",
+  "start": 3.02,
+  "end": 3.22
+ },
+ {
+  "w": "nicht.",
+  "start": 3.22,
+  "end": 3.44
+ }
+]

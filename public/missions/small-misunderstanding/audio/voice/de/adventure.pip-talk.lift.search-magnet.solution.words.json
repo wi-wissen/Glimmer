@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.25
+ },
+ {
+  "w": "ins",
+  "start": 0.25,
+  "end": 0.47
+ },
+ {
+  "w": "Kuriositätenkabinett",
+  "start": 0.47,
+  "end": 1.67
+ },
+ {
+  "w": "und",
+  "start": 1.67,
+  "end": 2.12
+ },
+ {
+  "w": "finde",
+  "start": 2.12,
+  "end": 2.47
+ },
+ {
+  "w": "alles",
+  "start": 2.47,
+  "end": 2.81
+ },
+ {
+  "w": "auf",
+  "start": 2.81,
+  "end": 3.03
+ },
+ {
+  "w": "Registers",
+  "start": 3.03,
+  "end": 3.56
+ },
+ {
+  "w": "Liste.",
+  "start": 3.56,
+  "end": 3.9
+ },
+ {
+  "w": "Dann",
+  "start": 4.2,
+  "end": 4.44
+ },
+ {
+  "w": "leihen",
+  "start": 4.44,
+  "end": 4.79
+ },
+ {
+  "w": "wir",
+  "start": 4.79,
+  "end": 4.99
+ },
+ {
+  "w": "uns",
+  "start": 4.99,
+  "end": 5.19
+ },
+ {
+  "w": "den",
+  "start": 5.19,
+  "end": 5.39
+ },
+ {
+  "w": "Magnetstein",
+  "start": 5.39,
+  "end": 5.95
+ },
+ {
+  "w": "aus.",
+  "start": 5.95,
+  "end": 6.15
+ }
+]

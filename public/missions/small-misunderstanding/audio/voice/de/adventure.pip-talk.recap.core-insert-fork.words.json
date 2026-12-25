@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Die",
+  "start": 0.1,
+  "end": 0.31
+ },
+ {
+  "w": "Stimmgabel",
+  "start": 0.31,
+  "end": 0.83
+ },
+ {
+  "w": "steckt",
+  "start": 0.83,
+  "end": 1.12
+ },
+ {
+  "w": "in",
+  "start": 1.12,
+  "end": 1.38
+ },
+ {
+  "w": "der",
+  "start": 1.38,
+  "end": 1.58
+ },
+ {
+  "w": "Konsole,",
+  "start": 1.58,
+  "end": 2.01
+ },
+ {
+  "w": "und",
+  "start": 2.21,
+  "end": 2.4
+ },
+ {
+  "w": "zwar",
+  "start": 2.4,
+  "end": 2.61
+ },
+ {
+  "w": "gleich",
+  "start": 2.61,
+  "end": 2.88
+ },
+ {
+  "w": "richtig",
+  "start": 2.88,
+  "end": 3.22
+ },
+ {
+  "w": "herum.",
+  "start": 3.22,
+  "end": 3.51
+ },
+ {
+  "w": "Das",
+  "start": 3.81,
+  "end": 4.0
+ },
+ {
+  "w": "schafft",
+  "start": 4.0,
+  "end": 4.29
+ },
+ {
+  "w": "nicht",
+  "start": 4.29,
+  "end": 4.52
+ },
+ {
+  "w": "jeder.",
+  "start": 4.52,
+  "end": 4.81
+ }
+]

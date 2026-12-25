@@ -82,8 +82,9 @@ export default {
 .glimmer-speaker { margin-bottom: .2em; font-size: 1.12em; font-weight: 700; line-height: 1.2; color: var(--speech-ink); }
 .glimmer-subs { text-wrap: pretty; }
 .glimmer-subs.quiet { font-style: italic; }
-.glimmer-subs span { opacity: .32; transition: opacity .12s; }
-.glimmer-subs span.on { opacity: 1; }
+/* `spoken-words` lights up the same way outside a card, e.g. in the tool case. */
+:is(.glimmer-subs, .spoken-words) span { opacity: .32; transition: opacity .12s; }
+:is(.glimmer-subs, .spoken-words) span.on { opacity: 1; }
 .speech-card.is-inline { max-width: none; font-size: 1rem; gap: .7em; }
 .is-inline .speech-bubble { flex: 1; padding: .5em .9em .6em; box-shadow: none; }
 .is-inline .speaker-symbol { width: 2.8em; height: 2.8em; box-shadow: none; }

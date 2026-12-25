@@ -1,0 +1,37 @@
+[
+ {
+  "w": "Warum",
+  "start": 0.17,
+  "end": 0.51
+ },
+ {
+  "w": "erwähnt",
+  "start": 0.51,
+  "end": 0.91
+ },
+ {
+  "w": "das",
+  "start": 0.91,
+  "end": 1.13
+ },
+ {
+  "w": "Schiff",
+  "start": 1.13,
+  "end": 1.55
+ },
+ {
+  "w": "ausgerechnet",
+  "start": 1.55,
+  "end": 2.24
+ },
+ {
+  "w": "den",
+  "start": 2.24,
+  "end": 2.45
+ },
+ {
+  "w": "Schreibtisch?",
+  "start": 2.45,
+  "end": 3.1
+ }
+]

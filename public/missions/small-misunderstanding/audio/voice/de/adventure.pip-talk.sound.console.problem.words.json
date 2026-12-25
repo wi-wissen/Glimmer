@@ -1,0 +1,97 @@
+[
+ {
+  "w": "Unter",
+  "start": 0.24,
+  "end": 0.58
+ },
+ {
+  "w": "der",
+  "start": 0.58,
+  "end": 0.79
+ },
+ {
+  "w": "Klappe",
+  "start": 0.79,
+  "end": 1.16
+ },
+ {
+  "w": "im",
+  "start": 1.16,
+  "end": 1.34
+ },
+ {
+  "w": "Kern",
+  "start": 1.34,
+  "end": 1.58
+ },
+ {
+  "w": "steckt",
+  "start": 1.58,
+  "end": 1.89
+ },
+ {
+  "w": "etwas,",
+  "start": 1.89,
+  "end": 2.23
+ },
+ {
+  "w": "und",
+  "start": 2.23,
+  "end": 2.44
+ },
+ {
+  "w": "keiner",
+  "start": 2.44,
+  "end": 2.81
+ },
+ {
+  "w": "schaut",
+  "start": 2.81,
+  "end": 3.11
+ },
+ {
+  "w": "es",
+  "start": 3.11,
+  "end": 3.29
+ },
+ {
+  "w": "sich",
+  "start": 3.29,
+  "end": 3.53
+ },
+ {
+  "w": "an.",
+  "start": 3.53,
+  "end": 3.71
+ },
+ {
+  "w": "Das",
+  "start": 4.14,
+  "end": 4.37
+ },
+ {
+  "w": "hält",
+  "start": 4.37,
+  "end": 4.63
+ },
+ {
+  "w": "mein",
+  "start": 4.63,
+  "end": 4.9
+ },
+ {
+  "w": "Scanner",
+  "start": 4.9,
+  "end": 5.33
+ },
+ {
+  "w": "kaum",
+  "start": 5.33,
+  "end": 5.59
+ },
+ {
+  "w": "aus.",
+  "start": 5.59,
+  "end": 5.81
+ }
+]

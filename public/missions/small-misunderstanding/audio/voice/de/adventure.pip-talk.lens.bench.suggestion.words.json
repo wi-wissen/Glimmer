@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Der",
+  "start": 0.04,
+  "end": 0.25
+ },
+ {
+  "w": "Sender",
+  "start": 0.25,
+  "end": 0.62
+ },
+ {
+  "w": "wartet",
+  "start": 0.62,
+  "end": 0.98
+ },
+ {
+  "w": "auf",
+  "start": 0.98,
+  "end": 1.19
+ },
+ {
+  "w": "sein",
+  "start": 1.19,
+  "end": 1.43
+ },
+ {
+  "w": "letztes",
+  "start": 1.43,
+  "end": 1.82
+ },
+ {
+  "w": "Teil.",
+  "start": 1.82,
+  "end": 2.06
+ },
+ {
+  "w": "Und",
+  "start": 2.31,
+  "end": 2.54
+ },
+ {
+  "w": "auf",
+  "start": 2.54,
+  "end": 2.77
+ },
+ {
+  "w": "jemanden,",
+  "start": 2.77,
+  "end": 3.3
+ },
+ {
+  "w": "der",
+  "start": 3.3,
+  "end": 3.53
+ },
+ {
+  "w": "es",
+  "start": 3.53,
+  "end": 3.73
+ },
+ {
+  "w": "einbaut.",
+  "start": 3.73,
+  "end": 4.15
+ }
+]

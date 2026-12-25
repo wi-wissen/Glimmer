@@ -12,6 +12,7 @@ release is a separate owner decision.
 | [horn.png](horn.png) | 1024×1536 | magenta | The ship: guest beside the card, and over the small horn in the lower corridor |
 | [flick.png](flick.png) | 1536×1024 | magenta | Flick, the fabricator on the bench in the Workshop (2026-12-23) |
 | [flick-bases.png](flick-bases.png) | 1536×1024 | magenta | The treadle frame and the wheel below Flick; the two other bases are not used |
+| [eyelids.png](eyelids.png) | 1536×1024 | magenta | An upper and a lower eyelid each for Register, Pip and Flick (2026-12-25) |
 
 Same tool and sign-in as the [lower corridor](../lower-corridor.md). The four calls moved the 5-hour window from 16% to 20%
 and the weekly window from 73% to 74%. No API key, no credits.
@@ -23,6 +24,13 @@ Flick followed on 2026-12-23. The owner approved three pictures for three styles
 base. All four calls succeeded at the first attempt and moved the 5-hour window from 9% to 14%; the weekly window stayed
 at 81%. The owner chose the second style ("the grand couturier") and the sewing-machine base, in brass instead of iron.
 Attached to each call: a flat sketch of all parts, and a detail of the Workshop scene (for the base: `flick.png`).
+
+The eyelids followed on 2026-12-25 ([#123](https://github.com/mcguenther/Glimmer/issues/123)). The owner approved six
+calls; four were used. The first failed because the attached pictures had relative paths: Codex needs absolute ones. The
+second painted the lids curved the wrong way, although the text named the direction, so the next ones got a flat sketch
+of the six outlines. Of the two usable drafts, seen in place on the figures, the owner chose the calmer one. The calls
+moved the 5-hour window from 1% to 6% and the weekly window from 87% to 88%. Attached: the sketch, `register.png`,
+`pip.png` and `flick.png`.
 
 ## Cutting
 
@@ -67,9 +75,28 @@ for part in treadle wheel; do
 done
 ```
 
+The eyelids lie side by side, too. Flick's get the same muted colours as the rest of him. `EyeLids.vue` holds the
+printed sizes and stretches each lid over its eye:
+
+```bash
+python tools/images/codex_cutout.py assets-src/stillgrund/figures/eyelids.png magenta <out> lids \
+  "register-upper:60,5 740,5 740,341 60,341" "register-lower:790,60 1470,60 1470,290 790,290" \
+  "pip-upper:60,345 740,345 740,722 60,722" "pip-lower:790,400 1470,400 1470,660 790,660" \
+  "flick-upper:60,727 740,727 740,1015 60,1015" "flick-lower:790,740 1470,740 1470,1000 790,1000"
+for lid in upper lower; do
+  for figure in register pip; do
+    node tools/images/tone.mjs <out>/lids-$figure-$lid.webp tools/playtest-p1/figures/$figure-lid-$lid.webp --trim
+  done
+  node tools/images/tone.mjs <out>/lids-flick-$lid.webp tools/playtest-p1/figures/flick-lid-$lid.webp --saturation .952 --brightness .976 --trim
+done
+```
+
 ## Everything else is code
 
 - Joints, eyes, mouth lights and motion: `SceneFigure.vue`. Places in the rooms and the camera: `stage.js`.
+- The lids slide over the eyes in `EyeLids.vue`, which also draws their soft shadow. How far they close is part of each
+  mood (`poses.js`, `flick.js`). An upper lid that hangs low or tilts steeply towards the card looks grim. Keep it above the pupil
+  and let the lower lid smile instead: the figures should look funny rather than stern (owner, 2026-12-25).
 - Schwelle is the painted Core door. Only her eyes and her handle are drawn in code.
 - The horn in the lower corridor covers the painted one. Its foot fades into the painting just above the armrest, because
   the painted foot already stands behind the armrest with the right shadow.
@@ -234,4 +261,31 @@ Every object is complete, stands alone and does not touch any other object. Mage
 Background: only flat #FF00FF, no gradient, no floor, no shadow on the background, no glow, no texture. No pink, magenta or purple anywhere on the objects, and no magenta reflections on the metal. Clean, crisp outer edges.
 
 Avoid: photorealism, 3D render look, black ink outlines, flat vector shapes, faces, eyes, drawers, doors, flaps, keyholes, paper, scrolls, hats, frames, borders.
+```
+
+### Eyelids
+
+The second usable draft asked for more gold, wear and thicker rims and is not in the repository.
+
+```text
+Hand-painted digital illustration typical of premium hidden-object adventure games, soft painterly brushwork, warm cinematic lighting, high detail. No text anywhere. Landscape format 3:2 (1536x1024).
+
+Paint six separate mechanical eyelids for three machines, as parts for a cut-out puppet, on a perfectly flat, uniform, pure magenta background (#FF00FF).
+
+Image 1 is a flat sketch of the six parts. Keep the outline, the size, the position and the direction of every curve exactly as in image 1. Replace the flat vector look completely with rich painting.
+Images 2, 3 and 4 show the three machines. Use them only for material, colour, brushwork, warm light from above and level of wear. Do not paint the machines themselves.
+
+Left column: three upper eyelids. The top is straight, the sides are vertical, and the lower edge BULGES DOWNWARD: it is lowest in the middle and higher at both ends, like the belly of a bowl. It is never an arch.
+Right column: the three matching lower eyelids. The bottom is straight, and the upper edge BULGES UPWARD: it is highest in the middle and lower at both ends, like a low hill.
+Only these curved edges carry a thin, darker, rolled metal rim. The straight edges have no rim, no border and no worn frame: the painted metal simply runs on to the edge and ends there.
+
+Row 1: aged golden-brown brass with fine brushed strokes, exactly like the domed hood above the single eye in image 2, with a brass rim.
+Row 2: dark navy-blue enamelled metal like the shell in image 3, just as dark and muted, with very few fine scratches, and a dull steel rim.
+Row 3: muted honey-yellow enamel like the dome in image 4, with a few very fine hairline cracks and one or two tiny worn spots at the rim, and a brass rim.
+
+Each part is a smooth, slightly convex shell of sheet metal seen straight from the front. Soft, broad, calm painted shading: a little darker towards the top and the sides, a wide soft sheen above the rim. No small bright hot spot.
+
+Background: only flat #FF00FF, no gradient, no shadow, no glow, no texture, no magenta reflections on the metal. Clean, crisp outer edges. Nothing touches.
+
+Avoid: eyes, lashes, faces, screws, rivets, ornaments, lettering, other objects, photorealism, 3D render look, black ink outlines, flat vector shapes, frames, borders.
 ```

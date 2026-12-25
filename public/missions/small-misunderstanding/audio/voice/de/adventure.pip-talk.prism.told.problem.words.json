@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Dem",
+  "start": 0.04,
+  "end": 0.26
+ },
+ {
+  "w": "Sender",
+  "start": 0.26,
+  "end": 0.64
+ },
+ {
+  "w": "fehlt",
+  "start": 0.64,
+  "end": 0.92
+ },
+ {
+  "w": "die",
+  "start": 0.92,
+  "end": 1.13
+ },
+ {
+  "w": "Linse,",
+  "start": 1.13,
+  "end": 1.47
+ },
+ {
+  "w": "und",
+  "start": 1.59,
+  "end": 1.81
+ },
+ {
+  "w": "der",
+  "start": 1.81,
+  "end": 2.03
+ },
+ {
+  "w": "Linse",
+  "start": 2.03,
+  "end": 2.37
+ },
+ {
+  "w": "fehlt",
+  "start": 2.37,
+  "end": 2.65
+ },
+ {
+  "w": "das",
+  "start": 2.65,
+  "end": 2.87
+ },
+ {
+  "w": "Prisma.",
+  "start": 2.87,
+  "end": 3.24
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Die",
+  "start": 0.04,
+  "end": 0.24
+ },
+ {
+  "w": "Fassung",
+  "start": 0.24,
+  "end": 0.61
+ },
+ {
+  "w": "am",
+  "start": 0.61,
+  "end": 0.78
+ },
+ {
+  "w": "Sender",
+  "start": 0.78,
+  "end": 1.12
+ },
+ {
+  "w": "ist",
+  "start": 1.12,
+  "end": 1.32
+ },
+ {
+  "w": "ein",
+  "start": 1.32,
+  "end": 1.52
+ },
+ {
+  "w": "Messingring",
+  "start": 1.52,
+  "end": 2.06
+ },
+ {
+  "w": "mit",
+  "start": 2.06,
+  "end": 2.26
+ },
+ {
+  "w": "drei",
+  "start": 2.26,
+  "end": 2.49
+ },
+ {
+  "w": "Klammern.",
+  "start": 2.49,
+  "end": 2.88
+ },
+ {
+  "w": "Die",
+  "start": 3.26,
+  "end": 3.47
+ },
+ {
+  "w": "Größe",
+  "start": 3.47,
+  "end": 3.78
+ },
+ {
+  "w": "kommt",
+  "start": 3.78,
+  "end": 4.04
+ },
+ {
+  "w": "mir",
+  "start": 4.04,
+  "end": 4.25
+ },
+ {
+  "w": "bekannt",
+  "start": 4.25,
+  "end": 4.62
+ },
+ {
+  "w": "vor.",
+  "start": 4.62,
+  "end": 4.82
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Im",
+  "start": 0.18,
+  "end": 0.37
+ },
+ {
+  "w": "Kabinett",
+  "start": 0.37,
+  "end": 0.86
+ },
+ {
+  "w": "hat",
+  "start": 0.86,
+  "end": 1.07
+ },
+ {
+  "w": "es",
+  "start": 1.07,
+  "end": 1.25
+ },
+ {
+  "w": "gescheppert,",
+  "start": 1.25,
+  "end": 1.83
+ },
+ {
+  "w": "und",
+  "start": 1.96,
+  "end": 2.16
+ },
+ {
+  "w": "ich",
+  "start": 2.16,
+  "end": 2.35
+ },
+ {
+  "w": "war",
+  "start": 2.35,
+  "end": 2.54
+ },
+ {
+  "w": "es",
+  "start": 2.54,
+  "end": 2.7
+ },
+ {
+  "w": "ausnahmsweise",
+  "start": 2.7,
+  "end": 3.35
+ },
+ {
+  "w": "nicht.",
+  "start": 3.35,
+  "end": 3.59
+ }
+]

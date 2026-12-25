@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Ranke",
+  "start": 0.04,
+  "end": 0.36
+ },
+ {
+  "w": "möchte",
+  "start": 0.36,
+  "end": 0.7
+ },
+ {
+  "w": "erst",
+  "start": 0.7,
+  "end": 0.92
+ },
+ {
+  "w": "aufgeräumt",
+  "start": 0.92,
+  "end": 1.43
+ },
+ {
+  "w": "haben,",
+  "start": 1.43,
+  "end": 1.74
+ },
+ {
+  "w": "damit",
+  "start": 1.74,
+  "end": 2.06
+ },
+ {
+  "w": "niemand",
+  "start": 2.06,
+  "end": 2.42
+ },
+ {
+  "w": "mit",
+  "start": 2.42,
+  "end": 2.62
+ },
+ {
+  "w": "der",
+  "start": 2.62,
+  "end": 2.82
+ },
+ {
+  "w": "vollen",
+  "start": 2.82,
+  "end": 3.16
+ },
+ {
+  "w": "Kanne",
+  "start": 3.16,
+  "end": 3.47
+ },
+ {
+  "w": "stolpert.",
+  "start": 3.47,
+  "end": 3.86
+ }
+]

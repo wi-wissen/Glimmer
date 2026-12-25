@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Die",
+  "start": 0.04,
+  "end": 0.24
+ },
+ {
+  "w": "Stimmgabel",
+  "start": 0.24,
+  "end": 0.76
+ },
+ {
+  "w": "gehört",
+  "start": 0.76,
+  "end": 1.1
+ },
+ {
+  "w": "in",
+  "start": 1.1,
+  "end": 1.27
+ },
+ {
+  "w": "die",
+  "start": 1.27,
+  "end": 1.47
+ },
+ {
+  "w": "kleine",
+  "start": 1.47,
+  "end": 1.81
+ },
+ {
+  "w": "Halterung",
+  "start": 1.81,
+  "end": 2.3
+ },
+ {
+  "w": "an",
+  "start": 2.3,
+  "end": 2.47
+ },
+ {
+  "w": "der",
+  "start": 2.47,
+  "end": 2.67
+ },
+ {
+  "w": "Konsole.",
+  "start": 2.67,
+  "end": 3.09
+ }
+]

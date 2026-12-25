@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Der",
+  "start": 0.05,
+  "end": 0.28
+ },
+ {
+  "w": "Sender",
+  "start": 0.28,
+  "end": 0.67
+ },
+ {
+  "w": "ist",
+  "start": 0.67,
+  "end": 0.98
+ },
+ {
+  "w": "bereit.",
+  "start": 0.98,
+  "end": 1.37
+ },
+ {
+  "w": "Nur",
+  "start": 1.61,
+  "end": 1.84
+ },
+ {
+  "w": "das",
+  "start": 1.84,
+  "end": 2.06
+ },
+ {
+  "w": "Schiff",
+  "start": 2.06,
+  "end": 2.38
+ },
+ {
+  "w": "ist",
+  "start": 2.38,
+  "end": 2.6
+ },
+ {
+  "w": "auf",
+  "start": 2.6,
+  "end": 2.82
+ },
+ {
+  "w": "einmal",
+  "start": 2.82,
+  "end": 3.21
+ },
+ {
+  "w": "auffällig",
+  "start": 3.21,
+  "end": 3.76
+ },
+ {
+  "w": "still.",
+  "start": 3.76,
+  "end": 4.04
+ }
+]

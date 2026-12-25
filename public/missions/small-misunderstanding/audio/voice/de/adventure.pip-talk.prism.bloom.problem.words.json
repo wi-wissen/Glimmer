@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Wir",
+  "start": 0.03,
+  "end": 0.24
+ },
+ {
+  "w": "tragen",
+  "start": 0.24,
+  "end": 0.6
+ },
+ {
+  "w": "eine",
+  "start": 0.6,
+  "end": 0.89
+ },
+ {
+  "w": "leuchtende",
+  "start": 0.89,
+  "end": 1.43
+ },
+ {
+  "w": "Blume",
+  "start": 1.43,
+  "end": 1.76
+ },
+ {
+  "w": "mit",
+  "start": 1.76,
+  "end": 1.96
+ },
+ {
+  "w": "uns",
+  "start": 1.96,
+  "end": 2.17
+ },
+ {
+  "w": "herum",
+  "start": 2.17,
+  "end": 2.64
+ },
+ {
+  "w": "und",
+  "start": 2.64,
+  "end": 2.85
+ },
+ {
+  "w": "haben",
+  "start": 2.85,
+  "end": 3.17
+ },
+ {
+  "w": "keinen",
+  "start": 3.17,
+  "end": 3.53
+ },
+ {
+  "w": "Plan.",
+  "start": 3.53,
+  "end": 3.76
+ }
+]

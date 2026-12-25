@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Der",
+  "start": 0.05,
+  "end": 0.27
+ },
+ {
+  "w": "Schlüssel",
+  "start": 0.27,
+  "end": 0.75
+ },
+ {
+  "w": "ist",
+  "start": 0.75,
+  "end": 0.96
+ },
+ {
+  "w": "aus",
+  "start": 0.96,
+  "end": 1.18
+ },
+ {
+  "w": "dem",
+  "start": 1.18,
+  "end": 1.4
+ },
+ {
+  "w": "Gitter",
+  "start": 1.4,
+  "end": 1.78
+ },
+ {
+  "w": "heraus.",
+  "start": 1.78,
+  "end": 2.15
+ },
+ {
+  "w": "Ich",
+  "start": 2.34,
+  "end": 2.52
+ },
+ {
+  "w": "hatte",
+  "start": 2.52,
+  "end": 2.79
+ },
+ {
+  "w": "die",
+  "start": 2.79,
+  "end": 2.96
+ },
+ {
+  "w": "Lage",
+  "start": 2.96,
+  "end": 3.21
+ },
+ {
+  "w": "natürlich",
+  "start": 3.21,
+  "end": 3.63
+ },
+ {
+  "w": "die",
+  "start": 3.63,
+  "end": 3.8
+ },
+ {
+  "w": "ganze",
+  "start": 3.8,
+  "end": 4.07
+ },
+ {
+  "w": "Zeit",
+  "start": 4.07,
+  "end": 4.27
+ },
+ {
+  "w": "im",
+  "start": 4.27,
+  "end": 4.41
+ },
+ {
+  "w": "Blick.",
+  "start": 4.41,
+  "end": 4.63
+ }
+]

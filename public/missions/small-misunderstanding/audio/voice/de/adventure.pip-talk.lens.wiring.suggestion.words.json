@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Die",
+  "start": 0.05,
+  "end": 0.25
+ },
+ {
+  "w": "Leitungen",
+  "start": 0.25,
+  "end": 0.74
+ },
+ {
+  "w": "sind",
+  "start": 0.74,
+  "end": 0.97
+ },
+ {
+  "w": "verdreht.",
+  "start": 0.97,
+  "end": 1.37
+ },
+ {
+  "w": "Gestern",
+  "start": 1.59,
+  "end": 1.93
+ },
+ {
+  "w": "waren",
+  "start": 1.93,
+  "end": 2.21
+ },
+ {
+  "w": "sie",
+  "start": 2.21,
+  "end": 2.39
+ },
+ {
+  "w": "noch",
+  "start": 2.39,
+  "end": 2.59
+ },
+ {
+  "w": "gerade,",
+  "start": 2.59,
+  "end": 2.95
+ },
+ {
+  "w": "sagt",
+  "start": 3.21,
+  "end": 3.47
+ },
+ {
+  "w": "Flick.",
+  "start": 3.47,
+  "end": 3.75
+ },
+ {
+  "w": "Verdächtig.",
+  "start": 4.08,
+  "end": 4.67
+ }
+]

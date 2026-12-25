@@ -4,3 +4,6 @@
  */
 export const spokenLines = (lines) => Object.values(lines).filter(({ speaker, parameters, triggers }) =>
   speaker !== 'visitor' && !parameters.length && !triggers.some(({ event }) => event === 'speaker-example'));
+
+/** Pip's help conversation is recorded in German only for now (owner decision 2026-12-25). In English it stays text. */
+export const awaitsRecording = ({ id }, language) => language === 'en' && id.startsWith('adventure.pip-talk.');

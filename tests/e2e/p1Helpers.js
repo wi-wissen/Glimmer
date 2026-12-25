@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { MISSION } from './helpers.js';
-import { finishStory, skipArrival } from './arrivalRoute.js';
+import { endLine, finishStory, skipArrival } from './arrivalRoute.js';
 import { finishSearchRewards, fixture, maskSource } from './playthroughRoute.js';
 
 /** Shared by the p1-*.spec.js files (the local playtest). */
@@ -15,6 +15,37 @@ export const cabinet = readRoom('cabinet');
 export const coreTargets = ['prototype-wing', 'folded-map', 'origami-star', 'toy-rocket',
   'polishing-cloth', 'beach-pebble', 'childs-drawing', 'old-name-plate'];
 export const consoleBox = core.interactions.find((spot) => spot.id === 'song-console').bbox;
+/** Ask Pip for a hint and skip to his question. Returns the lines he said on the way, the question last. */
+export async function askPip(page, input = 'click') {
+  await page.locator('.pip-companion')[input]();
+  const scene = page.locator('.scene-dialogue');
+  const said = [];
+  await expect(async () => {
+    const line = await scene.getAttribute('data-line', { timeout: 500 });
+    if (said.at(-1) !== line) said.push(line);
+    if (await scene.getAttribute('data-phase', { timeout: 500 }) !== 'choices') await scene.locator('.speech-card')[input]({ timeout: 500 });
+    await expect(page.locator('.choices button').first()).toBeVisible({ timeout: 100 });
+  }).toPass({ intervals: [50] });
+  const last = await scene.getAttribute('data-line');
+  return said.at(-1) === last ? said : [...said, last];
+}
+/** The replies on offer, without their numbers. */
+export const offered = page => page.locator('.choices button > span:last-child').allTextContents();
+/** Choose a reply and skip to the end of its answer. */
+export async function answer(page, labelId, lineId, lang = 'en', input = 'click') {
+  const scene = page.locator('.scene-dialogue');
+  // Two quick presses on the same spot count as a double click, and the second is ignored on purpose.
+  await expect(async () => {
+    if (await scene.getAttribute('data-line') !== lineId) await page.locator('.choices button').filter({ hasText: spoken(labelId, lang) })[input]({ timeout: 500 });
+    await expect(scene).toHaveAttribute('data-line', lineId, { timeout: 300 });
+  }).toPass({ intervals: [600] });
+  await expect(async () => {
+    if (!await page.locator('.choices button').count()) await page.locator('.scene-dialogue .speech-card')[input]({ timeout: 500 });
+    await expect(page.locator('.choices button').first()).toBeVisible({ timeout: 100 });
+  }).toPass({ intervals: [50] });
+  await expect(page.locator('.scene-dialogue .glimmer-subs')).toContainText(spoken(lineId, lang));
+}
+
 /** The catalogue text of a line. */
 export const spoken = (id, lang = 'en') => fixture.dialogue.lines[id].text[lang];
 export const { story } = fixture.dialogue.refs;
@@ -170,12 +201,12 @@ export async function learnAboutFork(page, label = 'The Core', lang = 'en') {
 /** Ask Register for the fork that was filed before anyone knew what it is for. */
 export async function askForFork(page, input = 'click') {
   await page.locator('.talk-place')[input]();
-  await page.locator('.choices button').first()[input]();
+  await page.locator('.choices button').filter({ hasText: /tuning fork|Stimmgabel/i })[input]();
   const found = page.locator('.scene-dialogue[data-line="stillgrund.cabinet.register-fork-found"] .speech-bubble');
   await expect(found).toBeVisible();
   // A tap close to the chosen reply right after it counts as a double tap and leaves the answer alone.
   await page.waitForTimeout(600);
-  await found[input]();
+  await endLine(found, input);
   await finishStory(page, 'cabinet.lend-fork', input);
 }
 

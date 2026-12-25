@@ -5,6 +5,8 @@ import { dialogues, overlay, replies, speech, bubble, expectSpeaker, doorway, ta
 test.use({ baseURL: 'http://localhost:4401', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 
 const { unnoticed, host, open } = dialogues.door.nodes;
+/** Recordings run in real time. Without them the words follow the page clock. */
+const withoutVoices = page => page.route('**/audio/voice/**', route => route.abort());
 
 test('held digits, key repeats and double clicks on replies take one action each', async ({ page }) => {
   await page.clock.install();
@@ -54,7 +56,7 @@ test('held digits, key repeats and double clicks on replies take one action each
   await expect(speech(page)).not.toHaveText(host.choices[0].response.en);
 });
 
-test('a click, tap or Enter skips one line at a time and never chooses a reply', async ({ page }) => {
+test('a click, tap or Enter ends one line at a time and never chooses a reply', async ({ page }) => {
   await page.clock.install();
   const core = dialogues.core.nodes;
   await goto(page, '/?encounter=core&lang=en');
@@ -63,18 +65,24 @@ test('a click, tap or Enter skips one line at a time and never chooses a reply',
   await tick(page);
   await page.locator('.talk-place').click();
   await expect(speech(page)).toHaveText('It is warming up. Like everything in here.');
-  // One click: the next line, not the one after it.
+  // While the recording runs the first click completes the line and the second leads to the next one, not the one after it.
   await tick(page);
+  await bubble(page).click();
+  await expect(page.locator('.scene-dialogue .glimmer-subs span:not(.on)')).toHaveCount(0);
+  await expectSpeaker(page, 'ship');
   await bubble(page).click();
   await expectSpeaker(page, 'small-voice');
   await expect(replies(page)).toHaveCount(0);
-  // Enter skips like a click; Space does nothing.
+  // Enter works like a click; Space does nothing.
   await page.keyboard.press(' ');
+  await expectSpeaker(page, 'small-voice');
+  await tick(page);
+  await page.keyboard.press('Enter');
   await expectSpeaker(page, 'small-voice');
   await page.keyboard.press('Enter');
   await expectSpeaker(page, 'pip');
   await expect(replies(page)).toHaveCount(0);
-  // Skipping the last line before the replies shows them at once.
+  // Completing the last line before the replies shows them at once.
   await tick(page);
   await overlay(page).click({ position: { x: 20, y: 20 } });
   await expect(replies(page)).toHaveCount(3);
@@ -86,11 +94,13 @@ test('a click, tap or Enter skips one line at a time and never chooses a reply',
   await overlay(page).click({ position: { x: 20, y: 20 } });
   await expect(replies(page)).toHaveCount(3);
 
-  // A double click right where the first reply will appear: at most two skips, no reply chosen.
+  // A double click right where the first reply will appear: it ends one line and chooses no reply.
   // Real time from here, so the second click is newer than the replies the first one revealed.
   await page.clock.resume();
   await page.getByRole('button', { name: dialogueUi.en.replay }).click();
   await expect(speech(page)).toHaveText('It is warming up. Like everything in here.');
+  await page.mouse.dblclick(target.x + target.width / 2, target.y + target.height / 2);
+  await expectSpeaker(page, 'small-voice');
   await page.mouse.dblclick(target.x + target.width / 2, target.y + target.height / 2);
   await expectSpeaker(page, 'pip');
   await expect(replies(page)).toHaveCount(0);
@@ -101,8 +111,10 @@ test('a click, tap or Enter skips one line at a time and never chooses a reply',
   // A held Enter skips the line and does not go on to choose the reply that then has focus.
   await page.getByRole('button', { name: dialogueUi.en.replay }).click();
   await expect(speech(page)).toHaveText('It is warming up. Like everything in here.');
-  await page.mouse.dblclick(target.x + target.width / 2, target.y + target.height / 2);
-  await expectSpeaker(page, 'pip');
+  for (const speaker of ['small-voice', 'pip']) {
+    await page.mouse.dblclick(target.x + target.width / 2, target.y + target.height / 2);
+    await expectSpeaker(page, speaker);
+  }
   await page.keyboard.down('Enter');
   await expect(replies(page)).toHaveCount(3);
   await page.keyboard.down('Enter');
@@ -120,6 +132,39 @@ test('a click, tap or Enter skips one line at a time and never chooses a reply',
   // One click ends the answer; the closing line is shown, with its replies once it is complete.
   await expect(speech(page)).toHaveText(core.end.line.en);
   await expectReplies(page, [], 'en', dialogues.core.farewell.en);
+});
+
+test.describe('while the words are still running', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('the whole line is there from the start; the first click completes it, the second leads on', async ({ page }) => {
+    await withoutVoices(page);
+    await page.clock.install();
+    await goto(page, '/?encounter=core&lang=en');
+    await page.evaluate(() => localStorage.clear());
+    await reload(page);
+    await tick(page);
+    await page.locator('.talk-place').click();
+    const words = page.locator('.scene-dialogue .glimmer-subs span');
+    const unlit = page.locator('.scene-dialogue .glimmer-subs span:not(.on)');
+    await page.clock.runFor(400);
+    await expect(speech(page)).toHaveText('It is warming up. Like everything in here.');
+    await expect(unlit).not.toHaveCount(0);
+    await expect(words.last()).toHaveCSS('opacity', '0.32');
+    await bubble(page).click();
+    await expect(unlit).toHaveCount(0);
+    await expectSpeaker(page, 'ship');
+    // The completed line stays for a while and leads on by itself.
+    await page.clock.runFor(1000);
+    await expectSpeaker(page, 'ship');
+    await bubble(page).click();
+    await expectSpeaker(page, 'small-voice');
+    await page.keyboard.press('Enter');
+    await expect(unlit).toHaveCount(0);
+    await expectSpeaker(page, 'small-voice');
+    await page.clock.runFor(8000);
+    await expectSpeaker(page, 'pip');
+  });
 });
 
 test.describe('landscape touch', () => {

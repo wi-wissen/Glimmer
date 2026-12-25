@@ -1,0 +1,112 @@
+[
+ {
+  "w": "Wir",
+  "start": 0.03,
+  "end": 0.21
+ },
+ {
+  "w": "brauchen",
+  "start": 0.21,
+  "end": 0.57
+ },
+ {
+  "w": "etwas,",
+  "start": 0.57,
+  "end": 0.85
+ },
+ {
+  "w": "mit",
+  "start": 0.85,
+  "end": 1.03
+ },
+ {
+  "w": "dem",
+  "start": 1.03,
+  "end": 1.2
+ },
+ {
+  "w": "wir",
+  "start": 1.2,
+  "end": 1.38
+ },
+ {
+  "w": "den",
+  "start": 1.38,
+  "end": 1.56
+ },
+ {
+  "w": "Schlüssel",
+  "start": 1.56,
+  "end": 1.94
+ },
+ {
+  "w": "durch",
+  "start": 1.94,
+  "end": 2.17
+ },
+ {
+  "w": "das",
+  "start": 2.17,
+  "end": 2.35
+ },
+ {
+  "w": "Gitter",
+  "start": 2.35,
+  "end": 2.65
+ },
+ {
+  "w": "ziehen",
+  "start": 2.65,
+  "end": 2.96
+ },
+ {
+  "w": "können.",
+  "start": 2.96,
+  "end": 3.26
+ },
+ {
+  "w": "Meine",
+  "start": 3.43,
+  "end": 3.79
+ },
+ {
+  "w": "Greifzange",
+  "start": 3.79,
+  "end": 4.38
+ },
+ {
+  "w": "ist",
+  "start": 4.38,
+  "end": 4.6
+ },
+ {
+  "w": "zu",
+  "start": 4.6,
+  "end": 4.8
+ },
+ {
+  "w": "kurz.",
+  "start": 4.8,
+  "end": 5.05
+ },
+ {
+  "w": "Sag",
+  "start": 5.24,
+  "end": 5.45
+ },
+ {
+  "w": "es",
+  "start": 5.45,
+  "end": 5.62
+ },
+ {
+  "w": "nicht",
+  "start": 5.62,
+  "end": 5.88
+ },
+ {
+  "w": "weiter.",
+  "start": 5.88,
+  "end": 6.22
+ }
+]

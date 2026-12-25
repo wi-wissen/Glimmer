@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseWords, wordCues, activeWord, readingTimeMs, spokenMs, lineDurationMs, READING } from '../../src/engine/subtitles.js';
+import { parseWords, wordCues, activeWord, readingTimeMs, spokenMs, lineDurationMs, READING, sentenceNumbers, revealTimes, PACE } from '../../src/engine/subtitles.js';
 
 const words = [
   { w: 'Fast', start: 0.3, end: 0.4 },
@@ -38,5 +38,15 @@ describe('subtitles', () => {
     expect(spokenMs(words)).toBe(1600);
     expect(lineDurationMs('whatever', words, 500)).toBe(2100);
     expect(lineDurationMs('short text', [])).toBe(readingTimeMs('short text'));
+  });
+  it('numbers the sentences of a line, also behind quotation marks', () => {
+    expect(sentenceNumbers('Hier steht: „Sehr geehrter Planet“. Das war … ach so.'.split(' '))).toEqual([0, 0, 1, 1, 1, 2, 2, 2, 3, 3]);
+    expect(sentenceNumbers([])).toEqual([]);
+  });
+  it('gives longer words more time and pauses between sentences, longest before a short one', () => {
+    const times = revealTimes('Ich hatte zu tun, ja. Siebzehn Hüte. Die sind heute alle für dich.'.split(' '));
+    const gap = (i) => times[i + 1].start - times[i].end;
+    expect(times[0]).toEqual({ start: 0, end: PACE.wordMs + 3 * PACE.letterMs });
+    expect([gap(0), gap(3), gap(4), gap(6)]).toEqual([0, PACE.commaMs, PACE.punchMs, PACE.stopMs]);
   });
 });

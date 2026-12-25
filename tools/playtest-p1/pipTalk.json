@@ -1,0 +1,1470 @@
+{
+  "lines": {
+    "adventure.pip-talk.again": {
+      "speaker": "pip",
+      "text": {
+        "en": "Here I am again. You missed me, didn’t you?",
+        "de": "Da bin ich wieder. Du hast mich vermisst, oder?"
+      }
+    },
+    "adventure.pip-talk.which": {
+      "speaker": "pip",
+      "text": {
+        "en": "What can I help you with?",
+        "de": "Wobei soll ich dir helfen?"
+      }
+    },
+    "adventure.pip-talk.which-more": {
+      "speaker": "pip",
+      "text": {
+        "en": "And that wasn’t everything. What can I help you with?",
+        "de": "Und das war noch nicht alles. Wobei soll ich dir helfen?"
+      }
+    },
+    "adventure.pip-talk.offer": {
+      "speaker": "pip",
+      "text": {
+        "en": "Would you like a hint?",
+        "de": "Möchtest du einen Tipp?"
+      }
+    },
+    "adventure.pip-talk.accept": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Yes, please.",
+        "de": "Ja, gern."
+      }
+    },
+    "adventure.pip-talk.decline": {
+      "speaker": "visitor",
+      "text": {
+        "en": "No, I’ll work it out myself.",
+        "de": "Nein, das finde ich selbst heraus."
+      }
+    },
+    "adventure.pip-talk.leave": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Never mind, I’ll look around a bit more.",
+        "de": "Schon gut, ich schaue mich noch um."
+      }
+    },
+    "adventure.pip-talk.more": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Do you have another hint?",
+        "de": "Hast du noch einen Tipp?"
+      }
+    },
+    "adventure.pip-talk.solution": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Just tell me what to do.",
+        "de": "Sag mir einfach, was ich tun soll."
+      }
+    },
+    "adventure.pip-talk.thanks": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Thanks, that’s enough for me.",
+        "de": "Danke, das reicht mir."
+      }
+    },
+    "adventure.pip-talk.recap.registered": {
+      "speaker": "pip",
+      "text": {
+        "en": "You’re registered, and my scanner works again. So the most important part is done.",
+        "de": "Du bist angemeldet, und mein Scanner läuft wieder. Das Wichtigste ist also erledigt."
+      }
+    },
+    "adventure.pip-talk.recap.core-console-cleared": {
+      "speaker": "pip",
+      "text": {
+        "en": "The sound console in the Core is clear. You did the clearing, I did the supervising.",
+        "de": "Die Klangkonsole im Kern ist frei. Du hast geräumt, ich habe beaufsichtigt."
+      }
+    },
+    "adventure.pip-talk.recap.cabinet-catalogue-complete": {
+      "speaker": "pip",
+      "text": {
+        "en": "Register’s list is complete, and Register even lent us something. My charm is working.",
+        "de": "Registers Liste ist vollständig, und Register hat uns sogar etwas geliehen. Mein Charme wirkt."
+      }
+    },
+    "adventure.pip-talk.recap.cabinet-lend-fork": {
+      "speaker": "pip",
+      "text": {
+        "en": "Register has parted with something else. Voluntarily! And I didn’t even have to beg.",
+        "de": "Register hat noch etwas herausgerückt. Freiwillig! Und ich musste nicht einmal betteln."
+      }
+    },
+    "adventure.pip-talk.recap.lift-retrieve-key": {
+      "speaker": "pip",
+      "text": {
+        "en": "The key is out from behind the grille. I had everything under control the whole time, of course.",
+        "de": "Der Schlüssel ist aus dem Gitter heraus. Ich hatte die Lage natürlich die ganze Zeit im Blick."
+      }
+    },
+    "adventure.pip-talk.recap.lift-unlock-lift": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lift is running again. I prefer to fly myself, but I’m happy for you.",
+        "de": "Der Aufzug fährt wieder. Ich fliege zwar lieber selbst, aber für dich freut es mich."
+      }
+    },
+    "adventure.pip-talk.recap.core-insert-fork": {
+      "speaker": "pip",
+      "text": {
+        "en": "The tuning fork is in the console, and the right way round at the first try. Not everyone manages that.",
+        "de": "Die Stimmgabel steckt in der Konsole, und zwar gleich richtig herum. Das schafft nicht jeder."
+      }
+    },
+    "adventure.pip-talk.recap.core-sound-ready": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship sounds really good. I measured it twice, the second time just for fun.",
+        "de": "Das Schiff klingt richtig gut. Ich habe zweimal nachgemessen, das zweite Mal nur zum Vergnügen."
+      }
+    },
+    "adventure.pip-talk.recap.cabinet-monocle-return": {
+      "speaker": "pip",
+      "text": {
+        "en": "Everything at Register’s is back in its place, and we got to keep a few of the finds.",
+        "de": "Bei Register liegt alles wieder am Platz, und ein paar Fundstücke durften wir behalten."
+      }
+    },
+    "adventure.pip-talk.recap.workshop-bench-cleared": {
+      "speaker": "pip",
+      "text": {
+        "en": "You can walk around the workshop again without stepping on a hat.",
+        "de": "In der Werkstatt kann man wieder laufen, ohne auf einen Hut zu treten."
+      }
+    },
+    "adventure.pip-talk.recap.arboretum-search-complete": {
+      "speaker": "pip",
+      "text": {
+        "en": "The Arboretum is tidy. Only nobody has owned up to the sandal yet.",
+        "de": "Im Arboretum ist aufgeräumt. Nur zu der Sandale hat sich noch niemand bekannt."
+      }
+    },
+    "adventure.pip-talk.recap.arboretum-water-plant": {
+      "speaker": "pip",
+      "text": {
+        "en": "The watering in the Arboretum is done, and Ranke is happy. I was in charge of checking the water level.",
+        "de": "Im Arboretum ist gegossen, und Ranke ist zufrieden. Ich habe die Wasserstandskontrolle übernommen."
+      }
+    },
+    "adventure.pip-talk.recap.observation-deck-tidied": {
+      "speaker": "pip",
+      "text": {
+        "en": "The Observation Deck is tidy. Forty-seven speeches, and not one of them gets given.",
+        "de": "Auf dem Aussichtsdeck ist aufgeräumt. Siebenundvierzig Reden, und keine einzige wird gehalten."
+      }
+    },
+    "adventure.pip-talk.recap.observation-deck-place-bloom": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s light on the Observation Deck at last. Now no suspect can hide back there any more.",
+        "de": "Auf dem Aussichtsdeck ist endlich Licht. Jetzt kann sich da hinten kein Verdächtiger mehr verstecken."
+      }
+    },
+    "adventure.pip-talk.recap.observation-deck-find-prism": {
+      "speaker": "pip",
+      "text": {
+        "en": "We have the prism. And I have a list of suspects. So it’s going well.",
+        "de": "Das Prisma haben wir. Und ich habe eine Liste mit Verdächtigen. Es läuft also."
+      }
+    },
+    "adventure.pip-talk.recap.lens": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lens is assembled. Half of it is my monocle, I’d like that on record.",
+        "de": "Die Linse ist zusammengesetzt. Zur Hälfte besteht sie aus meinem Monokel, das möchte ich festhalten."
+      }
+    },
+    "adventure.pip-talk.recap.workshop-install-lens": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lens is in the transmitter. My monocle has made a career for itself.",
+        "de": "Die Linse sitzt im Sender. Mein Monokel hat Karriere gemacht."
+      }
+    },
+    "adventure.pip-talk.recap.workshop-sender-powered": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lens is in, the power is on, and the sound is right as well. By rights we could call it a day.",
+        "de": "Die Linse sitzt, der Strom ist da, und der Klang stimmt auch. Eigentlich hätten wir jetzt Feierabend."
+      }
+    },
+    "adventure.pip-talk.recap.observation-deck-confession": {
+      "speaker": "pip",
+      "text": {
+        "en": "The case is solved. It wasn’t the goat. I’m keeping an eye on it anyway.",
+        "de": "Der Fall ist gelöst. Die Ziege war es nicht. Ich behalte sie trotzdem im Auge."
+      }
+    },
+    "adventure.pip-talk.recap.observation-deck-wind-beetle": {
+      "speaker": "pip",
+      "text": {
+        "en": "The beetle is ticking, and the ship has its beat. I’m secretly counting along.",
+        "de": "Der Käfer tickt, und das Schiff hat seinen Takt. Ich zähle heimlich mit."
+      }
+    },
+    "adventure.pip-talk.sound.cover.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship is so out of tune that my rotors itch.",
+        "de": "Das Schiff klingt so schief, dass mir die Rotoren jucken."
+      }
+    },
+    "adventure.pip-talk.sound.cover.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What’s wrong with the sound?",
+        "de": "Was stimmt mit dem Klang nicht?"
+      }
+    },
+    "adventure.pip-talk.sound.cover.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship must keep its voice somewhere. It isn’t in your case, at any rate. I checked.",
+        "de": "Irgendwo muss das Schiff ja seine Stimme haben. In deinem Koffer ist sie jedenfalls nicht, da habe ich nachgesehen."
+      }
+    },
+    "adventure.pip-talk.sound.cover.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The sound console is in the Core. Only nobody can get to it, because everything is piled up in front of it.",
+        "de": "Im Kern steht die Klangkonsole. Nur kommt gerade niemand dran, weil alles davorliegt."
+      }
+    },
+    "adventure.pip-talk.sound.cover.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Core on the main deck, click the magnifying glass on the cover and clear away everything on the list.",
+        "de": "Geh auf dem Hauptdeck in den Kern, klick auf die Lupe an der Schutzklappe und räum alles weg, was auf der Liste steht."
+      }
+    },
+    "adventure.pip-talk.sound.console.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s something under that cover in the Core, and nobody is looking at it. My scanner can hardly bear it.",
+        "de": "Unter der Klappe im Kern steckt etwas, und keiner schaut es sich an. Das hält mein Scanner kaum aus."
+      }
+    },
+    "adventure.pip-talk.sound.console.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What’s next for the sound?",
+        "de": "Wie geht es mit dem Klang weiter?"
+      }
+    },
+    "adventure.pip-talk.sound.console.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We tidied up so nicely. Now we should also check what was underneath.",
+        "de": "Wir haben so schön aufgeräumt. Jetzt sollten wir auch nachsehen, was darunter war."
+      }
+    },
+    "adventure.pip-talk.sound.console.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "You can see the console now, at the base below the crystal.",
+        "de": "Am Sockel unter dem Kristall ist jetzt die Konsole zu sehen."
+      }
+    },
+    "adventure.pip-talk.sound.console.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Core on the main deck and click the console below the crystal.",
+        "de": "Geh auf dem Hauptdeck in den Kern und klick auf die Konsole unter dem Kristall."
+      }
+    },
+    "adventure.pip-talk.sound.search-fork.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The console in the Core still needs a reference note.",
+        "de": "Der Konsole im Kern fehlt noch ein Referenzton."
+      }
+    },
+    "adventure.pip-talk.sound.search-fork.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Where do we get a reference note?",
+        "de": "Woher bekommen wir den Referenzton?"
+      }
+    },
+    "adventure.pip-talk.sound.search-fork.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We’re missing a pure note. I could whistle, but that won’t make it any better.",
+        "de": "Uns fehlt ein sauberer Ton. Ich könnte pfeifen, aber davon wird es nicht besser."
+      }
+    },
+    "adventure.pip-talk.sound.search-fork.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship gave its tuning fork to Register. For cataloguing. So this may take a while.",
+        "de": "Das Schiff hat seine Stimmgabel Register gegeben. Zum Katalogisieren. Das kann also dauern."
+      }
+    },
+    "adventure.pip-talk.sound.search-fork.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Cabinet of Curiosities and find everything on Register’s list. Then we can borrow the tuning fork.",
+        "de": "Geh ins Kuriositätenkabinett und finde alles auf Registers Liste. Dann können wir uns die Stimmgabel ausleihen."
+      }
+    },
+    "adventure.pip-talk.sound.ask-fork.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "But we already saw the tuning fork earlier. We just didn’t know yet how important it is.",
+        "de": "Die Stimmgabel haben wir doch vorhin schon gesehen. Da wussten wir nur noch nicht, wie wichtig sie ist."
+      }
+    },
+    "adventure.pip-talk.sound.ask-fork.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Register is sure to have filed it by now. With a number.",
+        "de": "Register hat sie bestimmt längst einsortiert. Mit Nummer."
+      }
+    },
+    "adventure.pip-talk.sound.ask-fork.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Cabinet of Curiosities on the main deck, talk to Register and ask for the tuning fork.",
+        "de": "Geh auf dem Hauptdeck ins Kuriositätenkabinett, sprich mit Register und frag nach der Stimmgabel."
+      }
+    },
+    "adventure.pip-talk.sound.insert-fork.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We’ve had it all along. Take a look in your case. All I’m saying is: ping.",
+        "de": "Den haben wir längst. Schau mal in deinen Koffer. Ich sage nur: Pling."
+      }
+    },
+    "adventure.pip-talk.sound.insert-fork.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The tuning fork belongs in the little holder on the console.",
+        "de": "Die Stimmgabel gehört in die kleine Halterung an der Konsole."
+      }
+    },
+    "adventure.pip-talk.sound.insert-fork.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Core on the main deck, take the tuning fork from the case and click the console.",
+        "de": "Geh auf dem Hauptdeck in den Kern, nimm die Stimmgabel aus dem Koffer und klick auf die Konsole."
+      }
+    },
+    "adventure.pip-talk.sound.tune.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The console has its note now. The ship just isn’t hitting it yet.",
+        "de": "Die Konsole hat jetzt ihren Ton. Das Schiff trifft ihn nur noch nicht."
+      }
+    },
+    "adventure.pip-talk.sound.tune.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "How do we tune the sound?",
+        "de": "Wie stellen wir den Klang ein?"
+      }
+    },
+    "adventure.pip-talk.sound.tune.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The tuning fork sets the note. The ship only has to adapt a little. That isn’t its strong point.",
+        "de": "Die Stimmgabel gibt den Ton vor. Das Schiff muss sich nur ein bisschen anpassen. Das liegt ihm nicht so."
+      }
+    },
+    "adventure.pip-talk.sound.tune.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The console has three sliders and two waves. The waves should look the same.",
+        "de": "An der Konsole sind drei Regler und zwei Wellen. Die Wellen sollten gleich aussehen."
+      }
+    },
+    "adventure.pip-talk.sound.tune.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Core on the main deck, open the console and move the sliders until both waves line up.",
+        "de": "Geh auf dem Hauptdeck in den Kern, öffne die Konsole und verschieb die Regler, bis beide Wellen übereinanderliegen."
+      }
+    },
+    "adventure.pip-talk.lift.look.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter is broken, and unfortunately it’s one deck above us.",
+        "de": "Der Sender ist kaputt, und er steht leider ein Deck über uns."
+      }
+    },
+    "adventure.pip-talk.lift.look.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "How do we get to the transmitter?",
+        "de": "Wie kommen wir zum Sender?"
+      }
+    },
+    "adventure.pip-talk.lift.look.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter is upstairs in the workshop. I could fly there. You, not so much.",
+        "de": "Der Sender steht oben in der Werkstatt. Ich könnte hinfliegen. Du eher nicht."
+      }
+    },
+    "adventure.pip-talk.lift.look.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s a lift at the back of the corridor. Neither of us has checked yet whether it works.",
+        "de": "Hinten im Flur ist ein Aufzug. Ob er auch fährt, hat noch keiner von uns überprüft."
+      }
+    },
+    "adventure.pip-talk.lift.look.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Click “Inspect the lift” in the ship’s corridor.",
+        "de": "Klick im Schiffsflur auf „Aufzug untersuchen“."
+      }
+    },
+    "adventure.pip-talk.lift.search-magnet.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lift isn’t moving, because its key is lying behind the grille.",
+        "de": "Der Aufzug steht still, weil sein Schlüssel hinter dem Gitter liegt."
+      }
+    },
+    "adventure.pip-talk.lift.search-magnet.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "How do we get to the key?",
+        "de": "Wie kommen wir an den Schlüssel?"
+      }
+    },
+    "adventure.pip-talk.lift.search-magnet.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We need something that can pull the key out through the grille. My gripper is too short. Don’t tell anyone.",
+        "de": "Wir brauchen etwas, mit dem wir den Schlüssel durch das Gitter ziehen können. Meine Greifzange ist zu kurz. Sag es nicht weiter."
+      }
+    },
+    "adventure.pip-talk.lift.search-magnet.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Maybe something that attracts metal? Register collects absolutely everything in the Cabinet.",
+        "de": "Vielleicht etwas, das Metall anzieht? Im Kabinett sammelt Register wirklich alles Mögliche."
+      }
+    },
+    "adventure.pip-talk.lift.search-magnet.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Cabinet of Curiosities and find everything on Register’s list. Then we’ll borrow the lodestone.",
+        "de": "Geh ins Kuriositätenkabinett und finde alles auf Registers Liste. Dann leihen wir uns den Magnetstein aus."
+      }
+    },
+    "adventure.pip-talk.lift.use-magnet.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Something that attracts metal would be good. And I think we’re already carrying something like that around.",
+        "de": "Etwas, das Metall anzieht, wäre gut. Und ich glaube, so etwas tragen wir schon mit uns herum."
+      }
+    },
+    "adventure.pip-talk.lift.use-magnet.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Take the lodestone from the case and hold it up to the grille at the lift in the ship’s corridor.",
+        "de": "Nimm den Magnetstein aus dem Koffer und halt ihn im Schiffsflur am Aufzug an das Gitter."
+      }
+    },
+    "adventure.pip-talk.lift.key.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lift still isn’t moving. I don’t think it knows how lucky it is.",
+        "de": "Der Aufzug steht immer noch still. Er weiß wohl nichts von seinem Glück."
+      }
+    },
+    "adventure.pip-talk.lift.key.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What do we do with the key?",
+        "de": "Was machen wir mit dem Schlüssel?"
+      }
+    },
+    "adventure.pip-talk.lift.key.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "A key without a lock is just an oddly shaped piece of metal.",
+        "de": "Ein Schlüssel ohne Schloss ist nur ein komisch geformtes Stück Metall."
+      }
+    },
+    "adventure.pip-talk.lift.key.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "It normally sits in the control panel by the lift.",
+        "de": "Normalerweise steckt er im Bedienfeld am Aufzug."
+      }
+    },
+    "adventure.pip-talk.lift.key.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Take the service key from the case and click the control panel at the lift in the ship’s corridor.",
+        "de": "Nimm den Wartungsschlüssel aus dem Koffer und klick im Schiffsflur am Aufzug auf das Bedienfeld."
+      }
+    },
+    "adventure.pip-talk.sender.bench.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter in the workshop still isn’t working.",
+        "de": "Der Sender in der Werkstatt läuft immer noch nicht."
+      }
+    },
+    "adventure.pip-talk.sender.bench.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What’s wrong with the transmitter?",
+        "de": "Was ist mit dem Sender los?"
+      }
+    },
+    "adventure.pip-talk.sender.bench.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Staring at it won’t fix it. I’ve tried that with other devices.",
+        "de": "Vom Anstarren wird er nicht heil. Ich habe es bei anderen Geräten schon versucht."
+      }
+    },
+    "adventure.pip-talk.sender.bench.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s so much lying around in the workshop that you can’t even get to the transmitter properly.",
+        "de": "In der Werkstatt liegt so viel herum, dass man gar nicht richtig an den Sender herankommt."
+      }
+    },
+    "adventure.pip-talk.sender.bench.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck and find everything on the list.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt und finde alles auf der Liste."
+      }
+    },
+    "adventure.pip-talk.sender.mount.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Where the lens belongs, there’s only a hole right now. Very tidy, but not very helpful.",
+        "de": "Wo die Linse hingehört, ist gerade nur ein Loch. Sehr aufgeräumt, aber nicht sehr hilfreich."
+      }
+    },
+    "adventure.pip-talk.sender.mount.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The mount is right in the middle of the transmitter.",
+        "de": "Die Fassung sitzt mitten im Sender."
+      }
+    },
+    "adventure.pip-talk.sender.mount.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck and click the empty brass ring on the transmitter.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt und klick auf den leeren Messingring am Sender."
+      }
+    },
+    "adventure.pip-talk.prism.told.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter needs its lens, and the lens needs its prism.",
+        "de": "Dem Sender fehlt die Linse, und der Linse fehlt das Prisma."
+      }
+    },
+    "adventure.pip-talk.prism.told.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Where do we find a prism?",
+        "de": "Wo finden wir ein Prisma?"
+      }
+    },
+    "adventure.pip-talk.prism.seen.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Something is sparkling on the Observation Deck, and we still don’t know what it is.",
+        "de": "Auf dem Aussichtsdeck funkelt etwas, und wir wissen immer noch nicht, was es ist."
+      }
+    },
+    "adventure.pip-talk.prism.seen.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What’s sparkling on the Observation Deck?",
+        "de": "Was funkelt da auf dem Aussichtsdeck?"
+      }
+    },
+    "adventure.pip-talk.prism.bloom.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "We’re carrying a glowing flower around and we don’t have a plan.",
+        "de": "Wir tragen eine leuchtende Blume mit uns herum und haben keinen Plan."
+      }
+    },
+    "adventure.pip-talk.prism.bloom.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What do we do with the lantern bloom?",
+        "de": "Was machen wir mit der Laternenblüte?"
+      }
+    },
+    "adventure.pip-talk.prism.deck.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Something is sparkling on the Observation Deck. And this time it isn’t my eye.",
+        "de": "Auf dem Aussichtsdeck funkelt etwas. Und diesmal ist es nicht mein Auge."
+      }
+    },
+    "adventure.pip-talk.prism.deck.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "It’s sparkling right at the back, in a dark corner. But the ship doesn’t want any light there until everything is tidy.",
+        "de": "Es funkelt ganz hinten in einer dunklen Ecke. Das Schiff möchte dort aber erst Licht haben, wenn aufgeräumt ist."
+      }
+    },
+    "adventure.pip-talk.prism.deck.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck and find everything on the list. Then we’ll see to the dark corner.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck und finde alles auf der Liste. Danach kümmern wir uns um die dunkle Ecke."
+      }
+    },
+    "adventure.pip-talk.prism.garden.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Something is sparkling in the corner of the Observation Deck, but it’s darker back there than in my spare parts box.",
+        "de": "In der Ecke auf dem Aussichtsdeck funkelt etwas, aber da hinten ist es dunkler als in meiner Ersatzteilkiste."
+      }
+    },
+    "adventure.pip-talk.prism.garden.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "In the Arboretum even the greenery glows. We could use something like that.",
+        "de": "Im Arboretum leuchtet sogar das Grünzeug. So etwas könnten wir gebrauchen."
+      }
+    },
+    "adventure.pip-talk.prism.garden.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Arboretum on the upper deck and find everything on the list. Then water the lantern bloom, and Ranke will lend it to you.",
+        "de": "Geh auf dem Oberdeck ins Arboretum und finde alles auf der Liste. Danach gießt du die Laternenblüte, und Ranke leiht sie dir."
+      }
+    },
+    "adventure.pip-talk.prism.water.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "In the Arboretum even the greenery glows. At least when somebody waters it properly.",
+        "de": "Im Arboretum leuchtet sogar das Grünzeug. Jedenfalls, wenn man es ordentlich gießt."
+      }
+    },
+    "adventure.pip-talk.prism.water.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Arboretum on the upper deck, take the watering can from the case and water the bloom in the bush on the left. Then Ranke will lend it to you.",
+        "de": "Geh auf dem Oberdeck ins Arboretum, nimm die Gießkanne aus dem Koffer und gieß die Blüte links im Busch. Dann leiht Ranke sie dir."
+      }
+    },
+    "adventure.pip-talk.prism.light.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We have a flower that glows and a corner that doesn’t. Notice anything?",
+        "de": "Wir haben eine Blume, die leuchtet, und eine Ecke, die nicht leuchtet. Fällt dir etwas auf?"
+      }
+    },
+    "adventure.pip-talk.prism.light.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The lantern bloom would look really good on the Observation Deck.",
+        "de": "Auf dem Aussichtsdeck würde sich die Laternenblüte richtig gut machen."
+      }
+    },
+    "adventure.pip-talk.prism.light.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck, take the lantern bloom from the case and click the dark corner on the right.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck, nimm die Laternenblüte aus dem Koffer und klick rechts in die dunkle Ecke."
+      }
+    },
+    "adventure.pip-talk.prism.collect.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s light in that corner at last. But you’d better do the looking, I only have one eye.",
+        "de": "Jetzt ist endlich Licht in der Ecke. Hinsehen solltest aber lieber du, ich habe nur ein Auge."
+      }
+    },
+    "adventure.pip-talk.prism.collect.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s something on the little table next to the bloom.",
+        "de": "Da liegt etwas auf dem kleinen Tisch neben der Blüte."
+      }
+    },
+    "adventure.pip-talk.prism.collect.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck and find everything on the new list, in the light on the right.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck und finde rechts im Licht alles, was auf der neuen Liste steht."
+      }
+    },
+    "adventure.pip-talk.ring.sound.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "For the lens, we still need a ring to hold the glass.",
+        "de": "Für die Linse fehlt uns noch ein Ring, der das Glas festhält."
+      }
+    },
+    "adventure.pip-talk.ring.sound.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "Where do we get a ring?",
+        "de": "Woher bekommen wir einen Ring?"
+      }
+    },
+    "adventure.pip-talk.ring.sound.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "My monocle has a ring like that. It isn’t lost. I just don’t know where it is.",
+        "de": "Mein Monokel hätte so einen Ring. Es ist nicht verloren. Ich weiß nur nicht, wo es ist."
+      }
+    },
+    "adventure.pip-talk.ring.sound.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Maybe it will turn up as soon as we do something completely different. That’s how I find most things.",
+        "de": "Vielleicht taucht es auf, sobald wir etwas ganz anderes machen. So finde ich die meisten Sachen."
+      }
+    },
+    "adventure.pip-talk.ring.sound.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Tune the sound in the Core on the main deck first. Then we’ll look in on Register in the Cabinet again.",
+        "de": "Stell erst einmal im Kern auf dem Hauptdeck den Klang ein. Danach schauen wir noch mal bei Register im Kabinett vorbei."
+      }
+    },
+    "adventure.pip-talk.ring.cabinet.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "A few compartments at the back of the Cabinet have popped open. I haven’t looked in there yet.",
+        "de": "Im Kabinett sind hinten ein paar Fächer aufgesprungen. Da habe ich noch nicht nachgesehen."
+      }
+    },
+    "adventure.pip-talk.ring.cabinet.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Cabinet of Curiosities on the main deck and find everything on Register’s new list.",
+        "de": "Geh auf dem Hauptdeck ins Kuriositätenkabinett und finde alles auf Registers neuer Liste."
+      }
+    },
+    "adventure.pip-talk.cabinet.rattle.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Something rattled in the Cabinet, and for once it wasn’t me.",
+        "de": "Im Kabinett hat es gescheppert, und ich war es ausnahmsweise nicht."
+      }
+    },
+    "adventure.pip-talk.cabinet.rattle.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "What happened in the Cabinet?",
+        "de": "Was ist im Kabinett passiert?"
+      }
+    },
+    "adventure.pip-talk.cabinet.rattle.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "When the ship found its note, quite a few things fell out of Register’s compartments.",
+        "de": "Als das Schiff seinen Ton gefunden hat, ist bei Register einiges aus den Fächern gefallen."
+      }
+    },
+    "adventure.pip-talk.cabinet.rattle.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Register doesn’t like picking things up alone. And certainly not without a list.",
+        "de": "Register sammelt nicht gern allein. Und schon gar nicht ohne Liste."
+      }
+    },
+    "adventure.pip-talk.bloom.garden.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s a thirsty bloom waiting for us in the Arboretum.",
+        "de": "Im Arboretum wartet eine durstige Blüte auf uns."
+      }
+    },
+    "adventure.pip-talk.bloom.garden.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "How do we help the lantern bloom?",
+        "de": "Wie helfen wir der Laternenblüte?"
+      }
+    },
+    "adventure.pip-talk.bloom.garden.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Somebody would like to be watered. I don’t mean Ranke.",
+        "de": "Da möchte jemand gegossen werden. Ranke meine ich nicht."
+      }
+    },
+    "adventure.pip-talk.bloom.garden.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Ranke wants everything tidy first, so that nobody trips with a full watering can.",
+        "de": "Ranke möchte erst aufgeräumt haben, damit niemand mit der vollen Kanne stolpert."
+      }
+    },
+    "adventure.pip-talk.bloom.garden.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Arboretum on the upper deck and find everything on the list. Then you can do the watering.",
+        "de": "Geh auf dem Oberdeck ins Arboretum und finde alles auf der Liste. Danach kannst du gießen."
+      }
+    },
+    "adventure.pip-talk.bloom.water.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "We have a full watering can and a dry plant. I’ll leave the rest to you.",
+        "de": "Wir haben eine volle Kanne und eine trockene Pflanze. Den Rest überlasse ich dir."
+      }
+    },
+    "adventure.pip-talk.bloom.water.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "There’s still enough water in the can. The bloom is in the bush on the left of the Arboretum.",
+        "de": "In der Kanne ist noch genug Wasser. Die Blüte steht im Arboretum links im Busch."
+      }
+    },
+    "adventure.pip-talk.bloom.water.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Arboretum on the upper deck, take the watering can from the case and click the bloom in the bush on the left.",
+        "de": "Geh auf dem Oberdeck ins Arboretum, nimm die Gießkanne aus dem Koffer und klick links im Busch auf die Blüte."
+      }
+    },
+    "adventure.pip-talk.lens.assemble.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Without a frame, the prism is just a very pretty piece of glass.",
+        "de": "Das Prisma ist ohne Rahmen leider nur ein sehr schönes Stück Glas."
+      }
+    },
+    "adventure.pip-talk.lens.assemble.ask": {
+      "speaker": "visitor",
+      "text": {
+        "en": "How do we turn the prism into a lens?",
+        "de": "Wie wird aus dem Prisma eine Linse?"
+      }
+    },
+    "adventure.pip-talk.lens.assemble.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The glass needs a ring around it. Take a look at what we already have in the case.",
+        "de": "Das Glas braucht einen Ring drumherum. Schau mal, was wir schon alles im Koffer haben."
+      }
+    },
+    "adventure.pip-talk.lens.assemble.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Oh, all right. The brass ring on my monocle comes off. I’ll lend it to you. Lend!",
+        "de": "Na gut. Der Messingring von meinem Monokel geht ab. Ich leihe ihn dir. Leihe!"
+      }
+    },
+    "adventure.pip-talk.lens.assemble.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Open the case, take the monocle and click the focusing prism there.",
+        "de": "Öffne den Koffer, nimm das Monokel und klick dort auf das Bündelprisma."
+      }
+    },
+    "adventure.pip-talk.lens.bench.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Unfortunately, the lens doesn’t transmit anything at all from inside the case.",
+        "de": "Leider sendet die Linse aus dem Koffer heraus überhaupt nichts."
+      }
+    },
+    "adventure.pip-talk.lens.bench.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter is waiting for its last part. And for somebody to fit it.",
+        "de": "Der Sender wartet auf sein letztes Teil. Und auf jemanden, der es einbaut."
+      }
+    },
+    "adventure.pip-talk.lens.bench.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "It’s in the workshop, but there are still all sorts of things in front of it.",
+        "de": "Er steht in der Werkstatt, aber da liegt noch alles Mögliche davor."
+      }
+    },
+    "adventure.pip-talk.lens.bench.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck and find everything on the list. Then the lens will fit into the transmitter.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt und finde alles auf der Liste. Danach passt die Linse in den Sender."
+      }
+    },
+    "adventure.pip-talk.lens.mount.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The mount on the transmitter is a brass ring with three claws. That size looks familiar.",
+        "de": "Die Fassung am Sender ist ein Messingring mit drei Klammern. Die Größe kommt mir bekannt vor."
+      }
+    },
+    "adventure.pip-talk.lens.mount.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck, take the resonance lens from the case and click the brass ring on the transmitter.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt, nimm die Resonanzlinse aus dem Koffer und klick auf den Messingring am Sender."
+      }
+    },
+    "adventure.pip-talk.lens.wiring.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "I’m afraid the transmitter still has no power.",
+        "de": "Der Sender hat leider immer noch keinen Strom."
+      }
+    },
+    "adventure.pip-talk.lens.wiring.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "The wiring is all twisted. Yesterday it was still straight, says Flick. Suspicious.",
+        "de": "Die Leitungen sind verdreht. Gestern waren sie noch gerade, sagt Flick. Verdächtig."
+      }
+    },
+    "adventure.pip-talk.lens.wiring.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The panel is right below the lens.",
+        "de": "Das Schaltfeld liegt gleich unter der Linse."
+      }
+    },
+    "adventure.pip-talk.lens.wiring.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck, click the installed lens and connect the wiring.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt, klick auf die eingesetzte Linse und verbinde die Leitungen."
+      }
+    },
+    "adventure.pip-talk.ending.ask-ship.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The transmitter is ready. Only the ship has suddenly gone remarkably quiet.",
+        "de": "Der Sender ist bereit. Nur das Schiff ist auf einmal auffällig still."
+      }
+    },
+    "adventure.pip-talk.ending.ask-ship.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "It has never been this quiet. Normally it has something to say about everything.",
+        "de": "So still war es noch nie. Normalerweise hat es zu allem etwas zu sagen."
+      }
+    },
+    "adventure.pip-talk.ending.ask-ship.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Maybe it wants to get something off its chest before we send.",
+        "de": "Vielleicht möchte es vor dem Senden noch etwas loswerden."
+      }
+    },
+    "adventure.pip-talk.ending.ask-ship.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the workshop on the upper deck and talk to the ship at the transmitter.",
+        "de": "Geh auf dem Oberdeck in die Werkstatt und sprich am Sender mit dem Schiff."
+      }
+    },
+    "adventure.pip-talk.ending.deck.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship wants to tidy up where we tidied up ages ago. That’s suspicious.",
+        "de": "Das Schiff will aufräumen, wo wir längst aufgeräumt haben. Das ist verdächtig."
+      }
+    },
+    "adventure.pip-talk.ending.deck.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "I know excuses. I have some very good ones myself. That was one.",
+        "de": "Ich kenne Ausreden. Ich habe selbst sehr gute. Das war eine."
+      }
+    },
+    "adventure.pip-talk.ending.deck.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "What could there be to hide on the Observation Deck?",
+        "de": "Was gibt es auf dem Aussichtsdeck wohl zu verstecken?"
+      }
+    },
+    "adventure.pip-talk.ending.deck.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck and take a look.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck und sieh nach."
+      }
+    },
+    "adventure.pip-talk.ending.drafts.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Supposedly there’s nothing to see here. So now I’m definitely looking.",
+        "de": "Hier gibt es angeblich nichts zu sehen. Also schaue ich erst recht hin."
+      }
+    },
+    "adventure.pip-talk.ending.drafts.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "Whoever says “There’s nothing here” has something. Old detective’s rule. One of mine.",
+        "de": "Wer „Hier ist nichts“ sagt, hat etwas. Alte Ermittlerregel. Von mir."
+      }
+    },
+    "adventure.pip-talk.ending.drafts.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "Why did the ship mention the desk, of all things?",
+        "de": "Warum erwähnt das Schiff ausgerechnet den Schreibtisch?"
+      }
+    },
+    "adventure.pip-talk.ending.drafts.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Click the pile of papers on the desk at the front left. Then tell me who took the lens apart.",
+        "de": "Klick vorne links auf den Papierstapel auf dem Schreibtisch. Dann sag mir, wer die Linse auseinandergebaut hat."
+      }
+    },
+    "adventure.pip-talk.ending.wind.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship would love to send. It just has terrible stage fright.",
+        "de": "Das Schiff würde ja gern senden. Es hat nur furchtbares Lampenfieber."
+      }
+    },
+    "adventure.pip-talk.ending.wind.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "When the golden beetle ticks, the ship calms down. That sort of thing never works on me.",
+        "de": "Wenn der Goldkäfer tickt, wird das Schiff ruhiger. Bei mir wirkt so etwas nie."
+      }
+    },
+    "adventure.pip-talk.ending.wind.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "We have the beetle with us. And Register gave us something else to go with it.",
+        "de": "Den Käfer haben wir dabei. Und Register hat uns noch etwas dazu mitgegeben."
+      }
+    },
+    "adventure.pip-talk.ending.wind.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck, open the case and wind up the golden beetle with the winding key.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck, öffne den Koffer und zieh den Goldkäfer mit dem Aufziehschlüssel auf."
+      }
+    },
+    "adventure.pip-talk.ending.send.problem": {
+      "speaker": "pip",
+      "text": {
+        "en": "Everything is ready. All that’s missing is the press of a button.",
+        "de": "Alles ist bereit. Es fehlt nur noch ein einziger Knopfdruck."
+      }
+    },
+    "adventure.pip-talk.ending.send.suggestion": {
+      "speaker": "pip",
+      "text": {
+        "en": "I’d press it myself, but then I’d be right at the top of my own list.",
+        "de": "Ich würde ja selbst drücken, aber dann stünde ich ganz oben auf meiner Liste."
+      }
+    },
+    "adventure.pip-talk.ending.send.clue": {
+      "speaker": "pip",
+      "text": {
+        "en": "The ship is waiting for you. It’s only pretending to be relaxed.",
+        "de": "Das Schiff wartet auf dich. Es tut nur so, als wäre es entspannt."
+      }
+    },
+    "adventure.pip-talk.ending.send.solution": {
+      "speaker": "pip",
+      "text": {
+        "en": "Go to the Observation Deck on the upper deck and press “Send” at the big window.",
+        "de": "Geh auf dem Oberdeck zum Aussichtsdeck und drück am großen Fenster auf „Senden“."
+      }
+    }
+  },
+  "shared": {
+    "again": "adventure.pip-talk.again",
+    "which": "adventure.pip-talk.which",
+    "whichMore": "adventure.pip-talk.which-more",
+    "offer": "adventure.pip-talk.offer",
+    "accept": "adventure.pip-talk.accept",
+    "decline": "adventure.pip-talk.decline",
+    "leave": "adventure.pip-talk.leave",
+    "more": "adventure.pip-talk.more",
+    "solution": "adventure.pip-talk.solution",
+    "thanks": "adventure.pip-talk.thanks"
+  },
+  "recaps": {
+    "registered": "adventure.pip-talk.recap.registered",
+    "core.console-cleared": "adventure.pip-talk.recap.core-console-cleared",
+    "cabinet.catalogue-complete": "adventure.pip-talk.recap.cabinet-catalogue-complete",
+    "cabinet.lend-fork": "adventure.pip-talk.recap.cabinet-lend-fork",
+    "lift.retrieve-key": "adventure.pip-talk.recap.lift-retrieve-key",
+    "lift.unlock-lift": "adventure.pip-talk.recap.lift-unlock-lift",
+    "core.insert-fork": "adventure.pip-talk.recap.core-insert-fork",
+    "core.sound-ready": "adventure.pip-talk.recap.core-sound-ready",
+    "cabinet.monocle-return": "adventure.pip-talk.recap.cabinet-monocle-return",
+    "workshop.bench-cleared": "adventure.pip-talk.recap.workshop-bench-cleared",
+    "arboretum.search-complete": "adventure.pip-talk.recap.arboretum-search-complete",
+    "arboretum.water-plant": "adventure.pip-talk.recap.arboretum-water-plant",
+    "observation-deck.tidied": "adventure.pip-talk.recap.observation-deck-tidied",
+    "observation-deck.place-bloom": "adventure.pip-talk.recap.observation-deck-place-bloom",
+    "observation-deck.find-prism": "adventure.pip-talk.recap.observation-deck-find-prism",
+    "lens": "adventure.pip-talk.recap.lens",
+    "workshop.install-lens": "adventure.pip-talk.recap.workshop-install-lens",
+    "workshop.sender-powered": "adventure.pip-talk.recap.workshop-sender-powered",
+    "observation-deck.confession": "adventure.pip-talk.recap.observation-deck-confession",
+    "observation-deck.wind-beetle": "adventure.pip-talk.recap.observation-deck-wind-beetle",
+    "cabinet.catalogue-complete-early": "adventure.pip-talk.recap.cabinet-catalogue-complete",
+    "lift.unlock-lift-sound-ready": "adventure.pip-talk.recap.lift-unlock-lift",
+    "observation-deck.find-prism-with-list": "adventure.pip-talk.recap.observation-deck-find-prism"
+  },
+  "stages": [
+    {
+      "id": "sound.cover",
+      "problem": "adventure.pip-talk.sound.cover.problem",
+      "ask": "adventure.pip-talk.sound.cover.ask",
+      "tips": [
+        "adventure.pip-talk.sound.cover.suggestion",
+        "adventure.pip-talk.sound.cover.clue",
+        "adventure.pip-talk.sound.cover.solution"
+      ]
+    },
+    {
+      "id": "sound.console",
+      "problem": "adventure.pip-talk.sound.console.problem",
+      "ask": "adventure.pip-talk.sound.console.ask",
+      "tips": [
+        "adventure.pip-talk.sound.console.suggestion",
+        "adventure.pip-talk.sound.console.clue",
+        "adventure.pip-talk.sound.console.solution"
+      ]
+    },
+    {
+      "id": "sound.search-fork",
+      "problem": "adventure.pip-talk.sound.search-fork.problem",
+      "ask": "adventure.pip-talk.sound.search-fork.ask",
+      "tips": [
+        "adventure.pip-talk.sound.search-fork.suggestion",
+        "adventure.pip-talk.sound.search-fork.clue",
+        "adventure.pip-talk.sound.search-fork.solution"
+      ]
+    },
+    {
+      "id": "sound.ask-fork",
+      "problem": "adventure.pip-talk.sound.search-fork.problem",
+      "ask": "adventure.pip-talk.sound.search-fork.ask",
+      "tips": [
+        "adventure.pip-talk.sound.ask-fork.suggestion",
+        "adventure.pip-talk.sound.ask-fork.clue",
+        "adventure.pip-talk.sound.ask-fork.solution"
+      ]
+    },
+    {
+      "id": "sound.insert-fork",
+      "problem": "adventure.pip-talk.sound.search-fork.problem",
+      "ask": "adventure.pip-talk.sound.search-fork.ask",
+      "tips": [
+        "adventure.pip-talk.sound.insert-fork.suggestion",
+        "adventure.pip-talk.sound.insert-fork.clue",
+        "adventure.pip-talk.sound.insert-fork.solution"
+      ]
+    },
+    {
+      "id": "sound.tune",
+      "problem": "adventure.pip-talk.sound.tune.problem",
+      "ask": "adventure.pip-talk.sound.tune.ask",
+      "tips": [
+        "adventure.pip-talk.sound.tune.suggestion",
+        "adventure.pip-talk.sound.tune.clue",
+        "adventure.pip-talk.sound.tune.solution"
+      ]
+    },
+    {
+      "id": "lift.look",
+      "problem": "adventure.pip-talk.lift.look.problem",
+      "ask": "adventure.pip-talk.lift.look.ask",
+      "tips": [
+        "adventure.pip-talk.lift.look.suggestion",
+        "adventure.pip-talk.lift.look.clue",
+        "adventure.pip-talk.lift.look.solution"
+      ]
+    },
+    {
+      "id": "lift.search-magnet",
+      "problem": "adventure.pip-talk.lift.search-magnet.problem",
+      "ask": "adventure.pip-talk.lift.search-magnet.ask",
+      "tips": [
+        "adventure.pip-talk.lift.search-magnet.suggestion",
+        "adventure.pip-talk.lift.search-magnet.clue",
+        "adventure.pip-talk.lift.search-magnet.solution"
+      ]
+    },
+    {
+      "id": "lift.use-magnet",
+      "problem": "adventure.pip-talk.lift.search-magnet.problem",
+      "ask": "adventure.pip-talk.lift.search-magnet.ask",
+      "tips": [
+        "adventure.pip-talk.lift.search-magnet.suggestion",
+        "adventure.pip-talk.lift.use-magnet.clue",
+        "adventure.pip-talk.lift.use-magnet.solution"
+      ]
+    },
+    {
+      "id": "lift.key",
+      "problem": "adventure.pip-talk.lift.key.problem",
+      "ask": "adventure.pip-talk.lift.key.ask",
+      "tips": [
+        "adventure.pip-talk.lift.key.suggestion",
+        "adventure.pip-talk.lift.key.clue",
+        "adventure.pip-talk.lift.key.solution"
+      ]
+    },
+    {
+      "id": "sender.bench",
+      "problem": "adventure.pip-talk.sender.bench.problem",
+      "ask": "adventure.pip-talk.sender.bench.ask",
+      "tips": [
+        "adventure.pip-talk.sender.bench.suggestion",
+        "adventure.pip-talk.sender.bench.clue",
+        "adventure.pip-talk.sender.bench.solution"
+      ]
+    },
+    {
+      "id": "sender.mount",
+      "problem": "adventure.pip-talk.sender.bench.problem",
+      "ask": "adventure.pip-talk.sender.bench.ask",
+      "tips": [
+        "adventure.pip-talk.sender.mount.suggestion",
+        "adventure.pip-talk.sender.mount.clue",
+        "adventure.pip-talk.sender.mount.solution"
+      ]
+    },
+    {
+      "id": "prism.deck",
+      "problem": {
+        "told": "adventure.pip-talk.prism.told.problem",
+        "seen": "adventure.pip-talk.prism.seen.problem",
+        "bloom": "adventure.pip-talk.prism.bloom.problem"
+      },
+      "ask": {
+        "told": "adventure.pip-talk.prism.told.ask",
+        "seen": "adventure.pip-talk.prism.seen.ask",
+        "bloom": "adventure.pip-talk.prism.bloom.ask"
+      },
+      "tips": [
+        "adventure.pip-talk.prism.deck.suggestion",
+        "adventure.pip-talk.prism.deck.clue",
+        "adventure.pip-talk.prism.deck.solution"
+      ]
+    },
+    {
+      "id": "prism.garden",
+      "problem": {
+        "told": "adventure.pip-talk.prism.told.problem",
+        "seen": "adventure.pip-talk.prism.seen.problem",
+        "bloom": "adventure.pip-talk.prism.bloom.problem"
+      },
+      "ask": {
+        "told": "adventure.pip-talk.prism.told.ask",
+        "seen": "adventure.pip-talk.prism.seen.ask",
+        "bloom": "adventure.pip-talk.prism.bloom.ask"
+      },
+      "tips": [
+        "adventure.pip-talk.prism.garden.suggestion",
+        "adventure.pip-talk.prism.garden.clue",
+        "adventure.pip-talk.prism.garden.solution"
+      ]
+    },
+    {
+      "id": "prism.water",
+      "problem": {
+        "told": "adventure.pip-talk.prism.told.problem",
+        "seen": "adventure.pip-talk.prism.seen.problem",
+        "bloom": "adventure.pip-talk.prism.bloom.problem"
+      },
+      "ask": {
+        "told": "adventure.pip-talk.prism.told.ask",
+        "seen": "adventure.pip-talk.prism.seen.ask",
+        "bloom": "adventure.pip-talk.prism.bloom.ask"
+      },
+      "tips": [
+        "adventure.pip-talk.prism.garden.suggestion",
+        "adventure.pip-talk.prism.water.clue",
+        "adventure.pip-talk.prism.water.solution"
+      ]
+    },
+    {
+      "id": "prism.light",
+      "problem": {
+        "told": "adventure.pip-talk.prism.told.problem",
+        "seen": "adventure.pip-talk.prism.seen.problem",
+        "bloom": "adventure.pip-talk.prism.bloom.problem"
+      },
+      "ask": {
+        "told": "adventure.pip-talk.prism.told.ask",
+        "seen": "adventure.pip-talk.prism.seen.ask",
+        "bloom": "adventure.pip-talk.prism.bloom.ask"
+      },
+      "tips": [
+        "adventure.pip-talk.prism.light.suggestion",
+        "adventure.pip-talk.prism.light.clue",
+        "adventure.pip-talk.prism.light.solution"
+      ]
+    },
+    {
+      "id": "prism.collect",
+      "problem": {
+        "told": "adventure.pip-talk.prism.told.problem",
+        "seen": "adventure.pip-talk.prism.seen.problem",
+        "bloom": "adventure.pip-talk.prism.bloom.problem"
+      },
+      "ask": {
+        "told": "adventure.pip-talk.prism.told.ask",
+        "seen": "adventure.pip-talk.prism.seen.ask",
+        "bloom": "adventure.pip-talk.prism.bloom.ask"
+      },
+      "tips": [
+        "adventure.pip-talk.prism.collect.suggestion",
+        "adventure.pip-talk.prism.collect.clue",
+        "adventure.pip-talk.prism.collect.solution"
+      ]
+    },
+    {
+      "id": "ring.sound",
+      "problem": "adventure.pip-talk.ring.sound.problem",
+      "ask": "adventure.pip-talk.ring.sound.ask",
+      "tips": [
+        "adventure.pip-talk.ring.sound.suggestion",
+        "adventure.pip-talk.ring.sound.clue",
+        "adventure.pip-talk.ring.sound.solution"
+      ]
+    },
+    {
+      "id": "ring.cabinet",
+      "problem": "adventure.pip-talk.ring.sound.problem",
+      "ask": "adventure.pip-talk.ring.sound.ask",
+      "tips": [
+        "adventure.pip-talk.ring.sound.suggestion",
+        "adventure.pip-talk.ring.cabinet.clue",
+        "adventure.pip-talk.ring.cabinet.solution"
+      ]
+    },
+    {
+      "id": "cabinet.rattle",
+      "problem": "adventure.pip-talk.cabinet.rattle.problem",
+      "ask": "adventure.pip-talk.cabinet.rattle.ask",
+      "tips": [
+        "adventure.pip-talk.cabinet.rattle.suggestion",
+        "adventure.pip-talk.cabinet.rattle.clue",
+        "adventure.pip-talk.ring.cabinet.solution"
+      ]
+    },
+    {
+      "id": "bloom.garden",
+      "problem": "adventure.pip-talk.bloom.garden.problem",
+      "ask": "adventure.pip-talk.bloom.garden.ask",
+      "tips": [
+        "adventure.pip-talk.bloom.garden.suggestion",
+        "adventure.pip-talk.bloom.garden.clue",
+        "adventure.pip-talk.bloom.garden.solution"
+      ]
+    },
+    {
+      "id": "bloom.water",
+      "problem": "adventure.pip-talk.bloom.garden.problem",
+      "ask": "adventure.pip-talk.bloom.garden.ask",
+      "tips": [
+        "adventure.pip-talk.bloom.water.suggestion",
+        "adventure.pip-talk.bloom.water.clue",
+        "adventure.pip-talk.bloom.water.solution"
+      ]
+    },
+    {
+      "id": "lens.assemble",
+      "problem": "adventure.pip-talk.lens.assemble.problem",
+      "ask": "adventure.pip-talk.lens.assemble.ask",
+      "tips": [
+        "adventure.pip-talk.lens.assemble.suggestion",
+        "adventure.pip-talk.lens.assemble.clue",
+        "adventure.pip-talk.lens.assemble.solution"
+      ]
+    },
+    {
+      "id": "lens.bench",
+      "problem": "adventure.pip-talk.lens.bench.problem",
+      "tips": [
+        "adventure.pip-talk.lens.bench.suggestion",
+        "adventure.pip-talk.lens.bench.clue",
+        "adventure.pip-talk.lens.bench.solution"
+      ]
+    },
+    {
+      "id": "lens.mount",
+      "problem": "adventure.pip-talk.lens.bench.problem",
+      "tips": [
+        "adventure.pip-talk.lens.bench.suggestion",
+        "adventure.pip-talk.lens.mount.clue",
+        "adventure.pip-talk.lens.mount.solution"
+      ]
+    },
+    {
+      "id": "lens.wiring",
+      "problem": "adventure.pip-talk.lens.wiring.problem",
+      "tips": [
+        "adventure.pip-talk.lens.wiring.suggestion",
+        "adventure.pip-talk.lens.wiring.clue",
+        "adventure.pip-talk.lens.wiring.solution"
+      ]
+    },
+    {
+      "id": "ending.ask-ship",
+      "problem": "adventure.pip-talk.ending.ask-ship.problem",
+      "tips": [
+        "adventure.pip-talk.ending.ask-ship.suggestion",
+        "adventure.pip-talk.ending.ask-ship.clue",
+        "adventure.pip-talk.ending.ask-ship.solution"
+      ]
+    },
+    {
+      "id": "ending.deck",
+      "problem": "adventure.pip-talk.ending.deck.problem",
+      "tips": [
+        "adventure.pip-talk.ending.deck.suggestion",
+        "adventure.pip-talk.ending.deck.clue",
+        "adventure.pip-talk.ending.deck.solution"
+      ]
+    },
+    {
+      "id": "ending.drafts",
+      "problem": "adventure.pip-talk.ending.drafts.problem",
+      "tips": [
+        "adventure.pip-talk.ending.drafts.suggestion",
+        "adventure.pip-talk.ending.drafts.clue",
+        "adventure.pip-talk.ending.drafts.solution"
+      ]
+    },
+    {
+      "id": "ending.wind",
+      "problem": "adventure.pip-talk.ending.wind.problem",
+      "tips": [
+        "adventure.pip-talk.ending.wind.suggestion",
+        "adventure.pip-talk.ending.wind.clue",
+        "adventure.pip-talk.ending.wind.solution"
+      ]
+    },
+    {
+      "id": "ending.send",
+      "problem": "adventure.pip-talk.ending.send.problem",
+      "tips": [
+        "adventure.pip-talk.ending.send.suggestion",
+        "adventure.pip-talk.ending.send.clue",
+        "adventure.pip-talk.ending.send.solution"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import closing from '../../tools/playtest-p1/closing/closing.json' with { type: 'json' };
 import { closingSummary } from '../../tools/playtest-p1/closing/summary.js';
 import { closingSave } from '../engine/closingRun.js';
-import { finishStory } from './arrivalRoute.js';
+import { endLine, finishStory } from './arrivalRoute.js';
 import { fixture } from './playthroughRoute.js';
 import { expect, test } from './previewTest.js';
 
@@ -115,7 +115,7 @@ test('clicks that hit nothing and hints are counted and survive a reload', async
   const counted = async () => JSON.parse((await storedRun(page))[1]).counts;
   const picture = page.locator('.vestibule .painting');
   const miss = () => picture.click({ position: { x: 8, y: 8 } });
-  for (const id of fixture.arrival.sequences.intro) await page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`).click();
+  for (const id of fixture.arrival.sequences.intro) await endLine(page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`));
   await expect(page.locator('.scene-dialogue')).toHaveCount(0);
   expect(await counted()).toEqual({ misses: 0, hints: 0, mismatches: 0 });
   await miss();

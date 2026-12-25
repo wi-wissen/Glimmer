@@ -23,7 +23,7 @@ async function listen(page) {
   await page.addInitScript(() => {
     window.heard = new Set();
     setInterval(() => {
-      for (const element of document.querySelectorAll('.glimmer-subs, .case-pip .sr-only, .case-pip p, .objective, .pip-advice, .choices button, .reply-panel')) {
+      for (const element of document.querySelectorAll('.glimmer-subs, .spoken-words, .objective, .pip-advice, .choices button, .reply-panel')) {
         if (element.getClientRects().length) window.heard.add(element.textContent.replace(/\s+/g, ' ').trim());
       }
     }, 25);

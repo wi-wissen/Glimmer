@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Die",
+  "start": 0.04,
+  "end": 0.26
+ },
+ {
+  "w": "Linse",
+  "start": 0.26,
+  "end": 0.61
+ },
+ {
+  "w": "sitzt",
+  "start": 0.61,
+  "end": 0.9
+ },
+ {
+  "w": "im",
+  "start": 0.9,
+  "end": 1.08
+ },
+ {
+  "w": "Sender.",
+  "start": 1.08,
+  "end": 1.46
+ },
+ {
+  "w": "Mein",
+  "start": 1.78,
+  "end": 2.01
+ },
+ {
+  "w": "Monokel",
+  "start": 2.01,
+  "end": 2.43
+ },
+ {
+  "w": "hat",
+  "start": 2.43,
+  "end": 2.63
+ },
+ {
+  "w": "Karriere",
+  "start": 2.63,
+  "end": 3.08
+ },
+ {
+  "w": "gemacht.",
+  "start": 3.08,
+  "end": 3.44
+ }
+]

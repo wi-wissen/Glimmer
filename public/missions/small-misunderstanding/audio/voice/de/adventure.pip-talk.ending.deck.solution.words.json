@@ -1,0 +1,47 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.04,
+  "end": 0.25
+ },
+ {
+  "w": "auf",
+  "start": 0.25,
+  "end": 0.46
+ },
+ {
+  "w": "dem",
+  "start": 0.46,
+  "end": 0.67
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.67,
+  "end": 1.24
+ },
+ {
+  "w": "zum",
+  "start": 1.24,
+  "end": 1.45
+ },
+ {
+  "w": "Aussichtsdeck",
+  "start": 1.45,
+  "end": 2.24
+ },
+ {
+  "w": "und",
+  "start": 2.24,
+  "end": 2.45
+ },
+ {
+  "w": "sieh",
+  "start": 2.45,
+  "end": 2.69
+ },
+ {
+  "w": "nach.",
+  "start": 2.69,
+  "end": 2.92
+ }
+]

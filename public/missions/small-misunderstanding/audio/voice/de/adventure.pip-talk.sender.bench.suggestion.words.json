@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Vom",
+  "start": 0.18,
+  "end": 0.42
+ },
+ {
+  "w": "Anstarren",
+  "start": 0.42,
+  "end": 0.99
+ },
+ {
+  "w": "wird",
+  "start": 0.99,
+  "end": 1.26
+ },
+ {
+  "w": "er",
+  "start": 1.26,
+  "end": 1.46
+ },
+ {
+  "w": "nicht",
+  "start": 1.46,
+  "end": 1.76
+ },
+ {
+  "w": "heil.",
+  "start": 1.76,
+  "end": 2.02
+ },
+ {
+  "w": "Ich",
+  "start": 2.31,
+  "end": 2.5
+ },
+ {
+  "w": "habe",
+  "start": 2.5,
+  "end": 2.77
+ },
+ {
+  "w": "es",
+  "start": 2.77,
+  "end": 2.93
+ },
+ {
+  "w": "bei",
+  "start": 2.93,
+  "end": 3.12
+ },
+ {
+  "w": "anderen",
+  "start": 3.12,
+  "end": 3.53
+ },
+ {
+  "w": "Geräten",
+  "start": 3.53,
+  "end": 3.93
+ },
+ {
+  "w": "schon",
+  "start": 3.93,
+  "end": 4.18
+ },
+ {
+  "w": "versucht.",
+  "start": 4.18,
+  "end": 4.55
+ }
+]

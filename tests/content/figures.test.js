@@ -2,7 +2,10 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, test } from 'vitest';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
-import { arms, canvas, neck, parts, placed, poses, onArm } from '../../tools/playtest-p1/figures/flick.js';
+import { sentenceNumbers } from '../../src/engine/subtitles.js';
+import { acts, arms, canvas, neck, parts, placed, poses as flickPoses, onArm } from '../../tools/playtest-p1/figures/flick.js';
+import { actorOf, moodsOf, scripted } from '../../tools/playtest-p1/figures/moods.js';
+import { cutouts, poses } from '../../tools/playtest-p1/figures/poses.js';
 import { guests, places, residents, shot, transformOf } from '../../tools/playtest-p1/figures/stage.js';
 
 const { fixture } = loadFixture();
@@ -64,13 +67,70 @@ describe('figures of the preview', () => {
         continue;
       }
       expect(arms[side][limb], part).toBeTruthy();
-      for (const [pose, { [side]: angles }] of Object.entries(poses)) {
+      for (const [pose, { [side]: angles }] of Object.entries(flickPoses)) {
         // As far as the arms swing (FlickFigure.vue).
-        for (const swing of pose === 'talk' ? [-6, 0, 6] : [-2, 0, 2]) {
+        for (const swing of acts.includes(pose) ? [-2, 0, 2] : [-6, 0, 6]) {
           expect(await covers(part, point => onArm(side, limb, point, angles.map(angle => angle + swing))), `${part} ${pose} ${swing}`).toEqual([]);
         }
       }
     }
+  });
+});
+
+describe('moods', () => {
+  const spoken = (id, lang) => sentenceNumbers(lines[id].text[lang].split(/\s+/)).at(-1) + 1;
+  const posesOf = { ...poses, ship: poses.horn, flick: flickPoses };
+
+  test('every line of the story that a figure speaks has moods that exist, one entry per sentence', () => {
+    const { arrival, lowerDeck, dialogue } = fixture;
+    const conversations = JSON.stringify([dialogue.conversations, dialogue.questions]);
+    const story = [
+      ...Object.values(arrival.sequences).flat(), ...Object.values(lowerDeck.events).flatMap(event => event.lines),
+      ...Object.values(dialogue.refs.finds).flat(), ...Object.values(dialogue.refs.story).filter(id => typeof id === 'string'),
+      ...Object.keys(lines).filter(id => conversations.includes(`"${id}"`) || /^adventure\.(show|pip-talk)\./.test(id)),
+    ].filter(id => lines[id].speaker !== 'visitor');
+    expect(story.length).toBeGreaterThan(150);
+    expect([...new Set(story)].filter(id => !scripted.includes(id))).toEqual([]);
+    for (const id of scripted) {
+      expect(lines[id], id).toBeTruthy();
+      const own = actorOf(lines[id].speaker);
+      for (const lang of ['de', 'en']) {
+        const moods = moodsOf(lines[id], lang);
+        expect(moods.length, `${id} ${lang}`).toBe(spoken(id, lang));
+        for (const sentence of moods) {
+          expect(sentence[own], id).toBeTruthy();
+          for (const [actor, mood] of Object.entries(sentence)) expect(Object.keys(posesOf[actor]), `${id} ${actor}`).toContain(mood);
+        }
+      }
+    }
+  });
+
+  // The gap beside the card is 81 units of Pip's painting and 109 of the horn's at every size; they also sway a little.
+  test.each([['pip', ['pip-body', 'pip-rotor-left', 'pip-rotor-right'], [757, 540], 45], ['horn', ['horn'], [321, 1500], 70]])(
+    'no mood moves %s against the card', async (id, pictures, [ox, oy], room) => {
+      const outline = [];
+      for (const picture of pictures) {
+        const file = fileURLToPath(new URL(`../../tools/playtest-p1/figures/${picture}.webp`, import.meta.url));
+        const { data, info } = await sharp(file).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+        for (let y = 0; y < Math.min(info.height, 1477); y += 4) for (let x = 0; x < info.width; x += 4) if (data[y * info.width + x] > 40) outline.push([x - ox, y - oy]);
+      }
+      const [left, , width] = cutouts[id];
+      const rad = Math.PI / 180;
+      for (const [mood, { x, turn, size = 1, wide = size, tall = size, bend = 0 }] of Object.entries(poses[id])) {
+        // Pip acts mirrored at the right of the card, where the painting's left side is next to it.
+        for (const side of id === 'pip' ? [1, -1] : [1]) {
+          const reach = outline.reduce((most, [px, py]) => {
+            const [sx, sy] = [px * wide, py * tall];
+            const at = ox + side * x + (sx - Math.tan(bend * rad) * sy) * Math.cos(turn * rad) - sy * Math.sin(side * turn * rad);
+            return Math.max(most, side > 0 ? at - left - width : left - at);
+          }, -Infinity);
+          expect(reach, `${mood} ${side}`).toBeLessThan(room);
+        }
+      }
+    });
+
+  test('both languages end a line in the same mood', () => {
+    for (const id of scripted) expect(moodsOf(lines[id], 'en').at(-1), id).toEqual(moodsOf(lines[id], 'de').at(-1));
   });
 });
 

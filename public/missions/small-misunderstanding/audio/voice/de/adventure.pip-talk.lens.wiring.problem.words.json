@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Der",
+  "start": 0.04,
+  "end": 0.26
+ },
+ {
+  "w": "Sender",
+  "start": 0.26,
+  "end": 0.62
+ },
+ {
+  "w": "hat",
+  "start": 0.62,
+  "end": 0.84
+ },
+ {
+  "w": "leider",
+  "start": 0.84,
+  "end": 1.2
+ },
+ {
+  "w": "immer",
+  "start": 1.2,
+  "end": 1.54
+ },
+ {
+  "w": "noch",
+  "start": 1.54,
+  "end": 1.78
+ },
+ {
+  "w": "keinen",
+  "start": 1.78,
+  "end": 2.15
+ },
+ {
+  "w": "Strom.",
+  "start": 2.15,
+  "end": 2.42
+ }
+]

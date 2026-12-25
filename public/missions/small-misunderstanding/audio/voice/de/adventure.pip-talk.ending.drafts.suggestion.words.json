@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Wer",
+  "start": 0.17,
+  "end": 0.45
+ },
+ {
+  "w": "„Hier",
+  "start": 0.45,
+  "end": 0.76
+ },
+ {
+  "w": "ist",
+  "start": 0.76,
+  "end": 1.04
+ },
+ {
+  "w": "nichts“",
+  "start": 1.04,
+  "end": 1.43
+ },
+ {
+  "w": "sagt,",
+  "start": 1.43,
+  "end": 1.75
+ },
+ {
+  "w": "hat",
+  "start": 1.75,
+  "end": 2.02
+ },
+ {
+  "w": "etwas.",
+  "start": 2.02,
+  "end": 2.45
+ },
+ {
+  "w": "Alte",
+  "start": 2.68,
+  "end": 3.01
+ },
+ {
+  "w": "Ermittlerregel.",
+  "start": 3.01,
+  "end": 3.86
+ },
+ {
+  "w": "Von",
+  "start": 4.05,
+  "end": 4.31
+ },
+ {
+  "w": "mir.",
+  "start": 4.31,
+  "end": 4.57
+ }
+]

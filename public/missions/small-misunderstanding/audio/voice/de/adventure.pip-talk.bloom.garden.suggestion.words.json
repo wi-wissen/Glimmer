@@ -1,0 +1,47 @@
+[
+ {
+  "w": "Da",
+  "start": 0.01,
+  "end": 0.19
+ },
+ {
+  "w": "möchte",
+  "start": 0.19,
+  "end": 0.55
+ },
+ {
+  "w": "jemand",
+  "start": 0.55,
+  "end": 0.9
+ },
+ {
+  "w": "gegossen",
+  "start": 0.9,
+  "end": 1.38
+ },
+ {
+  "w": "werden.",
+  "start": 1.38,
+  "end": 1.73
+ },
+ {
+  "w": "Ranke",
+  "start": 1.98,
+  "end": 2.3
+ },
+ {
+  "w": "meine",
+  "start": 2.3,
+  "end": 2.62
+ },
+ {
+  "w": "ich",
+  "start": 2.62,
+  "end": 2.82
+ },
+ {
+  "w": "nicht.",
+  "start": 2.82,
+  "end": 3.07
+ }
+]

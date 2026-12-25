@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Im",
+  "start": 0.23,
+  "end": 0.4
+ },
+ {
+  "w": "Kabinett",
+  "start": 0.4,
+  "end": 0.84
+ },
+ {
+  "w": "sind",
+  "start": 0.84,
+  "end": 1.06
+ },
+ {
+  "w": "hinten",
+  "start": 1.06,
+  "end": 1.39
+ },
+ {
+  "w": "ein",
+  "start": 1.39,
+  "end": 1.58
+ },
+ {
+  "w": "paar",
+  "start": 1.58,
+  "end": 1.8
+ },
+ {
+  "w": "Fächer",
+  "start": 1.8,
+  "end": 2.13
+ },
+ {
+  "w": "aufgesprungen.",
+  "start": 2.13,
+  "end": 2.77
+ },
+ {
+  "w": "Da",
+  "start": 3.18,
+  "end": 3.32
+ },
+ {
+  "w": "habe",
+  "start": 3.32,
+  "end": 3.54
+ },
+ {
+  "w": "ich",
+  "start": 3.54,
+  "end": 3.69
+ },
+ {
+  "w": "noch",
+  "start": 3.69,
+  "end": 3.87
+ },
+ {
+  "w": "nicht",
+  "start": 3.87,
+  "end": 4.07
+ },
+ {
+  "w": "nachgesehen.",
+  "start": 4.07,
+  "end": 4.53
+ }
+]

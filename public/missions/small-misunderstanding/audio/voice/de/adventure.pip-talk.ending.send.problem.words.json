@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Alles",
+  "start": 0.28,
+  "end": 0.68
+ },
+ {
+  "w": "ist",
+  "start": 0.68,
+  "end": 1.02
+ },
+ {
+  "w": "bereit.",
+  "start": 1.02,
+  "end": 1.44
+ },
+ {
+  "w": "Es",
+  "start": 1.65,
+  "end": 1.83
+ },
+ {
+  "w": "fehlt",
+  "start": 1.83,
+  "end": 2.09
+ },
+ {
+  "w": "nur",
+  "start": 2.09,
+  "end": 2.29
+ },
+ {
+  "w": "noch",
+  "start": 2.29,
+  "end": 2.52
+ },
+ {
+  "w": "ein",
+  "start": 2.52,
+  "end": 2.72
+ },
+ {
+  "w": "einziger",
+  "start": 2.72,
+  "end": 3.18
+ },
+ {
+  "w": "Knopfdruck.",
+  "start": 3.18,
+  "end": 3.64
+ }
+]

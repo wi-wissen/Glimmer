@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Hier",
+  "start": 0.04,
+  "end": 0.28
+ },
+ {
+  "w": "gibt",
+  "start": 0.28,
+  "end": 0.52
+ },
+ {
+  "w": "es",
+  "start": 0.52,
+  "end": 0.7
+ },
+ {
+  "w": "angeblich",
+  "start": 0.7,
+  "end": 1.22
+ },
+ {
+  "w": "nichts",
+  "start": 1.22,
+  "end": 1.52
+ },
+ {
+  "w": "zu",
+  "start": 1.52,
+  "end": 1.69
+ },
+ {
+  "w": "sehen.",
+  "start": 1.69,
+  "end": 2.02
+ },
+ {
+  "w": "Also",
+  "start": 2.33,
+  "end": 2.65
+ },
+ {
+  "w": "schaue",
+  "start": 2.65,
+  "end": 2.96
+ },
+ {
+  "w": "ich",
+  "start": 2.96,
+  "end": 3.17
+ },
+ {
+  "w": "erst",
+  "start": 3.17,
+  "end": 3.42
+ },
+ {
+  "w": "recht",
+  "start": 3.42,
+  "end": 3.7
+ },
+ {
+  "w": "hin.",
+  "start": 3.7,
+  "end": 3.91
+ }
+]

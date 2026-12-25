@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Du",
+  "start": 0.04,
+  "end": 0.22
+ },
+ {
+  "w": "bist",
+  "start": 0.22,
+  "end": 0.46
+ },
+ {
+  "w": "angemeldet,",
+  "start": 0.46,
+  "end": 1.07
+ },
+ {
+  "w": "und",
+  "start": 1.07,
+  "end": 1.27
+ },
+ {
+  "w": "mein",
+  "start": 1.27,
+  "end": 1.51
+ },
+ {
+  "w": "Scanner",
+  "start": 1.51,
+  "end": 1.9
+ },
+ {
+  "w": "läuft",
+  "start": 1.9,
+  "end": 2.17
+ },
+ {
+  "w": "wieder.",
+  "start": 2.17,
+  "end": 2.53
+ },
+ {
+  "w": "Das",
+  "start": 2.86,
+  "end": 3.08
+ },
+ {
+  "w": "Wichtigste",
+  "start": 3.08,
+  "end": 3.65
+ },
+ {
+  "w": "ist",
+  "start": 3.65,
+  "end": 3.87
+ },
+ {
+  "w": "also",
+  "start": 3.87,
+  "end": 4.19
+ },
+ {
+  "w": "erledigt.",
+  "start": 4.19,
+  "end": 4.69
+ }
+]

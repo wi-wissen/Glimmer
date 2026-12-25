@@ -20,7 +20,6 @@
           role="img" :aria-label="playtest.registered ? playtest.arrivalUi.ready : playtest.arrivalUi.unpowered"></span>
       </button>
     </div>
-    <PipAdvice ref="advice" :topic="playtest.helpTopic" />
     <div class="guide" :class="{ listing, replay }">
       <div role="status">
         <strong>{{ ui.objective }}{{ progress }}</strong>
@@ -40,17 +39,16 @@
 
 <script>
 import { DoorOpen, Maximize, Minimize, Orbit, Settings, Rocket, Telescope } from 'lucide-vue-next';
-import PipAdvice from './PipAdvice.vue';
 import PipPortrait from './PipPortrait.vue';
 
 export default {
   name: 'PanelFrame',
-  components: { DoorOpen, Maximize, Minimize, Orbit, Settings, Rocket, Telescope, PipAdvice, PipPortrait },
+  components: { DoorOpen, Maximize, Minimize, Orbit, Settings, Rocket, Telescope, PipPortrait },
   inject: ['game', 'playtest'],
   props: { progress: { type: String, default: '' }, listing: Boolean, replay: Boolean, title: { type: String, required: true }, hint: String, back: String,
     /** `pip` or `case`: the control that a line is about. */
     spotlight: String,
-    /** What Pip does without an item in the player's hand: give `tips` on the current task, point at a `search` target,
+    /** What Pip does without an item in the player's hand: ask which open problem needs `tips`, point at a `search` target,
      *  just `talk`, or `wait` until he can help again. */
     pip: { type: String, default: 'tips' },
     /** During a search: how far Pip has recovered from his last hint (0…1), shown as a ring around him. */
@@ -69,15 +67,15 @@ export default {
       if (this.free) return null;
       if (this.showing || this.pip === 'talk') return () => this.$emit('companion');
       if (this.pip === 'search') return () => this.$emit('hint');
-      if (this.pip === 'tips' && this.game.roomSession.dialogue.refs.guidance[this.playtest.helpTopic]) return this.openAdvice;
+      if (this.pip === 'tips' && this.playtest.pipTalk) return this.askPip;
       return null;
     },
     held() { return this.playtest.conversing || null; },
   },
   methods: {
-    openAdvice() {
+    askPip() {
       this.$emit('ask');
-      this.$refs.advice.open();
+      this.playtest.askPip();
     },
   },
 };

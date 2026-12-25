@@ -40,7 +40,7 @@ function atJsonPointer(location) {
 
 describe('P5.2 shared dialogue catalogue', () => {
   it('covers the effective spoken and character-attributed lines in both languages', () => {
-    expect(Object.keys(lines)).toHaveLength(430);
+    expect(Object.keys(lines)).toHaveLength(503);
     expect(Object.values(lines).filter(line => line.triggers.some(({ event }) => event === 'speaker-example'))).toHaveLength(55);
     for (const line of Object.values(lines)) {
       expect(lines[line.id]).toBe(line);
@@ -60,7 +60,8 @@ describe('P5.2 shared dialogue catalogue', () => {
     );
     expect(Object.keys(lines)).not.toContain('observation-deck.dark-corner-without');
     expect(Object.keys(lines)).not.toContain('intro.ship-start');
-    expect(Object.keys(refs.guidance)).not.toContain('search');
+    // Pip gives tips on everything else in a conversation of his own (pipTalk.test.js).
+    expect(Object.keys(refs.guidance)).toEqual(['sliders', 'wiring']);
   });
 
   it('indexes each handover by event and binds it to its line, giver and inventory item', () => {
@@ -108,8 +109,8 @@ describe('P5.2 shared dialogue catalogue', () => {
     expect(before.grants.map(({ itemId }) => itemId)).toEqual(['lodestone']);
     expect(before.lines.map(id => lines[id].text.de).join(' ')).not.toMatch(/Stimmgabel/);
     expect(fixture.lowerDeck.events[lend].grants.map(({ itemId }) => itemId)).toEqual(['tuning-fork']);
-    const [ask] = fixture.dialogue.conversations['cabinet.register-lend-talk'].nodes.questions.choices;
-    expect(ask).toMatchObject({ effect: 'lend', next: null });
+    const ask = fixture.dialogue.conversations['cabinet.register-talk'].nodes.questions.choices.find(({ id }) => id === 'borrow-fork');
+    expect(ask).toMatchObject({ when: 'forkToAsk', effect: 'lend', next: null });
     expect(lines[ask.labelId].text.de).toMatch(/Stimmgabel/);
     const { cabinet } = fixture.rooms;
     expect(cabinet.items.map(({ id }) => id)).not.toContain('monocle');
@@ -150,7 +151,6 @@ describe('P5.2 shared dialogue catalogue', () => {
   });
 
   it('keeps alternate replies, guidance levels, inspections and repeated triggers identifiable', () => {
-    expect(refs.guidance.returnWith).toEqual(refs.guidance.carry);
     // Flick's clue plays in a scene, when the mount is looked at again and when Flick is asked.
     expect(lines[refs.story.emptyMount].triggers.map(({ event }) => event)).toEqual(['story-beat', 'story-reaction', 'story-reaction']);
     expect(refs.guidance.wiring).toHaveLength(3);

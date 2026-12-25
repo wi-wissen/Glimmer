@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Im",
+  "start": 0.15,
+  "end": 0.34
+ },
+ {
+  "w": "Arboretum",
+  "start": 0.34,
+  "end": 0.92
+ },
+ {
+  "w": "leuchtet",
+  "start": 0.92,
+  "end": 1.35
+ },
+ {
+  "w": "sogar",
+  "start": 1.35,
+  "end": 1.68
+ },
+ {
+  "w": "das",
+  "start": 1.68,
+  "end": 1.9
+ },
+ {
+  "w": "Grünzeug.",
+  "start": 1.9,
+  "end": 2.32
+ },
+ {
+  "w": "So",
+  "start": 2.47,
+  "end": 2.64
+ },
+ {
+  "w": "etwas",
+  "start": 2.64,
+  "end": 2.95
+ },
+ {
+  "w": "könnten",
+  "start": 2.95,
+  "end": 3.32
+ },
+ {
+  "w": "wir",
+  "start": 3.32,
+  "end": 3.52
+ },
+ {
+  "w": "gebrauchen.",
+  "start": 3.52,
+  "end": 4.03
+ }
+]

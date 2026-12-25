@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Register",
+  "start": 0.03,
+  "end": 0.56
+ },
+ {
+  "w": "sammelt",
+  "start": 0.56,
+  "end": 0.98
+ },
+ {
+  "w": "nicht",
+  "start": 0.98,
+  "end": 1.27
+ },
+ {
+  "w": "gern",
+  "start": 1.27,
+  "end": 1.53
+ },
+ {
+  "w": "allein.",
+  "start": 1.53,
+  "end": 1.92
+ },
+ {
+  "w": "Und",
+  "start": 2.05,
+  "end": 2.26
+ },
+ {
+  "w": "schon",
+  "start": 2.26,
+  "end": 2.53
+ },
+ {
+  "w": "gar",
+  "start": 2.53,
+  "end": 2.73
+ },
+ {
+  "w": "nicht",
+  "start": 2.73,
+  "end": 3.0
+ },
+ {
+  "w": "ohne",
+  "start": 3.0,
+  "end": 3.3
+ },
+ {
+  "w": "Liste.",
+  "start": 3.3,
+  "end": 3.62
+ }
+]

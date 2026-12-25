@@ -209,7 +209,8 @@
       {
         "id": "sound",
         "label": "stillgrund.opening.choice.sound",
-        "response": "stillgrund.opening.ship-sound"
+        "response": "stillgrund.opening.ship-sound",
+        "when": "consoleUnknown"
       },
       {
         "id": "cake",
@@ -219,7 +220,8 @@
       {
         "id": "start",
         "label": "stillgrund.opening.choice.start",
-        "response": "stillgrund.opening.pip-start"
+        "response": "stillgrund.opening.pip-start",
+        "when": "justArrived"
       }
     ]
   },

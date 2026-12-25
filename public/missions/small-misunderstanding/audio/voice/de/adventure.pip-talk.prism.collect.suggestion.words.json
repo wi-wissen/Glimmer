@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Jetzt",
+  "start": 0.12,
+  "end": 0.38
+ },
+ {
+  "w": "ist",
+  "start": 0.38,
+  "end": 0.58
+ },
+ {
+  "w": "endlich",
+  "start": 0.58,
+  "end": 0.94
+ },
+ {
+  "w": "Licht",
+  "start": 0.94,
+  "end": 1.2
+ },
+ {
+  "w": "in",
+  "start": 1.2,
+  "end": 1.37
+ },
+ {
+  "w": "der",
+  "start": 1.37,
+  "end": 1.56
+ },
+ {
+  "w": "Ecke.",
+  "start": 1.56,
+  "end": 1.84
+ },
+ {
+  "w": "Hinsehen",
+  "start": 2.2,
+  "end": 2.59
+ },
+ {
+  "w": "solltest",
+  "start": 2.59,
+  "end": 2.93
+ },
+ {
+  "w": "aber",
+  "start": 2.93,
+  "end": 3.17
+ },
+ {
+  "w": "lieber",
+  "start": 3.17,
+  "end": 3.45
+ },
+ {
+  "w": "du,",
+  "start": 3.45,
+  "end": 3.59
+ },
+ {
+  "w": "ich",
+  "start": 3.86,
+  "end": 4.04
+ },
+ {
+  "w": "habe",
+  "start": 4.04,
+  "end": 4.28
+ },
+ {
+  "w": "nur",
+  "start": 4.28,
+  "end": 4.45
+ },
+ {
+  "w": "ein",
+  "start": 4.45,
+  "end": 4.62
+ },
+ {
+  "w": "Auge.",
+  "start": 4.62,
+  "end": 4.86
+ }
+]

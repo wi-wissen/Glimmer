@@ -1,4 +1,5 @@
 import { allItemsFound } from '../../src/engine/progress.js';
+import { openChoices, startDialogue } from '../../src/engine/dialogue.js';
 import { laterSearch } from '../../src/engine/roomVisit.js';
 
 /** Search orders shown at once; the rest of a longer search waits its turn. */
@@ -8,7 +9,7 @@ const liftSpots = fixture => Object.fromEntries(fixture.lowerDeck.lift.fixtures.
 
 /** What the preview knows about a run: the facts its next task, its helpers and its script entries depend on. */
 export function factsOf(fixture, { save, upper }) {
-  const { goal, echo, garden, transfer, circuit, lowerDeck: { lift, beats } } = fixture;
+  const { goal, echo, garden, transfer, circuit, lowerDeck: { lift, beats, events } } = fixture;
   const { story } = save;
   const { 'lift-grille': grille, 'lift-panel': panel } = liftSpots(fixture);
   const owned = [...save.inventory, ...save.consumed].map(({ id }) => id);
@@ -44,7 +45,15 @@ export function factsOf(fixture, { save, upper }) {
   };
   facts.liftReady = facts.used(lift.place).includes(panel.id);
   facts.keyTrapped = !facts.used(lift.place).includes(grille.id);
+  /** The key still lies behind the grille, and the player has seen it. */
+  facts.liftStuck = facts.liftInspected && facts.keyTrapped;
   facts.listClosed = !facts.searchDone(echo.room);
+  facts.listDone = !facts.listClosed;
+  /** Register is still looking for the fork, too. */
+  facts.forkMissing = facts.forkNeeded && facts.listClosed;
+  /** Nobody has shown the player round the Core, or anything else on board. */
+  facts.consoleUnknown = !story.heard.some(id => events[id].room === goal.room);
+  facts.justArrived = !story.heard.length;
   // The sound has changed the room, and what fell out is not collected yet.
   const later = laterSearch(fixture.rooms[echo.room], save, echo.search);
   facts.changed = later.open && !later.finished && !story.quiet;
@@ -55,7 +64,7 @@ export function factsOf(fixture, { save, upper }) {
   return facts;
 }
 
-/** What the player should do next. It picks the task in the bar, Pip's help and the line on entering a room. */
+/** What the player should do next. It picks the task in the bar. Pip helps with every open one (pipTalk.js). */
 export function objectiveOf(fixture, state) {
   const facts = factsOf(fixture, state);
   const { goal, echo } = fixture;
@@ -77,12 +86,6 @@ export function objectiveOf(fixture, state) {
   if (atLift || (facts.soundDone && !facts.liftReady)) return facts.carries(liftSpots(fixture)['lift-panel'].needs) ? 'liftKey' : facts.liftInspected ? 'lift' : 'liftLocked';
   if (facts.soundDone) return 'ascend';
   return soundObjective(fixture, facts, state.save.searching);
-}
-
-/** Without the magnet, the hints for the lift end differently. */
-export function helpTopicOf(fixture, state) {
-  const objective = objectiveOf(fixture, state);
-  return objective === 'lift' && !factsOf(fixture, state).carries(liftSpots(fixture)['lift-grille'].needs) ? 'liftNoMagnet' : objective;
 }
 
 function soundObjective({ goal: { room, interaction, needs } }, facts, searching) {
@@ -123,20 +126,28 @@ function missingRing({ circuit, recipe: { inputs } }, facts) {
   return missing ? (facts.soundDone ? 'missingRing' : 'missingRingSound') : null;
 }
 
-/** The conversation someone offers in this state, and which of its replies fit. */
+/** The replies that fit what the player has seen and done. The others stay out of the conversation. */
+export function knownReplies(dialogue, facts) {
+  const { questions } = dialogue.nodes;
+  const choices = questions.choices.map(choice => ({ ...choice, hidden: Boolean(choice.when) && !facts[choice.when] }));
+  const prompt = Object.keys(dialogue.prompts ?? {}).find(fact => facts[fact]);
+  const line = prompt ? dialogue.prompts[prompt] : questions.line;
+  return { ...dialogue, nodes: { questions: { ...questions, line, choices } } };
+}
+
+/** Is there still something to say, after what was said before (`saved`)? */
+export const repliesLeft = (dialogue, saved) => openChoices(dialogue, startDialogue(dialogue, saved)).some(({ choice }) => !choice.hidden);
+
+/** The conversation someone offers in this state, with the replies that fit. */
 export function storyTalkOf({ goal, echo, garden, transfer, dialogue: { conversations } }, facts) {
   let id = null;
   if (facts.location === goal.room && !facts.soundDone) id = 'core.ship-talk';
-  else if (facts.location === echo.room && facts.forkToAsk) id = 'cabinet.register-lend-talk';
-  else if (facts.location === echo.room && facts.listClosed) id = 'cabinet.register-talk';
-  else if (facts.location === echo.room && facts.changed) id = 'cabinet.register-resonance-talk';
-  else if (facts.location === garden.room && facts.searchDone(garden.room) && !facts.watered) id = 'arboretum.ranke-talk';
+  else if (facts.location === echo.room) id = facts.changed ? 'cabinet.register-resonance-talk' : 'cabinet.register-talk';
+  else if (facts.location === garden.room && facts.searchDone(garden.room)) id = 'arboretum.ranke-talk';
   else if (facts.location === transfer.room && facts.caught) {
     if (!facts.confessed) id = 'observation-deck.drafts-talk';
     else if (!facts.wound) id = 'observation-deck.ready-to-send-talk';
     else if (facts.replied && !facts.complete) id = 'observation-deck.reply-talk';
   }
-  if (!id) return null;
-  const known = { ...facts, liftInspected: facts.liftInspected && !facts.liftReady };
-  return { id, dialogue: conversations[id], open: choice => !choice.when || known[choice.when] };
+  return id && { id, dialogue: knownReplies(conversations[id], facts) };
 }

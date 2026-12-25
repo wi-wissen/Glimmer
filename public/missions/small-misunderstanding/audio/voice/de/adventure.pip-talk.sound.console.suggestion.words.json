@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Wir",
+  "start": 0.03,
+  "end": 0.27
+ },
+ {
+  "w": "haben",
+  "start": 0.27,
+  "end": 0.64
+ },
+ {
+  "w": "so",
+  "start": 0.64,
+  "end": 0.84
+ },
+ {
+  "w": "schön",
+  "start": 0.84,
+  "end": 1.14
+ },
+ {
+  "w": "aufgeräumt.",
+  "start": 1.14,
+  "end": 1.75
+ },
+ {
+  "w": "Jetzt",
+  "start": 1.92,
+  "end": 2.18
+ },
+ {
+  "w": "sollten",
+  "start": 2.18,
+  "end": 2.55
+ },
+ {
+  "w": "wir",
+  "start": 2.55,
+  "end": 2.75
+ },
+ {
+  "w": "auch",
+  "start": 2.75,
+  "end": 2.98
+ },
+ {
+  "w": "nachsehen,",
+  "start": 2.98,
+  "end": 3.46
+ },
+ {
+  "w": "was",
+  "start": 3.46,
+  "end": 3.66
+ },
+ {
+  "w": "darunter",
+  "start": 3.66,
+  "end": 4.12
+ },
+ {
+  "w": "war.",
+  "start": 4.12,
+  "end": 4.31
+ }
+]

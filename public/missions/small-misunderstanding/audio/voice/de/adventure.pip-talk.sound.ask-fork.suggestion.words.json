@@ -1,0 +1,92 @@
+[
+ {
+  "w": "Die",
+  "start": 0.02,
+  "end": 0.2
+ },
+ {
+  "w": "Stimmgabel",
+  "start": 0.2,
+  "end": 0.67
+ },
+ {
+  "w": "haben",
+  "start": 0.67,
+  "end": 0.95
+ },
+ {
+  "w": "wir",
+  "start": 0.95,
+  "end": 1.13
+ },
+ {
+  "w": "doch",
+  "start": 1.13,
+  "end": 1.42
+ },
+ {
+  "w": "vorhin",
+  "start": 1.42,
+  "end": 1.73
+ },
+ {
+  "w": "schon",
+  "start": 1.73,
+  "end": 1.96
+ },
+ {
+  "w": "gesehen.",
+  "start": 1.96,
+  "end": 2.34
+ },
+ {
+  "w": "Da",
+  "start": 2.54,
+  "end": 2.69
+ },
+ {
+  "w": "wussten",
+  "start": 2.69,
+  "end": 3.02
+ },
+ {
+  "w": "wir",
+  "start": 3.02,
+  "end": 3.2
+ },
+ {
+  "w": "nur",
+  "start": 3.2,
+  "end": 3.37
+ },
+ {
+  "w": "noch",
+  "start": 3.37,
+  "end": 3.57
+ },
+ {
+  "w": "nicht,",
+  "start": 3.57,
+  "end": 3.79
+ },
+ {
+  "w": "wie",
+  "start": 3.89,
+  "end": 4.09
+ },
+ {
+  "w": "wichtig",
+  "start": 4.09,
+  "end": 4.46
+ },
+ {
+  "w": "sie",
+  "start": 4.46,
+  "end": 4.65
+ },
+ {
+  "w": "ist.",
+  "start": 4.65,
+  "end": 4.84
+ }
+]

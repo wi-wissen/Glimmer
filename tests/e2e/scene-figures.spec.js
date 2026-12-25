@@ -1,7 +1,7 @@
 import { expect, test } from './previewTest.js';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
 import { places } from '../../tools/playtest-p1/figures/stage.js';
-import { finishArrivalLines, findArrivalTools, selectScannerCell } from './arrivalRoute.js';
+import { endLine, finishArrivalLines, findArrivalTools, selectScannerCell } from './arrivalRoute.js';
 import {
   advanceUntil, bubble, card, checkFigure, expectLayout, expectSpeaker, goto, overlay, replies, speakingFigure, talk, tick, untilReplies,
 } from './dialogueHelpers.js';
@@ -76,7 +76,7 @@ for (const [width, height] of sizes) {
   });
 }
 
-test('guests take turns at the left of the card on the observation deck, without moving the camera', async ({ page }) => {
+test('the ship and Pip share the observation deck, without moving the camera', async ({ page }) => {
   await page.clock.install();
   await goto(page, '/?encounter=deck-ship&lang=de');
   for (const [width, height] of sizes) {
@@ -114,7 +114,7 @@ for (const [encounter, expected] of Object.entries({
       const { display, left } = getComputedStyle(el, '::before');
       return display === 'none' ? null : parseFloat(left);
     });
-    const speaking = page.locator('.speaking[data-figure], .remark .guest:not(.guest-leave-active)');
+    const speaking = page.locator('.speaking[data-figure]:not(.guest-leave-active)');
     if (encounter === 'cabinet') await openCabinet(page);
     else await page.goto(`/?encounter=${encounter}&lang=de`);
     await expect(page.locator('.glimmer-scene')).toBeVisible();
@@ -167,14 +167,14 @@ test('the ship greets from its horn in the corridor while Pip joins beside the c
   // Labels of controls would grow with the picture.
   await expect(page.locator('.lift.out-of-service span')).toHaveCSS('opacity', '0');
   await page.screenshot({ path: testInfo.outputPath('ship.png') });
-  await bubble(page).click();
+  await endLine(bubble(page));
   await expect(page.locator(`[data-line="${fixture.arrival.sequences.welcome[1]}"]`)).toBeVisible();
   expect(await zoomOf(passage)).toBeCloseTo(places.ship.zoom, 2);
-  await bubble(page).click();
+  await endLine(bubble(page));
   await expectSpeaker(page, 'pip');
   expect(await zoomOf(passage)).toBeGreaterThan(1);
   expect(await zoomOf(passage)).toBeLessThan(places.ship.zoom - .5);
-  await bubble(page).click();
+  await endLine(bubble(page));
   await expect(overlay(page)).toHaveCount(0);
   expect(await zoomOf(passage)).toBe(1);
   await expect(page.locator('.lift.out-of-service span')).toHaveCSS('opacity', '1');
@@ -190,10 +190,10 @@ test('story scenes keep the camera with the figure of the room, and the lift has
   await expect(speakingFigure(page)).toHaveAttribute('data-figure', 'horn');
   const wide = await zoomOf(scene);
   expect(wide).toBeLessThan(places.register.zoom - .1);
-  await bubble(page).click();
+  await endLine(bubble(page));
   await expectSpeaker(page, 'register');
   expect(await zoomOf(scene)).toBeCloseTo(places.register.zoom, 2);
-  while (await bubble(page).count()) await bubble(page).click();
+  while (await bubble(page).count()) await endLine(bubble(page));
   expect(await zoomOf(scene)).toBe(1);
   await leave(page);
   await page.locator('.lift').click();

@@ -197,10 +197,11 @@ export function loadFixture(publicDir = defaultPublic, definition = readJson(fix
   ]));
   const inventory = [...items.values()].filter(item => item.inventory).map(item => item.id).concat(panel.needs, recipe.output);
   const guidance = readSource(fileURLToPath(new URL('./guidance.json', import.meta.url)));
+  const pipTalk = readSource(fileURLToPath(new URL('./pipTalk.json', import.meta.url)));
   const examples = readSource(fileURLToPath(new URL('./dialogues.json', import.meta.url)));
   const reactions = readSource(fileURLToPath(new URL('./reactions.json', import.meta.url)));
   const dialogue = createDialogueCatalogue({
-    definition, mission, roomIds, texts: sourceTexts, uiTexts, interactions, inventory, guidance, examples, arrival, lowerDeck, decks, reactions,
+    definition, mission, roomIds, texts: sourceTexts, uiTexts, interactions, inventory, guidance, pipTalk, examples, arrival, lowerDeck, decks, reactions,
     voiceWords(lang, lineId) {
       const base = source(`audio/voice/${lang}/${lineId}`);
       const timing = `${base}.words.json`;

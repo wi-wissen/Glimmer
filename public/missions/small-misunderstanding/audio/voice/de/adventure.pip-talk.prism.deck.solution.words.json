@@ -1,0 +1,102 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.04,
+  "end": 0.24
+ },
+ {
+  "w": "auf",
+  "start": 0.24,
+  "end": 0.43
+ },
+ {
+  "w": "dem",
+  "start": 0.43,
+  "end": 0.62
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.62,
+  "end": 1.06
+ },
+ {
+  "w": "zum",
+  "start": 1.06,
+  "end": 1.25
+ },
+ {
+  "w": "Aussichtsdeck",
+  "start": 1.25,
+  "end": 1.84
+ },
+ {
+  "w": "und",
+  "start": 1.84,
+  "end": 2.23
+ },
+ {
+  "w": "finde",
+  "start": 2.23,
+  "end": 2.62
+ },
+ {
+  "w": "alles",
+  "start": 2.62,
+  "end": 2.93
+ },
+ {
+  "w": "auf",
+  "start": 2.93,
+  "end": 3.12
+ },
+ {
+  "w": "der",
+  "start": 3.12,
+  "end": 3.31
+ },
+ {
+  "w": "Liste.",
+  "start": 3.31,
+  "end": 3.61
+ },
+ {
+  "w": "Danach",
+  "start": 3.91,
+  "end": 4.24
+ },
+ {
+  "w": "kümmern",
+  "start": 4.24,
+  "end": 4.68
+ },
+ {
+  "w": "wir",
+  "start": 4.68,
+  "end": 4.86
+ },
+ {
+  "w": "uns",
+  "start": 4.86,
+  "end": 5.05
+ },
+ {
+  "w": "um",
+  "start": 5.05,
+  "end": 5.21
+ },
+ {
+  "w": "die",
+  "start": 5.21,
+  "end": 5.39
+ },
+ {
+  "w": "dunkle",
+  "start": 5.39,
+  "end": 5.72
+ },
+ {
+  "w": "Ecke.",
+  "start": 5.72,
+  "end": 5.98
+ }
+]

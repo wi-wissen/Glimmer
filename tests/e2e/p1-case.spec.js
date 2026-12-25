@@ -1,4 +1,5 @@
 import { expect, test } from './previewTest.js';
+import { endLine } from './arrivalRoute.js';
 import { fixture, searchReward } from './playthroughRoute.js';
 import { learnAboutFork, cabinetFinds, openList, toolCase, clickItem, start, enter, leave } from './p1Helpers.js';
 
@@ -12,7 +13,7 @@ const savedItems = page => page.evaluate(() => {
 /** Hear the lines of a story beat until the given one has been said. */
 async function hearUntil(page, lines, last) {
   for (const id of lines.slice(0, lines.indexOf(last) + 1)) {
-    await page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`).click();
+    await endLine(page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`));
   }
 }
 

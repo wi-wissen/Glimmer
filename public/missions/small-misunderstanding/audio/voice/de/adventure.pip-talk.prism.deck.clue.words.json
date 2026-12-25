@@ -1,0 +1,97 @@
+[
+ {
+  "w": "Es",
+  "start": 0.1,
+  "end": 0.3
+ },
+ {
+  "w": "funkelt",
+  "start": 0.3,
+  "end": 0.72
+ },
+ {
+  "w": "ganz",
+  "start": 0.72,
+  "end": 0.97
+ },
+ {
+  "w": "hinten",
+  "start": 0.97,
+  "end": 1.36
+ },
+ {
+  "w": "in",
+  "start": 1.36,
+  "end": 1.55
+ },
+ {
+  "w": "einer",
+  "start": 1.55,
+  "end": 1.91
+ },
+ {
+  "w": "dunklen",
+  "start": 1.91,
+  "end": 2.33
+ },
+ {
+  "w": "Ecke.",
+  "start": 2.33,
+  "end": 2.65
+ },
+ {
+  "w": "Das",
+  "start": 3.26,
+  "end": 3.51
+ },
+ {
+  "w": "Schiff",
+  "start": 3.51,
+  "end": 3.87
+ },
+ {
+  "w": "möchte",
+  "start": 3.87,
+  "end": 4.3
+ },
+ {
+  "w": "dort",
+  "start": 4.3,
+  "end": 4.58
+ },
+ {
+  "w": "aber",
+  "start": 4.58,
+  "end": 4.94
+ },
+ {
+  "w": "erst",
+  "start": 4.94,
+  "end": 5.22
+ },
+ {
+  "w": "Licht",
+  "start": 5.22,
+  "end": 5.54
+ },
+ {
+  "w": "haben,",
+  "start": 5.54,
+  "end": 5.93
+ },
+ {
+  "w": "wenn",
+  "start": 6.02,
+  "end": 6.2
+ },
+ {
+  "w": "aufgeräumt",
+  "start": 6.2,
+  "end": 6.6
+ },
+ {
+  "w": "ist.",
+  "start": 6.6,
+  "end": 6.75
+ }
+]

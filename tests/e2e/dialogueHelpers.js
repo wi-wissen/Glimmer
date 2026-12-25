@@ -15,7 +15,9 @@ export const bubble = (page) => page.locator('.scene-dialogue .speech-bubble');
 /** The whole card: name and words. */
 export const card = (page) => page.locator('.scene-dialogue .speech-card');
 /** Whoever speaks is in the picture: the figure of the scene, or the guest beside the card. */
-export const speakingFigure = (page) => page.locator('.speaking[data-figure], .scene-dialogue .guest:not(.guest-leave-active)');
+export const speakingFigure = (page) => page.locator('.speaking[data-figure]:not(.guest-leave-active)');
+/** Everyone beside the card, also those who listen. */
+export const guestsOf = (page) => page.locator('.scene-dialogue .guest');
 /** The card shows this speaker with the colour of the cast, and exactly one figure speaks. */
 export async function expectSpeaker(page, id) {
   await expect(card(page)).toHaveAttribute('data-speaker', id);
@@ -103,6 +105,7 @@ export async function checkLayout(page) {
   expect(panel.y + panel.height).toBeGreaterThan(scene.y + scene.height * .85);
   expect(Math.abs(panel.x + panel.width / 2 - (scene.x + scene.width / 2))).toBeLessThan(2);
   await checkFigure(page, scene, top);
+  for (const guest of await guestsOf(page).all()) await checkFigure(page, scene, top, guest);
   for (const reply of await replies(page).all()) {
     await expect(reply).toBeInViewport({ ratio: 1, timeout: 500 });
     expect((await reply.boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -115,9 +118,11 @@ export async function checkFigure(page, scene, card, speaking = speakingFigure(p
   const id = await speaking.getAttribute('data-figure');
   if (Object.values(guests).includes(id)) {
     expect(figure.x).toBeGreaterThanOrEqual(scene.x);
+    expect(figure.x + figure.width).toBeLessThanOrEqual(scene.x + scene.width + 1);
     expect(figure.y).toBeGreaterThanOrEqual(scene.y);
     expect(figure.y + figure.height).toBeLessThanOrEqual(scene.y + scene.height + 1);
-    expect(figure.x + figure.width).toBeLessThan(card.x - 8);
+    // At the left of the card, or at its right when the left is taken.
+    expect(Math.max(card.x - figure.x - figure.width, figure.x - card.x - card.width)).toBeGreaterThan(8);
     expect(figure.height).toBeGreaterThan(70);
     return;
   }

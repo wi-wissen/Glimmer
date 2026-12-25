@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
 import { roomForVisit } from '../../src/engine/roomVisit.js';
-import { objectiveOf } from '../../tools/playtest-p1/objective.js';
+import { factsOf, knownReplies, objectiveOf, repliesLeft, storyTalkOf } from '../../tools/playtest-p1/objective.js';
 import { checkpoint, exampleRun, finishBeat, restore, snapshot } from '../../tools/playtest-p1/runs.js';
 
 const { fixture } = loadFixture();
@@ -92,6 +92,85 @@ const parts = {
     player.use(panel, panel.needs, sound ? 'lift.unlock-lift-sound-ready' : 'lift.unlock-lift');
   },
 };
+
+describe('what the player can say', () => {
+  const facts = player => factsOf(fixture, player.store.state);
+  const offered = dialogue => dialogue.nodes.questions.choices.filter(({ hidden }) => !hidden).map(({ id }) => id);
+  /** The line someone starts with, and the replies on offer. */
+  function talk(player) {
+    const { dialogue } = storyTalkOf(fixture, facts(player));
+    return [dialogue.nodes.questions.line?.lineId.split('.').at(-1), offered(dialogue)];
+  }
+  const inCabinet = (player, ...beats) => { player.enter(echo.room, ...beats); const said = talk(player); player.leave(); return said; };
+  const lookAtLift = (player) => { player.store.inspect(lowerDeck.lift.place, panel.id); player.hear('lift.first-inspection'); };
+
+  it('knows every fact that a reply or an opening line waits for', () => {
+    const known = Object.keys(facts(new Player()));
+    const talks = [fixture.dialogue.questions, ...Object.values(fixture.dialogue.conversations)];
+    for (const { prompts = {}, nodes } of talks) {
+      expect(known).toEqual(expect.arrayContaining([...Object.keys(prompts), ...nodes.questions.choices.flatMap(({ when }) => when ?? [])]));
+    }
+  });
+
+  it('mentions the fork and the lift to Register only once they are known, and as long as they are missing', () => {
+    let player = new Player();
+    expect(inCabinet(player, 'cabinet.first-visit')).toEqual(['register-questions', ['curiosity', 'search']]);
+    lookAtLift(player);
+    expect(inCabinet(player)).toEqual(['register-questions', ['lift', 'curiosity', 'search']]);
+    parts.clear(player);
+    expect(inCabinet(player)).toEqual(['register-questions', ['fork', 'lift', 'curiosity', 'search']]);
+
+    player = new Player();
+    parts.borrow(player);
+    expect(inCabinet(player, 'cabinet.return')).toEqual(['register-return', ['curiosity']]);
+    // The lift is seen only after the list is complete, and Register still listens.
+    lookAtLift(player);
+    expect(inCabinet(player)).toEqual(['register-return', ['lift', 'curiosity']]);
+    parts.clear(player);
+    expect(inCabinet(player)).toEqual(['register-more', ['lift', 'curiosity', 'borrow-fork']]);
+    player.use(grille, grille.needs, 'lift.retrieve-key');
+    expect(inCabinet(player)).toEqual(['register-more', ['curiosity', 'borrow-fork']]);
+    parts.tune(player);
+    expect(inCabinet(player, 'cabinet.echo-visit')).toEqual(['register-resonance-questions', ['compartments', 'search']]);
+    player.enter(echo.room);
+    player.tidy();
+    expect(talk(player)).toEqual(['register-return', ['curiosity']]);
+  });
+
+  it('asks the ship about the sound console only before the Core has been visited', () => {
+    const player = new Player();
+    const { questions } = fixture.dialogue;
+    const asks = () => offered(knownReplies(questions, facts(player)));
+    expect(asks()).toEqual(['signal', 'sound', 'cake', 'start']);
+    player.enter(echo.room, 'cabinet.first-visit');
+    player.leave();
+    expect(asks()).toEqual(['signal', 'sound', 'cake']);
+    player.enter(goal.room, 'core.first-visit');
+    player.leave();
+    expect(asks()).toEqual(['signal', 'cake']);
+    // Nothing is left to say once both have been answered.
+    const left = used => repliesLeft(knownReplies(questions, facts(player)), { node: 'questions', used });
+    expect(left(['questions:0'])).toBe(true);
+    expect(left(['questions:0', 'questions:2'])).toBe(false);
+  });
+
+  it('keeps Ranke’s questions open after the bloom has been watered', () => {
+    const player = new Player();
+    parts.borrow(player);
+    parts.lift(player);
+    player.store.takeLift();
+    player.hear('upper.arrival');
+    player.enter(garden.room, 'arboretum.first-visit');
+    expect(storyTalkOf(fixture, facts(player))).toBeNull();
+    player.store.markFound(garden.room, { id: garden.needs });
+    player.hear('arboretum.can-found');
+    player.search(garden.room, 'arboretum.search-complete');
+    expect(talk(player)).toEqual([undefined, ['bloom', 'sandal']]);
+    player.store.useInteraction(garden.room, { id: garden.interaction }, garden.needs);
+    player.hear('arboretum.water-plant');
+    expect(talk(player)).toEqual(['ranke-return', ['bloom', 'sandal']]);
+  });
+});
 
 describe('the lower deck', () => {
   it.each([

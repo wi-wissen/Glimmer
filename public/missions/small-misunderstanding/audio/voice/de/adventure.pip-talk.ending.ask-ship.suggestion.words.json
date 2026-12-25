@@ -1,0 +1,72 @@
+[
+ {
+  "w": "So",
+  "start": 0.13,
+  "end": 0.34
+ },
+ {
+  "w": "still",
+  "start": 0.34,
+  "end": 0.65
+ },
+ {
+  "w": "war",
+  "start": 0.65,
+  "end": 0.89
+ },
+ {
+  "w": "es",
+  "start": 0.89,
+  "end": 1.1
+ },
+ {
+  "w": "noch",
+  "start": 1.1,
+  "end": 1.37
+ },
+ {
+  "w": "nie.",
+  "start": 1.37,
+  "end": 1.61
+ },
+ {
+  "w": "Normalerweise",
+  "start": 1.88,
+  "end": 2.64
+ },
+ {
+  "w": "hat",
+  "start": 2.64,
+  "end": 2.85
+ },
+ {
+  "w": "es",
+  "start": 2.85,
+  "end": 3.03
+ },
+ {
+  "w": "zu",
+  "start": 3.03,
+  "end": 3.21
+ },
+ {
+  "w": "allem",
+  "start": 3.21,
+  "end": 3.54
+ },
+ {
+  "w": "etwas",
+  "start": 3.54,
+  "end": 3.87
+ },
+ {
+  "w": "zu",
+  "start": 3.87,
+  "end": 4.04
+ },
+ {
+  "w": "sagen.",
+  "start": 4.04,
+  "end": 4.37
+ }
+]

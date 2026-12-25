@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Den",
+  "start": 0.04,
+  "end": 0.25
+ },
+ {
+  "w": "haben",
+  "start": 0.25,
+  "end": 0.57
+ },
+ {
+  "w": "wir",
+  "start": 0.57,
+  "end": 0.77
+ },
+ {
+  "w": "längst.",
+  "start": 0.77,
+  "end": 1.06
+ },
+ {
+  "w": "Schau",
+  "start": 1.34,
+  "end": 1.61
+ },
+ {
+  "w": "mal",
+  "start": 1.61,
+  "end": 1.81
+ },
+ {
+  "w": "in",
+  "start": 1.81,
+  "end": 1.98
+ },
+ {
+  "w": "deinen",
+  "start": 1.98,
+  "end": 2.33
+ },
+ {
+  "w": "Koffer.",
+  "start": 2.33,
+  "end": 2.67
+ },
+ {
+  "w": "Ich",
+  "start": 2.91,
+  "end": 3.11
+ },
+ {
+  "w": "sage",
+  "start": 3.11,
+  "end": 3.4
+ },
+ {
+  "w": "nur:",
+  "start": 3.4,
+  "end": 3.59
+ },
+ {
+  "w": "Pling.",
+  "start": 3.68,
+  "end": 4.0
+ }
+]

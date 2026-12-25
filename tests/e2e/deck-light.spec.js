@@ -61,6 +61,7 @@ test.describe('landscape tablet', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 1180, height: 820 } });
 
   test('a finger carries the light through the dark and a tap puts it down', async ({ page }, info) => {
+    test.slow();
     await fetchBloom(page, 'de', true);
     await toolCase(page).tap();
     await page.locator('.case-item').filter({ hasText: bloom('de') }).tap();

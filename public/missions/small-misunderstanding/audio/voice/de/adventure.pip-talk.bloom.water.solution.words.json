@@ -1,0 +1,102 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.43
+ },
+ {
+  "w": "dem",
+  "start": 0.43,
+  "end": 0.62
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.62,
+  "end": 1.08
+ },
+ {
+  "w": "ins",
+  "start": 1.08,
+  "end": 1.27
+ },
+ {
+  "w": "Arboretum,",
+  "start": 1.27,
+  "end": 1.81
+ },
+ {
+  "w": "nimm",
+  "start": 2.0,
+  "end": 2.23
+ },
+ {
+  "w": "die",
+  "start": 2.23,
+  "end": 2.42
+ },
+ {
+  "w": "Gießkanne",
+  "start": 2.42,
+  "end": 2.9
+ },
+ {
+  "w": "aus",
+  "start": 2.9,
+  "end": 3.09
+ },
+ {
+  "w": "dem",
+  "start": 3.09,
+  "end": 3.29
+ },
+ {
+  "w": "Koffer",
+  "start": 3.29,
+  "end": 3.63
+ },
+ {
+  "w": "und",
+  "start": 3.63,
+  "end": 3.82
+ },
+ {
+  "w": "klick",
+  "start": 3.82,
+  "end": 4.07
+ },
+ {
+  "w": "links",
+  "start": 4.07,
+  "end": 4.32
+ },
+ {
+  "w": "im",
+  "start": 4.32,
+  "end": 4.49
+ },
+ {
+  "w": "Busch",
+  "start": 4.49,
+  "end": 4.74
+ },
+ {
+  "w": "auf",
+  "start": 4.74,
+  "end": 4.93
+ },
+ {
+  "w": "die",
+  "start": 4.93,
+  "end": 5.13
+ },
+ {
+  "w": "Blüte.",
+  "start": 5.13,
+  "end": 5.43
+ }
+]

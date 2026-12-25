@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Den",
+  "start": 0.04,
+  "end": 0.26
+ },
+ {
+  "w": "Käfer",
+  "start": 0.26,
+  "end": 0.59
+ },
+ {
+  "w": "haben",
+  "start": 0.59,
+  "end": 0.93
+ },
+ {
+  "w": "wir",
+  "start": 0.93,
+  "end": 1.14
+ },
+ {
+  "w": "dabei.",
+  "start": 1.14,
+  "end": 1.47
+ },
+ {
+  "w": "Und",
+  "start": 1.73,
+  "end": 1.92
+ },
+ {
+  "w": "Register",
+  "start": 1.92,
+  "end": 2.35
+ },
+ {
+  "w": "hat",
+  "start": 2.35,
+  "end": 2.53
+ },
+ {
+  "w": "uns",
+  "start": 2.53,
+  "end": 2.72
+ },
+ {
+  "w": "noch",
+  "start": 2.72,
+  "end": 2.93
+ },
+ {
+  "w": "etwas",
+  "start": 2.93,
+  "end": 3.22
+ },
+ {
+  "w": "dazu",
+  "start": 3.22,
+  "end": 3.49
+ },
+ {
+  "w": "mitgegeben.",
+  "start": 3.49,
+  "end": 4.02
+ }
+]

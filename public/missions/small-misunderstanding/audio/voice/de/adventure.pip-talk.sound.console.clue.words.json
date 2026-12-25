@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Am",
+  "start": 0.23,
+  "end": 0.41
+ },
+ {
+  "w": "Sockel",
+  "start": 0.41,
+  "end": 0.75
+ },
+ {
+  "w": "unter",
+  "start": 0.75,
+  "end": 1.07
+ },
+ {
+  "w": "dem",
+  "start": 1.07,
+  "end": 1.27
+ },
+ {
+  "w": "Kristall",
+  "start": 1.27,
+  "end": 1.67
+ },
+ {
+  "w": "ist",
+  "start": 1.67,
+  "end": 1.87
+ },
+ {
+  "w": "jetzt",
+  "start": 1.87,
+  "end": 2.13
+ },
+ {
+  "w": "die",
+  "start": 2.13,
+  "end": 2.33
+ },
+ {
+  "w": "Konsole",
+  "start": 2.33,
+  "end": 2.76
+ },
+ {
+  "w": "zu",
+  "start": 2.76,
+  "end": 2.93
+ },
+ {
+  "w": "sehen.",
+  "start": 2.93,
+  "end": 3.24
+ }
+]

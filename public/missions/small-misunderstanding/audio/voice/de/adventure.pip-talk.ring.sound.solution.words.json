@@ -1,0 +1,107 @@
+[
+ {
+  "w": "Stell",
+  "start": 0.18,
+  "end": 0.46
+ },
+ {
+  "w": "erst",
+  "start": 0.46,
+  "end": 0.7
+ },
+ {
+  "w": "einmal",
+  "start": 0.7,
+  "end": 1.06
+ },
+ {
+  "w": "im",
+  "start": 1.06,
+  "end": 1.24
+ },
+ {
+  "w": "Kern",
+  "start": 1.24,
+  "end": 1.48
+ },
+ {
+  "w": "auf",
+  "start": 1.48,
+  "end": 1.69
+ },
+ {
+  "w": "dem",
+  "start": 1.69,
+  "end": 1.9
+ },
+ {
+  "w": "Hauptdeck",
+  "start": 1.9,
+  "end": 2.46
+ },
+ {
+  "w": "den",
+  "start": 2.46,
+  "end": 2.67
+ },
+ {
+  "w": "Klang",
+  "start": 2.67,
+  "end": 2.95
+ },
+ {
+  "w": "ein.",
+  "start": 2.95,
+  "end": 3.15
+ },
+ {
+  "w": "Danach",
+  "start": 3.44,
+  "end": 3.78
+ },
+ {
+  "w": "schauen",
+  "start": 3.78,
+  "end": 4.09
+ },
+ {
+  "w": "wir",
+  "start": 4.09,
+  "end": 4.28
+ },
+ {
+  "w": "noch",
+  "start": 4.28,
+  "end": 4.51
+ },
+ {
+  "w": "mal",
+  "start": 4.51,
+  "end": 4.7
+ },
+ {
+  "w": "bei",
+  "start": 4.7,
+  "end": 4.89
+ },
+ {
+  "w": "Register",
+  "start": 4.89,
+  "end": 5.34
+ },
+ {
+  "w": "im",
+  "start": 5.34,
+  "end": 5.51
+ },
+ {
+  "w": "Kabinett",
+  "start": 5.51,
+  "end": 5.96
+ },
+ {
+  "w": "vorbei.",
+  "start": 5.96,
+  "end": 6.29
+ }
+]

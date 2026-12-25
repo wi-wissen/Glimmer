@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Ich",
+  "start": 0.1,
+  "end": 0.3
+ },
+ {
+  "w": "würde",
+  "start": 0.3,
+  "end": 0.61
+ },
+ {
+  "w": "ja",
+  "start": 0.61,
+  "end": 0.77
+ },
+ {
+  "w": "selbst",
+  "start": 0.77,
+  "end": 1.05
+ },
+ {
+  "w": "drücken,",
+  "start": 1.05,
+  "end": 1.42
+ },
+ {
+  "w": "aber",
+  "start": 1.42,
+  "end": 1.7
+ },
+ {
+  "w": "dann",
+  "start": 1.7,
+  "end": 1.92
+ },
+ {
+  "w": "stünde",
+  "start": 1.92,
+  "end": 2.26
+ },
+ {
+  "w": "ich",
+  "start": 2.26,
+  "end": 2.45
+ },
+ {
+  "w": "ganz",
+  "start": 2.45,
+  "end": 2.68
+ },
+ {
+  "w": "oben",
+  "start": 2.68,
+  "end": 2.96
+ },
+ {
+  "w": "auf",
+  "start": 2.96,
+  "end": 3.15
+ },
+ {
+  "w": "meiner",
+  "start": 3.15,
+  "end": 3.49
+ },
+ {
+  "w": "Liste.",
+  "start": 3.49,
+  "end": 3.79
+ }
+]

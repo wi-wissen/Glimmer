@@ -1,0 +1,57 @@
+[
+ {
+  "w": "Der",
+  "start": 0.12,
+  "end": 0.36
+ },
+ {
+  "w": "Aufzug",
+  "start": 0.36,
+  "end": 0.78
+ },
+ {
+  "w": "steht",
+  "start": 0.78,
+  "end": 1.09
+ },
+ {
+  "w": "still,",
+  "start": 1.09,
+  "end": 1.39
+ },
+ {
+  "w": "weil",
+  "start": 1.63,
+  "end": 1.82
+ },
+ {
+  "w": "sein",
+  "start": 1.82,
+  "end": 2.0
+ },
+ {
+  "w": "Schlüssel",
+  "start": 2.0,
+  "end": 2.35
+ },
+ {
+  "w": "hinter",
+  "start": 2.35,
+  "end": 2.62
+ },
+ {
+  "w": "dem",
+  "start": 2.62,
+  "end": 2.78
+ },
+ {
+  "w": "Gitter",
+  "start": 2.78,
+  "end": 3.06
+ },
+ {
+  "w": "liegt.",
+  "start": 3.06,
+  "end": 3.35
+ }
+]

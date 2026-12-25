@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Der",
+  "start": 0.09,
+  "end": 0.31
+ },
+ {
+  "w": "Konsole",
+  "start": 0.31,
+  "end": 0.77
+ },
+ {
+  "w": "im",
+  "start": 0.77,
+  "end": 0.95
+ },
+ {
+  "w": "Kern",
+  "start": 0.95,
+  "end": 1.19
+ },
+ {
+  "w": "fehlt",
+  "start": 1.19,
+  "end": 1.46
+ },
+ {
+  "w": "noch",
+  "start": 1.46,
+  "end": 1.71
+ },
+ {
+  "w": "ein",
+  "start": 1.71,
+  "end": 1.92
+ },
+ {
+  "w": "Referenzton.",
+  "start": 1.92,
+  "end": 2.56
+ }
+]

@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.03,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.42
+ },
+ {
+  "w": "dem",
+  "start": 0.42,
+  "end": 0.62
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.62,
+  "end": 1.07
+ },
+ {
+  "w": "zum",
+  "start": 1.07,
+  "end": 1.26
+ },
+ {
+  "w": "Aussichtsdeck,",
+  "start": 1.26,
+  "end": 1.85
+ },
+ {
+  "w": "öffne",
+  "start": 2.02,
+  "end": 2.34
+ },
+ {
+  "w": "den",
+  "start": 2.34,
+  "end": 2.54
+ },
+ {
+  "w": "Koffer",
+  "start": 2.54,
+  "end": 2.88
+ },
+ {
+  "w": "und",
+  "start": 2.88,
+  "end": 3.34
+ },
+ {
+  "w": "zieh",
+  "start": 3.34,
+  "end": 3.57
+ },
+ {
+  "w": "den",
+  "start": 3.57,
+  "end": 3.77
+ },
+ {
+  "w": "Goldkäfer",
+  "start": 3.77,
+  "end": 4.26
+ },
+ {
+  "w": "mit",
+  "start": 4.26,
+  "end": 4.46
+ },
+ {
+  "w": "dem",
+  "start": 4.46,
+  "end": 4.65
+ },
+ {
+  "w": "Aufziehschlüssel",
+  "start": 4.65,
+  "end": 5.41
+ },
+ {
+  "w": "auf.",
+  "start": 5.41,
+  "end": 5.6
+ }
+]

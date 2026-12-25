@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Wo",
+  "start": 0.16,
+  "end": 0.34
+ },
+ {
+  "w": "die",
+  "start": 0.34,
+  "end": 0.55
+ },
+ {
+  "w": "Linse",
+  "start": 0.55,
+  "end": 0.88
+ },
+ {
+  "w": "hingehört,",
+  "start": 0.88,
+  "end": 1.4
+ },
+ {
+  "w": "ist",
+  "start": 1.4,
+  "end": 1.61
+ },
+ {
+  "w": "gerade",
+  "start": 1.61,
+  "end": 2.03
+ },
+ {
+  "w": "nur",
+  "start": 2.03,
+  "end": 2.24
+ },
+ {
+  "w": "ein",
+  "start": 2.24,
+  "end": 2.45
+ },
+ {
+  "w": "Loch.",
+  "start": 2.45,
+  "end": 2.68
+ },
+ {
+  "w": "Sehr",
+  "start": 3.01,
+  "end": 3.27
+ },
+ {
+  "w": "aufgeräumt,",
+  "start": 3.27,
+  "end": 3.85
+ },
+ {
+  "w": "aber",
+  "start": 3.85,
+  "end": 4.18
+ },
+ {
+  "w": "nicht",
+  "start": 4.18,
+  "end": 4.46
+ },
+ {
+  "w": "sehr",
+  "start": 4.46,
+  "end": 4.72
+ },
+ {
+  "w": "hilfreich.",
+  "start": 4.72,
+  "end": 5.2
+ }
+]

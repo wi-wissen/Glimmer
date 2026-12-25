@@ -1,0 +1,77 @@
+[
+ {
+  "w": "In",
+  "start": 0.43,
+  "end": 0.6
+ },
+ {
+  "w": "der",
+  "start": 0.6,
+  "end": 0.8
+ },
+ {
+  "w": "Kanne",
+  "start": 0.8,
+  "end": 1.12
+ },
+ {
+  "w": "ist",
+  "start": 1.12,
+  "end": 1.32
+ },
+ {
+  "w": "noch",
+  "start": 1.32,
+  "end": 1.55
+ },
+ {
+  "w": "genug",
+  "start": 1.55,
+  "end": 1.86
+ },
+ {
+  "w": "Wasser.",
+  "start": 1.86,
+  "end": 2.2
+ },
+ {
+  "w": "Die",
+  "start": 2.42,
+  "end": 2.63
+ },
+ {
+  "w": "Blüte",
+  "start": 2.63,
+  "end": 2.96
+ },
+ {
+  "w": "steht",
+  "start": 2.96,
+  "end": 3.22
+ },
+ {
+  "w": "im",
+  "start": 3.22,
+  "end": 3.4
+ },
+ {
+  "w": "Arboretum",
+  "start": 3.4,
+  "end": 3.97
+ },
+ {
+  "w": "links",
+  "start": 3.97,
+  "end": 4.23
+ },
+ {
+  "w": "im",
+  "start": 4.23,
+  "end": 4.41
+ },
+ {
+  "w": "Busch.",
+  "start": 4.41,
+  "end": 4.67
+ }
+]

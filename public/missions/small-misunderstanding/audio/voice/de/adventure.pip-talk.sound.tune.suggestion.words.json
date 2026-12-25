@@ -1,0 +1,97 @@
+[
+ {
+  "w": "Die",
+  "start": 0.04,
+  "end": 0.27
+ },
+ {
+  "w": "Stimmgabel",
+  "start": 0.27,
+  "end": 0.84
+ },
+ {
+  "w": "gibt",
+  "start": 0.84,
+  "end": 1.09
+ },
+ {
+  "w": "den",
+  "start": 1.09,
+  "end": 1.31
+ },
+ {
+  "w": "Ton",
+  "start": 1.31,
+  "end": 1.53
+ },
+ {
+  "w": "vor.",
+  "start": 1.53,
+  "end": 1.75
+ },
+ {
+  "w": "Das",
+  "start": 1.9,
+  "end": 2.1
+ },
+ {
+  "w": "Schiff",
+  "start": 2.1,
+  "end": 2.38
+ },
+ {
+  "w": "muss",
+  "start": 2.38,
+  "end": 2.61
+ },
+ {
+  "w": "sich",
+  "start": 2.61,
+  "end": 2.83
+ },
+ {
+  "w": "nur",
+  "start": 2.83,
+  "end": 3.03
+ },
+ {
+  "w": "ein",
+  "start": 3.03,
+  "end": 3.22
+ },
+ {
+  "w": "bisschen",
+  "start": 3.22,
+  "end": 3.62
+ },
+ {
+  "w": "anpassen.",
+  "start": 3.62,
+  "end": 4.07
+ },
+ {
+  "w": "Das",
+  "start": 4.18,
+  "end": 4.36
+ },
+ {
+  "w": "liegt",
+  "start": 4.36,
+  "end": 4.68
+ },
+ {
+  "w": "ihm",
+  "start": 4.68,
+  "end": 4.86
+ },
+ {
+  "w": "nicht",
+  "start": 4.86,
+  "end": 5.08
+ },
+ {
+  "w": "so.",
+  "start": 5.08,
+  "end": 5.23
+ }
+]

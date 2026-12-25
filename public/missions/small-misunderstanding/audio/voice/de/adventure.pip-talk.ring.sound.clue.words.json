@@ -1,0 +1,82 @@
+[
+ {
+  "w": "Vielleicht",
+  "start": 0.17,
+  "end": 0.66
+ },
+ {
+  "w": "taucht",
+  "start": 0.66,
+  "end": 0.97
+ },
+ {
+  "w": "es",
+  "start": 0.97,
+  "end": 1.14
+ },
+ {
+  "w": "auf,",
+  "start": 1.14,
+  "end": 1.35
+ },
+ {
+  "w": "sobald",
+  "start": 1.47,
+  "end": 1.85
+ },
+ {
+  "w": "wir",
+  "start": 1.85,
+  "end": 2.07
+ },
+ {
+  "w": "etwas",
+  "start": 2.07,
+  "end": 2.42
+ },
+ {
+  "w": "ganz",
+  "start": 2.42,
+  "end": 2.66
+ },
+ {
+  "w": "anderes",
+  "start": 2.66,
+  "end": 3.14
+ },
+ {
+  "w": "machen.",
+  "start": 3.14,
+  "end": 3.51
+ },
+ {
+  "w": "So",
+  "start": 3.63,
+  "end": 3.8
+ },
+ {
+  "w": "finde",
+  "start": 3.8,
+  "end": 4.1
+ },
+ {
+  "w": "ich",
+  "start": 4.1,
+  "end": 4.28
+ },
+ {
+  "w": "die",
+  "start": 4.28,
+  "end": 4.47
+ },
+ {
+  "w": "meisten",
+  "start": 4.47,
+  "end": 4.83
+ },
+ {
+  "w": "Sachen.",
+  "start": 4.83,
+  "end": 5.15
+ }
+]

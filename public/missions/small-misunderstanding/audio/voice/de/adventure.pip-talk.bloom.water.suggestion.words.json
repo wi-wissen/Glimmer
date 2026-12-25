@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Wir",
+  "start": 0.03,
+  "end": 0.22
+ },
+ {
+  "w": "haben",
+  "start": 0.22,
+  "end": 0.51
+ },
+ {
+  "w": "eine",
+  "start": 0.51,
+  "end": 0.78
+ },
+ {
+  "w": "volle",
+  "start": 0.78,
+  "end": 1.07
+ },
+ {
+  "w": "Kanne",
+  "start": 1.07,
+  "end": 1.37
+ },
+ {
+  "w": "und",
+  "start": 1.37,
+  "end": 1.55
+ },
+ {
+  "w": "eine",
+  "start": 1.55,
+  "end": 1.82
+ },
+ {
+  "w": "trockene",
+  "start": 1.82,
+  "end": 2.25
+ },
+ {
+  "w": "Pflanze.",
+  "start": 2.25,
+  "end": 2.59
+ },
+ {
+  "w": "Den",
+  "start": 2.86,
+  "end": 3.04
+ },
+ {
+  "w": "Rest",
+  "start": 3.04,
+  "end": 3.24
+ },
+ {
+  "w": "überlasse",
+  "start": 3.24,
+  "end": 3.72
+ },
+ {
+  "w": "ich",
+  "start": 3.72,
+  "end": 3.9
+ },
+ {
+  "w": "dir.",
+  "start": 3.9,
+  "end": 4.07
+ }
+]

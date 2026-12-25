@@ -1,0 +1,42 @@
+[
+ {
+  "w": "Register",
+  "start": 0.03,
+  "end": 0.52
+ },
+ {
+  "w": "hat",
+  "start": 0.52,
+  "end": 0.73
+ },
+ {
+  "w": "sie",
+  "start": 0.73,
+  "end": 0.94
+ },
+ {
+  "w": "bestimmt",
+  "start": 0.94,
+  "end": 1.37
+ },
+ {
+  "w": "längst",
+  "start": 1.37,
+  "end": 1.67
+ },
+ {
+  "w": "einsortiert.",
+  "start": 1.67,
+  "end": 2.25
+ },
+ {
+  "w": "Mit",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "w": "Nummer.",
+  "start": 2.72,
+  "end": 3.13
+ }
+]

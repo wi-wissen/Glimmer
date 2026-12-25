@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Das",
+  "start": 0.01,
+  "end": 0.26
+ },
+ {
+  "w": "Glas",
+  "start": 0.26,
+  "end": 0.53
+ },
+ {
+  "w": "braucht",
+  "start": 0.53,
+  "end": 0.92
+ },
+ {
+  "w": "einen",
+  "start": 0.92,
+  "end": 1.3
+ },
+ {
+  "w": "Ring",
+  "start": 1.3,
+  "end": 1.58
+ },
+ {
+  "w": "drumherum.",
+  "start": 1.58,
+  "end": 2.17
+ },
+ {
+  "w": "Schau",
+  "start": 2.39,
+  "end": 2.66
+ },
+ {
+  "w": "mal,",
+  "start": 2.66,
+  "end": 2.86
+ },
+ {
+  "w": "was",
+  "start": 2.86,
+  "end": 3.07
+ },
+ {
+  "w": "wir",
+  "start": 3.07,
+  "end": 3.27
+ },
+ {
+  "w": "schon",
+  "start": 3.27,
+  "end": 3.53
+ },
+ {
+  "w": "alles",
+  "start": 3.53,
+  "end": 3.86
+ },
+ {
+  "w": "im",
+  "start": 3.86,
+  "end": 4.03
+ },
+ {
+  "w": "Koffer",
+  "start": 4.03,
+  "end": 4.38
+ },
+ {
+  "w": "haben.",
+  "start": 4.38,
+  "end": 4.7
+ }
+]

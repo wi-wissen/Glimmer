@@ -4,7 +4,7 @@ import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
 import { generate, isSolved, rotateTile } from '../../src/engine/minigames/conduits.js';
 import { PARAMS } from '../../src/engine/minigames/tuning.js';
 import { cell, corridor, scanner, vestibule } from '../../tools/playtest-p1/arrival.js';
-import { finishArrivalLines, finishStory, readDrafts } from './arrivalRoute.js';
+import { endLine, finishArrivalLines, finishStory, readDrafts } from './arrivalRoute.js';
 
 export const { fixture } = loadFixture();
 const { goal, echo, garden, transfer, circuit, recipe, winding, rooms } = fixture;
@@ -349,8 +349,7 @@ export async function runPlaythrough(page, route = playthroughRoute, lang = 'en'
       const { labelId, response, next } = (conversation ? dialogue.conversations[conversation] : dialogue.questions).nodes.questions.choices.find(entry => entry.id === choice);
       if (!response) return expect(page.locator('.choices button', { hasText: lineText(labelId) })).toHaveCount(0);
       const card = page.locator(`.scene-dialogue[data-line="${response.lineId}"] .speech-bubble`);
-      await expect(card).toBeVisible();
-      await card.click();
+      await endLine(card);
       // A closing reply first ends the conversation, then the search it asked for begins.
       if (next === null) await expect(card).toHaveCount(0);
     },
@@ -360,7 +359,7 @@ export async function runPlaythrough(page, route = playthroughRoute, lang = 'en'
       if (interaction === grille.id) {
         await page.locator(`[data-spot="${grille.id}"]`).click();
         const card = page.locator(`.scene-dialogue[data-line="${dialogue.refs.story.grille}"] .speech-bubble`);
-        await card.click();
+        await endLine(card);
         return expect(card).toHaveCount(0);
       }
       await spotButton(room).click();
@@ -403,7 +402,7 @@ export async function runPlaythrough(page, route = playthroughRoute, lang = 'en'
       for (const item of items) await itemButton(item).click();
       // The beetle ticks on the deck.
       if (items === winding) return expect(dialog).toHaveCount(0);
-      await expect(dialog.locator('.case-success .sr-only')).toHaveText(lineText(dialogue.refs.case.assemblyResult));
+      await expect(dialog.locator('.case-success .spoken-words')).toHaveText(lineText(dialogue.refs.case.assemblyResult));
       await expect(itemButton(recipe.output)).toBeVisible();
     },
     async 'open-circuit'({ room }) {

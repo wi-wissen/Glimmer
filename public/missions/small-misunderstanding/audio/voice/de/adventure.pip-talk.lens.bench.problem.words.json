@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Leider",
+  "start": 0.03,
+  "end": 0.35
+ },
+ {
+  "w": "sendet",
+  "start": 0.35,
+  "end": 0.66
+ },
+ {
+  "w": "die",
+  "start": 0.66,
+  "end": 0.85
+ },
+ {
+  "w": "Linse",
+  "start": 0.85,
+  "end": 1.13
+ },
+ {
+  "w": "aus",
+  "start": 1.13,
+  "end": 1.32
+ },
+ {
+  "w": "dem",
+  "start": 1.32,
+  "end": 1.5
+ },
+ {
+  "w": "Koffer",
+  "start": 1.5,
+  "end": 1.81
+ },
+ {
+  "w": "heraus",
+  "start": 1.81,
+  "end": 2.13
+ },
+ {
+  "w": "überhaupt",
+  "start": 2.13,
+  "end": 2.67
+ },
+ {
+  "w": "nichts.",
+  "start": 2.67,
+  "end": 2.93
+ }
+]

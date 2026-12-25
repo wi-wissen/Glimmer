@@ -229,22 +229,6 @@
       "speaker": "pip",
       "text": "Da ist er. Aus Metall, und zu weit weg für meine Greifzange."
     },
-    "stillgrund.lift.hint-one": {
-      "speaker": "pip",
-      "text": "Wir brauchen etwas, mit dem wir den Schlüssel durch das Gitter ziehen können."
-    },
-    "stillgrund.lift.hint-two": {
-      "speaker": "pip",
-      "text": "Vielleicht etwas, das Metall anzieht? Im Kabinett sammelt Register wirklich alles Mögliche."
-    },
-    "stillgrund.lift.hint-three": {
-      "speaker": "pip",
-      "text": "Versuch mal, den Magnetstein aus dem Koffer an das Gitter zu halten."
-    },
-    "stillgrund.lift.hint-three-no-magnet": {
-      "speaker": "pip",
-      "text": "Register müsste einen Magnetstein in der Sammlung haben. Lass uns mal im Kabinett nachsehen."
-    },
     "stillgrund.lift.pip-key-retrieved": {
       "speaker": "pip",
       "text": "Da kommt er! Als hätte er nur darauf gewartet, dass mal jemand fragt."
@@ -982,7 +966,8 @@
                   "response": [
                     "stillgrund.opening.ship-sound"
                   ],
-                  "next": "questions"
+                  "next": "questions",
+                  "when": "before the first visit to the Core"
                 },
                 {
                   "id": "cake",
@@ -998,12 +983,13 @@
                   "response": [
                     "stillgrund.opening.pip-start"
                   ],
-                  "next": null
+                  "next": null,
+                  "when": "until the player has seen a room or the lift; later a plain end button"
                 }
               ]
             }
           },
-          "note": "Optional exploratory conversation; silly branch returns to same options. No requirement to talk before exploring. Number labels derive from displayed order; only selected player lines are spoken."
+          "note": "Optional exploratory conversation; silly branch returns to same options. No requirement to talk before exploring. Number labels derive from displayed order; only selected player lines are spoken. The ship can no longer be addressed here once nothing is left to ask, except to show it an item."
         }
       ]
     },
@@ -1061,7 +1047,7 @@
             "stillgrund.cabinet.pip-magnet-request",
             "stillgrund.cabinet.register-magnet-loan"
           ],
-          "effect": "Nobody knows yet that the fork is needed, so nobody asks for it. Register files it and lends only the lodestone. Later the player asks for the fork in register-lend-talk.",
+          "effect": "Nobody knows yet that the fork is needed, so nobody asks for it. Register files it and lends only the lodestone. Later the player asks for the fork in register-done-talk.",
           "itemGrants": [
             {
               "itemId": "lodestone",
@@ -1073,7 +1059,7 @@
         },
         {
           "id": "lend-fork",
-          "trigger": "reply borrow-fork chosen in register-lend-talk",
+          "trigger": "reply borrow-fork chosen in register-done-talk",
           "lines": [
             "stillgrund.cabinet.register-fork-lent"
           ],
@@ -1315,7 +1301,7 @@
                     "stillgrund.cabinet.register-lift"
                   ],
                   "next": "questions",
-                  "when": "lift panel or grille inspected before unlock"
+                  "when": "lift panel or grille inspected, key still behind the grille"
                 },
                 {
                   "id": "curiosity",
@@ -1337,23 +1323,23 @@
               ]
             }
           },
-          "note": "Before catalogue completion only. Leave via ordinary scene navigation/cancel. Questions and joke are optional loops; direct list inspection can start search without dialogue. Once complete use return/item-show lines instead of offering search again; the second search has register-resonance-talk."
+          "note": "Before catalogue completion only. Leave via ordinary scene navigation/cancel. Questions and joke are optional loops; direct list inspection can start search without dialogue. Afterwards see register-done-talk; the second search has register-resonance-talk."
         },
         {
-          "id": "stillgrund.cabinet.register-lend-talk",
+          "id": "stillgrund.cabinet.register-done-talk",
           "start": "questions",
           "nodes": {
             "questions": {
               "line": "stillgrund.cabinet.register-more",
               "choices": [
                 {
-                  "id": "borrow-fork",
-                  "line": "stillgrund.cabinet.choice.borrow-fork",
+                  "id": "lift",
+                  "line": "stillgrund.cabinet.choice.lift",
                   "response": [
-                    "stillgrund.cabinet.register-fork-found"
+                    "stillgrund.cabinet.register-lift"
                   ],
-                  "next": null,
-                  "effect": "Play lend-fork"
+                  "next": "questions",
+                  "when": "lift panel or grille inspected, key still behind the grille"
                 },
                 {
                   "id": "curiosity",
@@ -1362,11 +1348,21 @@
                     "stillgrund.cabinet.register-curiosity"
                   ],
                   "next": "questions"
+                },
+                {
+                  "id": "borrow-fork",
+                  "line": "stillgrund.cabinet.choice.borrow-fork",
+                  "response": [
+                    "stillgrund.cabinet.register-fork-found"
+                  ],
+                  "next": null,
+                  "effect": "Play lend-fork",
+                  "when": "only after catalogue-complete-early, once the console in the Core has been inspected and until the fork is lent"
                 }
               ]
             }
           },
-          "note": "Only after catalogue-complete-early, once the console in the Core has been inspected and until the fork is lent. Leave via the end button."
+          "note": "After the catalogue, except while the second search is due or unfinished. Register opens with register-more while the fork can be borrowed, otherwise with register-return. A question that was already answered before is not offered again; with nothing left to ask Register only says the opening line. Leave via the end button."
         },
         {
           "id": "stillgrund.cabinet.register-resonance-talk",
@@ -1469,26 +1465,6 @@
             "stillgrund.lift.pip-magnet-shown-after-inspection"
           ],
           "effect": "Retain item; only explicit show/hint reveals solution, not default dialogue."
-        }
-      ],
-      "hints": [
-        {
-          "id": "stillgrund.lift.retrieve",
-          "when": "key behind grille and lift locked, lodestone in case",
-          "lines": [
-            "stillgrund.lift.hint-one",
-            "stillgrund.lift.hint-two",
-            "stillgrund.lift.hint-three"
-          ]
-        },
-        {
-          "id": "stillgrund.lift.retrieve-without-magnet",
-          "when": "key behind grille and lift locked, lodestone not lent yet",
-          "lines": [
-            "stillgrund.lift.hint-one",
-            "stillgrund.lift.hint-two",
-            "stillgrund.lift.hint-three-no-magnet"
-          ]
         }
       ],
       "note": "Draft lift-service-key is a new quest object distinct from music-box-key. Visible key beneath grille and in case are one physical object; after insertion leave installed at panel. Revisit/reload must preserve three states: trapped, carried, installed. No repeated awards."
@@ -1783,7 +1759,7 @@
               ]
             }
           },
-          "note": "After the search and before watering. Optional; nobody is addressed while a picture is being searched. Afterwards Ranke repeats that the bloom needs water."
+          "note": "After the search. Optional; nobody is addressed while a picture is being searched. Once everything has been answered, Ranke repeats that the bloom needs water. After the watering Ranke opens with ranke-return, and open questions can still be asked."
         }
       ]
     },

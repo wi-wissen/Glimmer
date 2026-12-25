@@ -52,3 +52,29 @@ export function spokenMs(words) {
 export function lineDurationMs(text, words, pauseMs = 900) {
   return words.length ? spokenMs(words) + pauseMs : readingTimeMs(text);
 }
+
+/** A word that ends a sentence, also inside quotation marks. */
+const SENTENCE_END = /[.!?…:][“”"’»)]*$/;
+
+/** For every word the number of its sentence, counted from 0. */
+export function sentenceNumbers(words) {
+  let number = 0;
+  return words.map((word) => (SENTENCE_END.test(word) ? number++ : number));
+}
+
+/** The pace of words without a recording: longer words take longer, and a short sentence gets a moment before it. */
+export const PACE = { wordMs: 75, letterMs: 33, commaMs: 150, stopMs: 330, punchMs: 650, punchWords: 3 };
+
+/** When each word starts and ends, in ms from the start of the line. */
+export function revealTimes(words, pace = PACE) {
+  const sentence = sentenceNumbers(words);
+  const lengthOf = (number) => sentence.filter((value) => value === number).length;
+  let at = 0;
+  return words.map((word, i) => {
+    const start = at;
+    const end = start + pace.wordMs + pace.letterMs * word.length;
+    const last = sentence[i + 1] !== sentence[i];
+    at = end + (last ? (lengthOf(sentence[i + 1]) <= pace.punchWords ? pace.punchMs : pace.stopMs) : /[,;–]$/.test(word) ? pace.commaMs : 0);
+    return { start, end };
+  });
+}

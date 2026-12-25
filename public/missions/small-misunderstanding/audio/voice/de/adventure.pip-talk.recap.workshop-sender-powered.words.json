@@ -1,0 +1,87 @@
+[
+ {
+  "w": "Die",
+  "start": 0.05,
+  "end": 0.28
+ },
+ {
+  "w": "Linse",
+  "start": 0.28,
+  "end": 0.63
+ },
+ {
+  "w": "sitzt,",
+  "start": 0.63,
+  "end": 0.92
+ },
+ {
+  "w": "der",
+  "start": 1.1,
+  "end": 1.31
+ },
+ {
+  "w": "Strom",
+  "start": 1.31,
+  "end": 1.59
+ },
+ {
+  "w": "ist",
+  "start": 1.59,
+  "end": 1.8
+ },
+ {
+  "w": "da,",
+  "start": 1.8,
+  "end": 1.97
+ },
+ {
+  "w": "und",
+  "start": 2.1,
+  "end": 2.3
+ },
+ {
+  "w": "der",
+  "start": 2.3,
+  "end": 2.5
+ },
+ {
+  "w": "Klang",
+  "start": 2.5,
+  "end": 2.75
+ },
+ {
+  "w": "stimmt",
+  "start": 2.75,
+  "end": 3.04
+ },
+ {
+  "w": "auch.",
+  "start": 3.04,
+  "end": 3.26
+ },
+ {
+  "w": "Eigentlich",
+  "start": 3.56,
+  "end": 4.05
+ },
+ {
+  "w": "hätten",
+  "start": 4.05,
+  "end": 4.36
+ },
+ {
+  "w": "wir",
+  "start": 4.36,
+  "end": 4.55
+ },
+ {
+  "w": "jetzt",
+  "start": 4.55,
+  "end": 4.78
+ },
+ {
+  "w": "Feierabend.",
+  "start": 4.78,
+  "end": 5.26
+ }
+]

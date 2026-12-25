@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { findArrivalTools, finishArrivalLines, finishStory, readDrafts, selectScannerCell, windBeetle } from './arrivalRoute.js';
+import { endLine, findArrivalTools, finishArrivalLines, finishStory, readDrafts, selectScannerCell, windBeetle } from './arrivalRoute.js';
 import { enter, startSearch } from './p1Helpers.js';
 
 // Owner requirement: the preview changes places calmly, out of a painted door and with a fade everywhere else.
@@ -99,15 +99,15 @@ test('the ending changes places only when the player walks, and stays on the Obs
   await finishStory(page, 'observation-deck.ship-caught');
   await readDrafts(page);
   await page.locator('.choices button').first().click();
-  await line('stillgrund.workshop.ship-missing-suspect').click();
+  await endLine(line('stillgrund.workshop.ship-missing-suspect'));
   await finishStory(page, 'observation-deck.confession');
   await page.locator('.choices button').first().click();
-  await line('stillgrund.workshop.ship-needs-beat').click();
+  await endLine(line('stillgrund.workshop.ship-needs-beat'));
   await windBeetle(page);
   await page.locator('.send-greeting').click();
   for (const beat of ['observation-deck.send', 'act1.ending.reply']) await finishStory(page, beat);
   await page.locator('.choices button').first().click();
-  await line('stillgrund.act1.ship-off-key').click();
+  await endLine(line('stillgrund.act1.ship-off-key'));
   await finishStory(page, 'act1.ending.farewell');
   await expect(page.locator('.deck-light')).toBeVisible();
   expect(await page.evaluate(() => window.changes.length)).toBe(before);

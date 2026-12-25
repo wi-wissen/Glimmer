@@ -22,20 +22,25 @@ describe('entries from script passages', () => {
       else expect(() => openPassage(fixture, trace.events, plan)).toThrow();
     }
     // Lines which this run can never reach. A new one here needs a look.
-    const { guidance, story, shown } = refs;
+    const { shown } = refs;
     const line = id => `stillgrund.${id}`;
+    const pip = (topic, ...parts) => parts.map(part => `adventure.pip-talk.${topic}.${part}`);
     expect(plans.filter(plan => plan.reason).map(plan => plan.lineId).sort()).toEqual([
-      // Reaching the upper deck without the monocle.
-      ...guidance.missingRing, ...guidance.missingRingSound,
+      // Looking for the prism before the monocle and with the bench cleared, or with more than two problems open.
+      ...pip('prism.told', 'problem', 'ask'), ...pip('ring.sound', 'problem', 'ask', 'suggestion', 'clue', 'solution'),
+      ...pip('ring.cabinet', 'clue'), 'adventure.pip-talk.which-more',
+      // Putting the lens together before the workshop is tidy.
+      ...pip('lens.bench', 'clue', 'solution'),
+      // Needing light before the bloom is watered.
+      ...pip('prism.garden', 'suggestion', 'clue', 'solution'), ...pip('prism.water', 'clue', 'solution'),
       // Register's list before the console, or the sound before the lift.
-      ...guidance.askFork, guidance.liftNoMagnet[2], line('cabinet.choice.lift'), line('cabinet.register-lift'),
+      ...pip('sound.ask-fork', 'suggestion', 'clue', 'solution'), 'adventure.pip-talk.recap.cabinet-lend-fork',
+      ...pip('lift.search-magnet', 'clue', 'solution'), line('cabinet.choice.lift'), line('cabinet.register-lift'),
       line('cabinet.register-magnet-loan'), line('cabinet.register-more'), line('cabinet.choice.borrow-fork'),
       line('cabinet.register-fork-found'), line('cabinet.register-fork-lent'), line('lift.pip-unlocked-sound-ready'),
       line('core.pip-return'),
-      // The run leaves the garden with everything found.
-      line('garden.ranke-return'),
       // The run already carries the bloom to the dark corner and the prism to the empty mount.
-      line('deck.pip-garden'), line('workshop.flick-mount'), ...guidance.emptyMount,
+      line('deck.pip-garden'), line('workshop.flick-mount'),
       // The run finds the prism before the workshop, so Pip's list begins with the goat.
       line('workshop.pip-list-start'), line('deck.pip-suspect-goat'),
       // The run ends on the Observation Deck and never returns to Flick.
@@ -51,7 +56,7 @@ describe('entries from script passages', () => {
     ].sort());
     // Register offers a list twice. Each entry leads to its own reply.
     expect(planOf(line('cabinet.choice.help-collect')).steps.at(-1)).toEqual({ do: 'choose', lineId: line('cabinet.choice.help-collect') });
-    expect(planOf(story.registerReturn).steps).toEqual([{ do: 'talk', speaker: 'register' }]);
+    expect(planOf(line('cabinet.register-return')).steps).toEqual([{ do: 'talk', speaker: 'register' }]);
   });
 
   it('stops right before the line with the state the player would have', () => {

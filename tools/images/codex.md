@@ -20,6 +20,8 @@ no credits, and the owner sets a number of pictures before the first call. Faile
 bash tools/images/codex_image.sh <drafts>/draft-1.png <drafts>/prompt-1.txt [input-picture ...]
 ```
 
+Give input pictures as absolute paths; with relative ones the call fails and still counts.
+
 One call makes one picture in about 50 to 100 seconds and prints the used allowance before and after. The six drafts and
 one edit moved the weekly window by about one percentage point.
 

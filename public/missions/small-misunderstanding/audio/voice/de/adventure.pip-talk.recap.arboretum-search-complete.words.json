@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Im",
+  "start": 0.21,
+  "end": 0.41
+ },
+ {
+  "w": "Arboretum",
+  "start": 0.41,
+  "end": 1.06
+ },
+ {
+  "w": "ist",
+  "start": 1.06,
+  "end": 1.29
+ },
+ {
+  "w": "aufgeräumt.",
+  "start": 1.29,
+  "end": 1.9
+ },
+ {
+  "w": "Nur",
+  "start": 2.02,
+  "end": 2.2
+ },
+ {
+  "w": "zu",
+  "start": 2.2,
+  "end": 2.35
+ },
+ {
+  "w": "der",
+  "start": 2.35,
+  "end": 2.53
+ },
+ {
+  "w": "Sandale",
+  "start": 2.53,
+  "end": 2.91
+ },
+ {
+  "w": "hat",
+  "start": 2.91,
+  "end": 3.09
+ },
+ {
+  "w": "sich",
+  "start": 3.09,
+  "end": 3.29
+ },
+ {
+  "w": "noch",
+  "start": 3.29,
+  "end": 3.49
+ },
+ {
+  "w": "niemand",
+  "start": 3.49,
+  "end": 3.82
+ },
+ {
+  "w": "bekannt.",
+  "start": 3.82,
+  "end": 4.15
+ }
+]

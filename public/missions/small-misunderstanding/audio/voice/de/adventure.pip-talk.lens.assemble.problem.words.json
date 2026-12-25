@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Das",
+  "start": 0.01,
+  "end": 0.22
+ },
+ {
+  "w": "Prisma",
+  "start": 0.22,
+  "end": 0.57
+ },
+ {
+  "w": "ist",
+  "start": 0.57,
+  "end": 0.78
+ },
+ {
+  "w": "ohne",
+  "start": 0.78,
+  "end": 1.07
+ },
+ {
+  "w": "Rahmen",
+  "start": 1.07,
+  "end": 1.43
+ },
+ {
+  "w": "leider",
+  "start": 1.43,
+  "end": 1.78
+ },
+ {
+  "w": "nur",
+  "start": 1.78,
+  "end": 1.98
+ },
+ {
+  "w": "ein",
+  "start": 1.98,
+  "end": 2.19
+ },
+ {
+  "w": "sehr",
+  "start": 2.19,
+  "end": 2.42
+ },
+ {
+  "w": "schönes",
+  "start": 2.42,
+  "end": 2.81
+ },
+ {
+  "w": "Stück",
+  "start": 2.81,
+  "end": 3.07
+ },
+ {
+  "w": "Glas.",
+  "start": 3.07,
+  "end": 3.3
+ }
+]

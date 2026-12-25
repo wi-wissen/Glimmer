@@ -1,0 +1,67 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.04,
+  "end": 0.22
+ },
+ {
+  "w": "auf",
+  "start": 0.22,
+  "end": 0.4
+ },
+ {
+  "w": "dem",
+  "start": 0.4,
+  "end": 0.58
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.58,
+  "end": 0.99
+ },
+ {
+  "w": "in",
+  "start": 0.99,
+  "end": 1.14
+ },
+ {
+  "w": "die",
+  "start": 1.14,
+  "end": 1.32
+ },
+ {
+  "w": "Werkstatt",
+  "start": 1.32,
+  "end": 1.7
+ },
+ {
+  "w": "und",
+  "start": 1.7,
+  "end": 1.88
+ },
+ {
+  "w": "finde",
+  "start": 1.88,
+  "end": 2.16
+ },
+ {
+  "w": "alles",
+  "start": 2.16,
+  "end": 2.44
+ },
+ {
+  "w": "auf",
+  "start": 2.44,
+  "end": 2.62
+ },
+ {
+  "w": "der",
+  "start": 2.62,
+  "end": 2.79
+ },
+ {
+  "w": "Liste.",
+  "start": 2.79,
+  "end": 3.07
+ }
+]

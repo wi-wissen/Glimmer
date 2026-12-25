@@ -1,0 +1,32 @@
+[
+ {
+  "w": "Klick",
+  "start": 0.09,
+  "end": 0.43
+ },
+ {
+  "w": "im",
+  "start": 0.43,
+  "end": 0.65
+ },
+ {
+  "w": "Schiffsflur",
+  "start": 0.65,
+  "end": 1.28
+ },
+ {
+  "w": "auf",
+  "start": 1.28,
+  "end": 1.66
+ },
+ {
+  "w": "„Aufzug",
+  "start": 1.66,
+  "end": 2.11
+ },
+ {
+  "w": "untersuchen“.",
+  "start": 2.11,
+  "end": 2.89
+ }
+]

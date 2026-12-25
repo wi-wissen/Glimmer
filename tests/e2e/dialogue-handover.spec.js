@@ -1,4 +1,5 @@
 import { expect, test } from './previewTest.js';
+import { endLine } from './arrivalRoute.js';
 import { fixture } from './playthroughRoute.js';
 
 test.use({ baseURL: 'http://localhost:4401' });
@@ -20,7 +21,7 @@ test.describe('landscape touch with motion', () => {
     await expect(conversation(page)).toHaveAttribute('data-line', fixture.dialogue.handovers['arboretum.bloom-loan'].afterLineId);
     // A tap close to the chosen reply right after it counts as a double tap and leaves the answer alone.
     await page.waitForTimeout(600);
-    await bubble(page).tap();
+    await endLine(bubble(page), 'tap');
     await expect(handover(page)).toHaveAttribute('data-phase', 'waiting');
     const scene = page.locator('.glimmer-scene');
     await scene.evaluate(element => {

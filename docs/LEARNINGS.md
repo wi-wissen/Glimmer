@@ -41,6 +41,13 @@ figures and devices. The working recipe and what is known about hidden-object ro
 - Pip: instant clone "HOG Mission 1 Pip" `D7DbRPhxCvyBXQLXiRNs` of a Seed Audio draft ("raspy, eager apprentice").
 - The fork tried a local Voicebox clone of Pip for the German arrival. That was a test; the owner had all of Act I
   recorded with ElevenLabs on 2026-12-24.
+- Existing recordings always come first, also under a new line ID when the words are the same. Pip lines without one are
+  spoken locally with a Voicebox clone (owner decision 2026-12-25): Qwen TTS 1.7B, reference
+  `adventure.combine.retry-3`, `.lodestone.watering-can` and `.watering-can.lantern-bloom` in German, 0.35 s apart.
+  Repeat a take with another seed when its pace, pitch or ending is off. Voicebox gives no word timings; estimated from
+  pauses and word lengths they are 0.1 s off (median). It needs about 10 GB of free disk space on a Mac with 16 GB.
+  This way Pip's help conversation (131 lines) is spoken in German. In English it stays text for now, except for one line
+  that reuses an older recording (owner decision 2026-12-25).
 - The small voice is the ship voice with `[softly]`. Settings live in
   [voices.json](../assets-src/missions/small-misunderstanding/voices.json).
 - Loudnorm to −18 LUFS. Effect and loudnorm keep word timings valid. Drop `[tags]` from subtitles.

@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Auf",
+  "start": 0.23,
+  "end": 0.47
+ },
+ {
+  "w": "dem",
+  "start": 0.47,
+  "end": 0.7
+ },
+ {
+  "w": "Aussichtsdeck",
+  "start": 0.7,
+  "end": 1.42
+ },
+ {
+  "w": "funkelt",
+  "start": 1.42,
+  "end": 1.86
+ },
+ {
+  "w": "etwas.",
+  "start": 1.86,
+  "end": 2.23
+ },
+ {
+  "w": "Und",
+  "start": 2.59,
+  "end": 2.81
+ },
+ {
+  "w": "diesmal",
+  "start": 2.81,
+  "end": 3.21
+ },
+ {
+  "w": "ist",
+  "start": 3.21,
+  "end": 3.42
+ },
+ {
+  "w": "es",
+  "start": 3.42,
+  "end": 3.6
+ },
+ {
+  "w": "nicht",
+  "start": 3.6,
+  "end": 3.88
+ },
+ {
+  "w": "mein",
+  "start": 3.88,
+  "end": 4.12
+ },
+ {
+  "w": "Auge.",
+  "start": 4.12,
+  "end": 4.42
+ }
+]

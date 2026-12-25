@@ -1,5 +1,5 @@
 import { expect, test } from './previewTest.js';
-import { readingTimeMs } from '../../src/engine/subtitles.js';
+import { revealTimes } from '../../src/engine/subtitles.js';
 import { dialogues, replies, speech, card, goto, reload, tick } from './dialogueHelpers.js';
 
 test.use({ baseURL: 'http://localhost:4401', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
@@ -14,11 +14,8 @@ test.describe('with the word reveal', () => {
     await page.evaluate(() => localStorage.clear());
     await reload(page);
     const unlit = () => page.locator('.scene-dialogue .glimmer-subs span:not(.on)').count();
-    /** The reveal of an unrecorded line ends after (words - 1) steps of at most 190 ms. */
-    const revealMs = (text) => {
-      const words = text.split(/\s+/).filter(Boolean).length;
-      return Math.ceil(Math.min(190, readingTimeMs(text) * .65 / words) * (words - 1));
-    };
+    /** The reveal of an unrecorded line ends with its last word. */
+    const revealMs = (text) => revealTimes(text.split(/\s+/).filter(Boolean)).at(-1).start;
     const expectHandover = async (text) => {
       await expect(speech(page)).toHaveText(text);
       await page.clock.runFor(revealMs(text) - 40);

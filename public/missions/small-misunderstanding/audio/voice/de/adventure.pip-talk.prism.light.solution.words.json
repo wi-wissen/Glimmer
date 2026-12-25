@@ -1,0 +1,97 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.04,
+  "end": 0.25
+ },
+ {
+  "w": "auf",
+  "start": 0.25,
+  "end": 0.45
+ },
+ {
+  "w": "dem",
+  "start": 0.45,
+  "end": 0.65
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.65,
+  "end": 1.11
+ },
+ {
+  "w": "zum",
+  "start": 1.11,
+  "end": 1.31
+ },
+ {
+  "w": "Aussichtsdeck,",
+  "start": 1.31,
+  "end": 1.92
+ },
+ {
+  "w": "nimm",
+  "start": 2.02,
+  "end": 2.25
+ },
+ {
+  "w": "die",
+  "start": 2.25,
+  "end": 2.45
+ },
+ {
+  "w": "Laternenblüte",
+  "start": 2.45,
+  "end": 3.18
+ },
+ {
+  "w": "aus",
+  "start": 3.18,
+  "end": 3.38
+ },
+ {
+  "w": "dem",
+  "start": 3.38,
+  "end": 3.58
+ },
+ {
+  "w": "Koffer",
+  "start": 3.58,
+  "end": 3.93
+ },
+ {
+  "w": "und",
+  "start": 3.93,
+  "end": 4.13
+ },
+ {
+  "w": "klick",
+  "start": 4.13,
+  "end": 4.39
+ },
+ {
+  "w": "rechts",
+  "start": 4.39,
+  "end": 4.68
+ },
+ {
+  "w": "in",
+  "start": 4.68,
+  "end": 4.85
+ },
+ {
+  "w": "die",
+  "start": 4.85,
+  "end": 5.05
+ },
+ {
+  "w": "dunkle",
+  "start": 5.05,
+  "end": 5.4
+ },
+ {
+  "w": "Ecke.",
+  "start": 5.4,
+  "end": 5.68
+ }
+]

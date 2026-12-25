@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Register",
+  "start": 0.06,
+  "end": 0.55
+ },
+ {
+  "w": "hat",
+  "start": 0.55,
+  "end": 0.76
+ },
+ {
+  "w": "noch",
+  "start": 0.76,
+  "end": 1.0
+ },
+ {
+  "w": "etwas",
+  "start": 1.0,
+  "end": 1.33
+ },
+ {
+  "w": "herausgerückt.",
+  "start": 1.33,
+  "end": 2.15
+ },
+ {
+  "w": "Freiwillig!",
+  "start": 2.36,
+  "end": 3.0
+ },
+ {
+  "w": "Und",
+  "start": 3.25,
+  "end": 3.44
+ },
+ {
+  "w": "ich",
+  "start": 3.44,
+  "end": 3.62
+ },
+ {
+  "w": "musste",
+  "start": 3.62,
+  "end": 3.94
+ },
+ {
+  "w": "nicht",
+  "start": 3.94,
+  "end": 4.18
+ },
+ {
+  "w": "einmal",
+  "start": 4.18,
+  "end": 4.5
+ },
+ {
+  "w": "betteln.",
+  "start": 4.5,
+  "end": 4.84
+ }
+]

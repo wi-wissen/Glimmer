@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Da",
+  "start": 0.06,
+  "end": 0.24
+ },
+ {
+  "w": "liegt",
+  "start": 0.24,
+  "end": 0.5
+ },
+ {
+  "w": "etwas",
+  "start": 0.5,
+  "end": 0.83
+ },
+ {
+  "w": "auf",
+  "start": 0.83,
+  "end": 1.03
+ },
+ {
+  "w": "dem",
+  "start": 1.03,
+  "end": 1.24
+ },
+ {
+  "w": "kleinen",
+  "start": 1.24,
+  "end": 1.62
+ },
+ {
+  "w": "Tisch",
+  "start": 1.62,
+  "end": 1.88
+ },
+ {
+  "w": "neben",
+  "start": 1.88,
+  "end": 2.21
+ },
+ {
+  "w": "der",
+  "start": 2.21,
+  "end": 2.41
+ },
+ {
+  "w": "Blüte.",
+  "start": 2.41,
+  "end": 2.73
+ }
+]

@@ -1,7 +1,8 @@
 import { chooseReply, finishLine, openChoices, startDialogue } from '../../src/engine/dialogue.js';
 import { interactionsAvailable, roomForVisit } from '../../src/engine/roomVisit.js';
 import { cell, corridor, vestibule } from './arrival.js';
-import { factsOf, helpTopicOf, storyTalkOf } from './objective.js';
+import { factsOf, storyTalkOf } from './objective.js';
+import { pipTalkOf } from './pipTalk.js';
 import { checkpoint, exampleRun } from './runs.js';
 
 /**
@@ -155,6 +156,22 @@ function planRun(fixture, events, states) {
   return plans;
 }
 
+const pipTalks = new WeakMap();
+
+/** What Pip says and offers in a state, and what he says instead of his summary when asked `again`. Every line of the talk asks for it. */
+function pipTalkAt(fixture, state) {
+  if (!pipTalks.has(state)) {
+    const { success, dialogue } = pipTalkOf(fixture, state) ?? {};
+    const said = Object.values(dialogue?.nodes ?? {}).flatMap(({ line, choices = [], farewellId }) =>
+      [line?.lineId, farewellId, ...choices.flatMap(({ labelId, response }) => [labelId, response.lineId])]);
+    pipTalks.set(state, {
+      dialogue, said: new Set([...said, dialogue?.farewellId]),
+      again: dialogue && pipTalkOf(fixture, state, success).dialogue.nodes.recap.line.lineId,
+    });
+  }
+  return pipTalks.get(state);
+}
+
 /** Situations of the run in which a line outside of it can be heard: a test for the state, and what is left to do. */
 function situations(fixture, trigger, line) {
   const { goal, garden, transfer, circuit, recipe, dialogue: { refs } } = fixture;
@@ -190,7 +207,6 @@ function situations(fixture, trigger, line) {
     const facts = factsOf(fixture, state);
     return facts.liftInspected && facts.keyTrapped;
   };
-  const inCabinet = state => state.save.location === fixture.echo.room;
   /** Try an item at the lift where it does not belong. */
   const wrongAtLift = ({ id, needs }) => {
     const itemOf = ({ save }) => save.inventory.map(entry => entry.id).find(item => item !== needs);
@@ -200,9 +216,6 @@ function situations(fixture, trigger, line) {
     };
   };
   const reactions = {
-    registerReturn: () => ({
-      when: state => inCabinet(state) && !storyTalkOf(fixture, factsOf(fixture, state)), steps: () => [{ do: 'talk', speaker: 'register' }],
-    }),
     flickReady: () => ({
       when: state => state.save.location === circuit.room && factsOf(fixture, state).dodged, steps: () => [{ do: 'talk', speaker: 'flick' }],
     }),
@@ -233,6 +246,16 @@ function situations(fixture, trigger, line) {
     const room = roomForVisit(fixture.rooms[save.location], save);
     return (room.targets ?? room.items).every(item => save.found[room.id]?.includes(item.id));
   };
+  /** A line of the conversation about hints. Nothing new to sum up is only said when the player asks again. */
+  const pipSaysIt = {
+    when: canAsk,
+    steps(state) {
+      const press = { do: 'press', button: 'help' };
+      const { dialogue, said, again } = pipTalkAt(fixture, state);
+      if (said.has(line.id)) return conversationSteps(dialogue, line.id, press);
+      return again === line.id ? [press, { do: 'choose', lineId: dialogue.nodes.question.farewellId }, press] : null;
+    },
+  };
   const { event, item, topic, level } = trigger;
   const ask = ['help', 'nextHint', 'solution'].slice(0, (level ?? 0) + 1).map(button => ({ do: 'press', button }));
   switch (event) {
@@ -244,12 +267,12 @@ function situations(fixture, trigger, line) {
     case 'story-questions': return {
       when: state => storyTalkOf(fixture, factsOf(fixture, state))?.id === trigger.key,
       steps(state) {
-        const { dialogue, open } = storyTalkOf(fixture, factsOf(fixture, state));
+        const { dialogue } = storyTalkOf(fixture, factsOf(fixture, state));
         const { questions } = dialogue.nodes;
         const talk = opening(dialogue);
         if (questions.line?.lineId === line.id) return talk;
         const choice = questions.choices.find(entry => [entry.labelId, entry.response?.lineId].includes(line.id));
-        return open(choice) && [...talk, { do: 'choose', lineId: choice.labelId }];
+        return choice && !choice.hidden && [...talk, { do: 'choose', lineId: choice.labelId }];
       },
     };
     case 'wrong-item-alternate': return wrongItem(
@@ -290,7 +313,8 @@ function situations(fixture, trigger, line) {
         when: ({ save }) => save.location === circuit.room && save.used[circuit.room]?.includes(circuit.interaction) && !save.circuit?.result,
         steps: () => [{ do: 'inspect', interaction: circuit.interaction }, ...ask],
       };
-      return { when: state => canAsk(state) && helpTopicOf(fixture, state) === topic, steps: () => ask };
+      return pipSaysIt;
+    case 'pip-talk': case 'pip-recap': case 'pip-problem': return pipSaysIt;
     default: return null;
   }
 }
@@ -305,9 +329,11 @@ function conversationSteps(dialogue, lineId, talk) {
     if (seen.has(state.node)) continue;
     seen.add(state.node);
     const node = dialogue.nodes[state.node];
-    if (node.line.lineId === lineId) return steps;
+    if (node.line?.lineId === lineId) return steps;
     const choices = openChoices(dialogue, state);
-    if (!node.next && node.next !== null) end ??= [...steps, { do: 'choose', lineId: dialogue.farewellId }];
+    const farewell = [...steps, { do: 'choose', lineId: node.farewellId ?? dialogue.farewellId }];
+    if (node.farewellId === lineId) return farewell;
+    if (!node.next && node.next !== null && !node.farewellId) end ??= farewell;
     if (!choices.length && node.next) queue.push({ state: finishLine(dialogue, state), steps });
     for (const { index, choice } of choices) {
       const chosen = [...steps, { do: 'choose', lineId: choice.labelId }];
@@ -320,9 +346,19 @@ function conversationSteps(dialogue, lineId, talk) {
   return null;
 }
 
-function planOther(fixture, line, states) {
-  // While someone speaks or the solved console is still open, nothing else can be started.
-  const free = ({ save }) => !save.story.playing && (!save.puzzle?.result || save.announced);
+/** The moments of the run in which the player can start something else. */
+function freeMoments(states) {
+  // While someone speaks or the solved console is still open, nothing can be started.
+  const free = [...states.entries()].filter(([, { save }]) => !save.story.playing && (!save.puzzle?.result || save.announced));
+  return [
+    ...free.map(([until, state]) => ({ until, state })),
+    // Some help is only offered after stepping back into the corridor.
+    ...free.filter(([, { save }]) => save.location)
+      .map(([until, state]) => ({ until, leave: true, state: { ...state, save: { ...state.save, location: null, searching: false } } })),
+  ];
+}
+
+function planOther(fixture, line, states, moments) {
   const { examples, questions } = fixture.dialogue;
   for (const trigger of line.triggers) {
     if (trigger.event === 'speaker-example') {
@@ -339,14 +375,9 @@ function planOther(fixture, line, states) {
     }
     const situation = situations(fixture, trigger, line);
     if (!situation) continue;
-    // Some help is only offered after stepping back into the corridor.
-    for (const leave of [false, true]) {
-      for (const [until, state] of states.entries()) {
-        if (!free(state) || leave && !state.save.location) continue;
-        const entry = leave ? { ...state, save: { ...state.save, location: null, searching: false } } : state;
-        const steps = situation.when(entry) && situation.steps(entry);
-        if (steps) return { until, ...(leave && { leave }), steps };
-      }
+    for (const { until, leave, state } of moments) {
+      const steps = situation.when(state) && situation.steps(state);
+      if (steps) return { until, ...(leave && { leave }), steps };
     }
   }
   return { reason: 'situation' };
@@ -357,8 +388,9 @@ export function planPassages(fixture, { events }) {
   const { states, problem } = runStates(fixture, events);
   const run = planRun(fixture, events, states);
   const spoken = new Set(run.map(plan => plan.lineId));
+  const moments = freeMoments(states);
   const other = Object.values(fixture.dialogue.lines).filter(line => !spoken.has(line.id))
-    .map(line => ({ lineId: line.id, ...planOther(fixture, line, states) }));
+    .map(line => ({ lineId: line.id, ...planOther(fixture, line, states, moments) }));
   return { plans: [...run, ...other], problem };
 }
 

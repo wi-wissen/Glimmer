@@ -128,7 +128,7 @@ import { flyToSlot } from '../flyToSlot.js';
 import { collectableItems, isCollectable, lockingInteraction, openInteractions, interactionOutcome, roomComplete } from '../../engine/progress.js';
 import { inOutline } from '../../engine/outline.js';
 import { wordCues } from '../../engine/subtitles.js';
-import { speakLine } from '../speech.js';
+import { revealWords, speakLine } from '../speech.js';
 import { Search, DoorOpen, Menu, Settings, Maximize, Minimize } from 'lucide-vue-next';
 import GameButton from '../ui/GameButton.vue';
 import HintHelper from '../ui/HintHelper.vue';
@@ -576,32 +576,30 @@ export default {
       const hasVoice = line.voiced ?? Boolean(this.game.mission?.voices?.includes(this.game.lang));
       this.closeBubble();
       const token = (this.bubbleToken = (this.bubbleToken ?? 0) + 1);
-      this.bubble = { inline, lineId, speaker: line.speaker, cues: wordCues(line.text, []), active: Infinity };
+      this.bubble = { inline, lineId, speaker: line.speaker, cues: wordCues(line.text, []), active: Infinity, quiet: false };
       this.game.roomSession?.onDialogue?.(line, values);
       this.game.audio?.hold('bubble');
+      const lightUp = (index, quiet = false) => { if (token === this.bubbleToken && this.bubble) Object.assign(this.bubble, { active: index, quiet }); };
       const speech = await speakLine({
         base: this.game.base, lang: this.game.lang, lineId, text: line.text, audio: this.game.audio,
         hasVoice,
         isCurrent: () => token === this.bubbleToken && document.visibilityState !== 'hidden',
-        onTick: (i) => { if (token === this.bubbleToken && this.bubble) this.bubble.active = i; },
+        onTick: lightUp,
       });
       if (token !== this.bubbleToken) { speech.stop(); return; }
       this.bubbleSpeech = speech;
       if (this.bubble) this.bubble.cues = speech.cues;
-      if (this.game.roomSession && !hasVoice && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        this.bubble.active = 0;
-        this.readTimer = setInterval(() => {
-          if (++this.bubble.active >= speech.cues.length - 1) clearInterval(this.readTimer);
-        }, Math.min(190, speech.durationMs * .65 / speech.cues.length));
-      }
+      if (this.game.roomSession && !speech.voiced && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.bubbleReveal = revealWords(speech.cues.map(({ text }) => text), lightUp);
+      } else this.bubbleReveal = null;
       this.bubbleTimer = setTimeout(() => {
         if (token !== this.bubbleToken) return;
         this.closeBubble();
         onEnd?.();
-      }, speech.durationMs + 600);
+      }, Math.max(speech.durationMs, this.bubbleReveal?.stayMs ?? 0) + 600);
     },
     closeBubble() {
-      clearInterval(this.readTimer);
+      this.bubbleReveal?.stop();
       clearTimeout(this.bubbleTimer);
       this.bubbleSpeech?.stop();
       if (this.bubble) this.game.audio?.stopVoice();

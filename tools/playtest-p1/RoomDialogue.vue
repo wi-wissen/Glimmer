@@ -25,13 +25,13 @@
   <!-- Whoever has no figure in the room joins its remarks (Room.vue) like a conversation. -->
   <div class="remark" aria-hidden="true">
     <div class="remark-frame">
-      <GuestFigure id="horn" :shown="remarkGuest === 'horn'" :class="remarkState" />
-      <div class="remark-row"><GuestFigure id="pip" :shown="remarkGuest === 'pip'" :class="remarkState" /></div>
+      <GuestFigure id="horn" :shown="remarkGuest === 'horn'" :mood="remarkMood" :class="remarkState" />
+      <div class="remark-row"><GuestFigure id="pip" :shown="remarkGuest === 'pip'" :mood="remarkMood" :class="remarkState" /></div>
     </div>
   </div>
   <SignalExchange v-if="interlude === 'signal'" @done="playtest.finishBeatLine()" />
   <BeetleTicks v-else-if="interlude === 'ticking'" :place="styleAt('beetle')" @done="passed = interludeKey" />
-  <SceneDialogue v-else-if="beat && !interlude" :key="beat.id + beat.line" :line-id="beat.lineId" :tail="stage.tail" record @close="finishLine" />
+  <SceneDialogue v-else-if="beat && !interlude" :key="beat.id" :line-id="beat.lineId" :tail="stage.tail" record @close="finishLine" />
   <SceneDialogue v-else-if="shown" :key="playtest.conversation.key" :dialogue="playtest.conversation.dialogue" :tail="stage.tail" :saved="playtest.conversations[playtest.conversation.id]"
     :record="playtest.conversation.story"
     @progress="playtest.progress(playtest.conversation.id, $event)" @handover="playtest.completeHandover" @reply="playtest.recordReply"
@@ -52,6 +52,7 @@
 </template>
 
 <script>
+import { sentenceNumbers } from '../../src/engine/subtitles.js';
 import { MessageCircle, Radio, Send } from 'lucide-vue-next';
 import { markRaw } from 'vue';
 import SceneDialogue from './SceneDialogue.vue';
@@ -63,6 +64,7 @@ import DraftsCloseup from './DraftsCloseup.vue';
 import BeetleTicks from './BeetleTicks.vue';
 import GuestFigure from './figures/GuestFigure.vue';
 import SceneFigures from './figures/SceneFigures.vue';
+import { actorOf, moodsAt, moodsOf } from './figures/moods.js';
 import { anchors, dialogueUi } from './dialogues.js';
 import { places, styleOf } from './figures/stage.js';
 
@@ -81,10 +83,17 @@ export default {
     /** Who makes a remark in the room: `{ speaker, talking, lineId }`. Remarks inside a panel stay there. */
     remark() {
       const { bubble } = this.view;
-      return bubble && !bubble.inline && !this.shown ? { speaker: bubble.speaker, talking: bubble.active < bubble.cues.length - 1, lineId: bubble.lineId } : null;
+      return bubble && !bubble.inline && !this.shown ? { speaker: bubble.speaker, talking: bubble.active < bubble.cues.length - 1, quiet: bubble.quiet, lineId: bubble.lineId, moods: this.remarkMoods, side: -1 } : null;
     },
+    remarkScript() {
+      const { lineId: id, speaker } = this.view.bubble ?? {};
+      return id ? moodsOf({ id, speaker }, this.playtest.lang) : [];
+    },
+    remarkSentences() { return sentenceNumbers(this.view.bubble?.cues.map(({ text }) => text) ?? []); },
+    remarkMoods() { return moodsAt(this.remarkScript, this.remarkSentences, this.view.bubble?.active); },
+    remarkMood() { return this.remark?.moods[actorOf(this.remark.speaker)] ?? 'neutral'; },
     remarkGuest() { return this.remark && this.playtest.guestOf(this.remark.speaker); },
-    remarkState() { return { talking: this.remark?.talking, whisper: this.playtest.quietVoice }; },
+    remarkState() { return { speaking: true, talking: this.remark?.talking, quiet: this.remark?.quiet, whisper: this.playtest.quietVoice }; },
     /** What the remark's card points at: the guest, or the figure so many pixels off the centre of the view. */
     remarkPointer() {
       if (!this.remark) return null;

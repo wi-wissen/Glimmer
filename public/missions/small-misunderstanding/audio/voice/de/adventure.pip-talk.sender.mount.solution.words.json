@@ -1,0 +1,77 @@
+[
+ {
+  "w": "Geh",
+  "start": 0.04,
+  "end": 0.23
+ },
+ {
+  "w": "auf",
+  "start": 0.23,
+  "end": 0.42
+ },
+ {
+  "w": "dem",
+  "start": 0.42,
+  "end": 0.61
+ },
+ {
+  "w": "Oberdeck",
+  "start": 0.61,
+  "end": 1.04
+ },
+ {
+  "w": "in",
+  "start": 1.04,
+  "end": 1.2
+ },
+ {
+  "w": "die",
+  "start": 1.2,
+  "end": 1.39
+ },
+ {
+  "w": "Werkstatt",
+  "start": 1.39,
+  "end": 1.96
+ },
+ {
+  "w": "und",
+  "start": 1.96,
+  "end": 2.15
+ },
+ {
+  "w": "klick",
+  "start": 2.15,
+  "end": 2.39
+ },
+ {
+  "w": "auf",
+  "start": 2.39,
+  "end": 2.58
+ },
+ {
+  "w": "den",
+  "start": 2.58,
+  "end": 2.77
+ },
+ {
+  "w": "leeren",
+  "start": 2.77,
+  "end": 3.09
+ },
+ {
+  "w": "Messingring",
+  "start": 3.09,
+  "end": 3.61
+ },
+ {
+  "w": "am",
+  "start": 3.61,
+  "end": 3.77
+ },
+ {
+  "w": "Sender.",
+  "start": 3.77,
+  "end": 4.09
+ }
+]

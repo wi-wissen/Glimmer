@@ -1,0 +1,82 @@
+[
+ {
+  "w": "In",
+  "start": 0.17,
+  "end": 0.35
+ },
+ {
+  "w": "der",
+  "start": 0.35,
+  "end": 0.56
+ },
+ {
+  "w": "Werkstatt",
+  "start": 0.56,
+  "end": 1.02
+ },
+ {
+  "w": "liegt",
+  "start": 1.02,
+  "end": 1.29
+ },
+ {
+  "w": "so",
+  "start": 1.29,
+  "end": 1.46
+ },
+ {
+  "w": "viel",
+  "start": 1.46,
+  "end": 1.7
+ },
+ {
+  "w": "herum,",
+  "start": 1.7,
+  "end": 2.03
+ },
+ {
+  "w": "dass",
+  "start": 2.18,
+  "end": 2.39
+ },
+ {
+  "w": "man",
+  "start": 2.39,
+  "end": 2.57
+ },
+ {
+  "w": "gar",
+  "start": 2.57,
+  "end": 2.75
+ },
+ {
+  "w": "nicht",
+  "start": 2.75,
+  "end": 2.98
+ },
+ {
+  "w": "richtig",
+  "start": 2.98,
+  "end": 3.31
+ },
+ {
+  "w": "an",
+  "start": 3.31,
+  "end": 3.46
+ },
+ {
+  "w": "den",
+  "start": 3.46,
+  "end": 3.64
+ },
+ {
+  "w": "Sender",
+  "start": 3.64,
+  "end": 3.95
+ },
+ {
+  "w": "herankommt.",
+  "start": 3.95,
+  "end": 4.41
+ }
+]

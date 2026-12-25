@@ -1,7 +1,7 @@
 import { expect, instantPlaces, test } from './previewTest.js';
 import { loadFixture } from '../../tools/playtest-p1/loadFixture.js';
 import { cell, scanner, vestibule } from '../../tools/playtest-p1/arrival.js';
-import { findArrivalTools, finishArrivalLines, selectScannerCell } from './arrivalRoute.js';
+import { endLine, findArrivalTools, finishArrivalLines, selectScannerCell } from './arrivalRoute.js';
 
 const { fixture } = loadFixture();
 const preview = 'http://localhost:4401';
@@ -87,14 +87,14 @@ test('a fresh German touch run keeps partial finds, the cell and visitor registr
     await page.screenshot({ path: '/tmp/glimmer-arrival-choices-de.png' });
     await page.locator('.choices button').nth(2).tap();
     await expect(scene).toHaveAttribute('data-line', 'stillgrund.opening.pip-cake');
-    await scene.locator('.speech-bubble').tap();
+    await endLine(scene.locator('.speech-bubble'), 'tap');
     await expect(page.locator('.choices button')).toHaveCount(3);
     await resume();
     await expect(scene).toHaveCount(0);
     await page.locator('.ship-talk').tap();
     await expect(page.locator('.choices button')).toHaveCount(3);
     await page.locator('.choices button').last().tap();
-    await scene.locator('.speech-bubble').tap();
+    await endLine(scene.locator('.speech-bubble'), 'tap');
     await expect(scene).toHaveCount(0);
     await page.locator('.vestibule-return').tap();
     await expect(hatch).toBeEnabled();

@@ -27,6 +27,7 @@ export const TOOL_TESTS = [
   'tests/content/scriptDraft.test.js',
   'tests/content/scriptReader.test.js',
   'tests/engine/arrival.test.js',
+  'tests/engine/pipTalk.test.js',
   'tests/engine/preload.test.js',
   'tests/engine/upperDeck.test.js',
 ];

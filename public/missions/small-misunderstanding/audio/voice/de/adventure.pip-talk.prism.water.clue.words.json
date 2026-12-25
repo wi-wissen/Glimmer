@@ -1,0 +1,62 @@
+[
+ {
+  "w": "Im",
+  "start": 0.15,
+  "end": 0.37
+ },
+ {
+  "w": "Arboretum",
+  "start": 0.37,
+  "end": 1.05
+ },
+ {
+  "w": "leuchtet",
+  "start": 1.05,
+  "end": 1.56
+ },
+ {
+  "w": "sogar",
+  "start": 1.56,
+  "end": 1.95
+ },
+ {
+  "w": "das",
+  "start": 1.95,
+  "end": 2.2
+ },
+ {
+  "w": "Grünzeug.",
+  "start": 2.2,
+  "end": 2.7
+ },
+ {
+  "w": "Jedenfalls,",
+  "start": 3.09,
+  "end": 3.6
+ },
+ {
+  "w": "wenn",
+  "start": 3.6,
+  "end": 3.83
+ },
+ {
+  "w": "man",
+  "start": 3.83,
+  "end": 4.02
+ },
+ {
+  "w": "es",
+  "start": 4.02,
+  "end": 4.19
+ },
+ {
+  "w": "ordentlich",
+  "start": 4.19,
+  "end": 4.69
+ },
+ {
+  "w": "gießt.",
+  "start": 4.69,
+  "end": 4.94
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "w": "Das",
+  "start": 0.04,
+  "end": 0.24
+ },
+ {
+  "w": "Schiff",
+  "start": 0.24,
+  "end": 0.53
+ },
+ {
+  "w": "klingt",
+  "start": 0.53,
+  "end": 0.81
+ },
+ {
+  "w": "so",
+  "start": 0.81,
+  "end": 0.98
+ },
+ {
+  "w": "schief,",
+  "start": 0.98,
+  "end": 1.27
+ },
+ {
+  "w": "dass",
+  "start": 1.27,
+  "end": 1.49
+ },
+ {
+  "w": "mir",
+  "start": 1.49,
+  "end": 1.69
+ },
+ {
+  "w": "die",
+  "start": 1.69,
+  "end": 1.89
+ },
+ {
+  "w": "Rotoren",
+  "start": 1.89,
+  "end": 2.32
+ },
+ {
+  "w": "jucken.",
+  "start": 2.32,
+  "end": 2.66
+ }
+]

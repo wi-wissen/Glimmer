@@ -1,0 +1,72 @@
+[
+ {
+  "w": "Wenn",
+  "start": 0.02,
+  "end": 0.25
+ },
+ {
+  "w": "der",
+  "start": 0.25,
+  "end": 0.45
+ },
+ {
+  "w": "Goldkäfer",
+  "start": 0.45,
+  "end": 0.94
+ },
+ {
+  "w": "tickt,",
+  "start": 0.94,
+  "end": 1.28
+ },
+ {
+  "w": "wird",
+  "start": 1.46,
+  "end": 1.67
+ },
+ {
+  "w": "das",
+  "start": 1.67,
+  "end": 1.84
+ },
+ {
+  "w": "Schiff",
+  "start": 1.84,
+  "end": 2.2
+ },
+ {
+  "w": "ruhiger.",
+  "start": 2.2,
+  "end": 2.58
+ },
+ {
+  "w": "Bei",
+  "start": 2.74,
+  "end": 2.95
+ },
+ {
+  "w": "mir",
+  "start": 2.95,
+  "end": 3.16
+ },
+ {
+  "w": "wirkt",
+  "start": 3.16,
+  "end": 3.43
+ },
+ {
+  "w": "so",
+  "start": 3.43,
+  "end": 3.61
+ },
+ {
+  "w": "etwas",
+  "start": 3.61,
+  "end": 3.94
+ },
+ {
+  "w": "nie.",
+  "start": 3.94,
+  "end": 4.14
+ }
+]

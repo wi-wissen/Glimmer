@@ -1,8 +1,8 @@
 <template>
   <!-- The small voice tints the whole picture. The crystal stays above the tint. -->
   <div class="voice-tint" :class="{ on: whisper }" aria-hidden="true"></div>
-  <component :is="drawings[id] ?? 'SceneFigure'" v-for="id in figures" :id="id" :key="id" v-bind="id === 'crystal' ? { picture, whisper } : null"
-    class="placed" :class="{ speaking: speaking === id, talking: speaking === id && playtest.heard.talking, listening: playtest.heard && speaking !== id, whisper, 'is-open': id === 'schwelle' && playtest.doorOpen }"
+  <component :is="drawings[id] ?? 'SceneFigure'" v-for="id in figures" :id="id" :key="id" v-bind="id === 'crystal' ? { picture, whisper, mood: moodOf(id) } : { mood: moodOf(id), toward: playtest.heard?.side }"
+    class="placed" :class="{ speaking: speaking === id, talking: speaking === id && playtest.heard.talking, quiet: playtest.heard?.quiet, listening: playtest.heard && speaking !== id, whisper, 'is-open': id === 'schwelle' && playtest.doorOpen }"
     :style="style(id)" />
 </template>
 
@@ -10,6 +10,7 @@
 import CrystalLight from './CrystalLight.vue';
 import FlickFigure from './FlickFigure.vue';
 import SceneFigure from './SceneFigure.vue';
+import { actorOf } from './moods.js';
 import { places, styleOf } from './stage.js';
 
 /** The figures that belong to the scene on screen. Place it inside the picture, so the camera moves them along. */
@@ -33,6 +34,12 @@ export default {
     },
   },
   methods: {
+    /** Without a mood of its own a figure listens, or speaks calmly. */
+    moodOf(id) {
+      const { residents, heard } = this.playtest;
+      const actor = actorOf(Object.keys(residents).find(speaker => residents[speaker] === id));
+      return heard?.moods?.[actor] ?? (heard && this.speaking !== id ? 'listen' : 'neutral');
+    },
     style(id) { return styleOf(places[id].box); },
   },
 };

@@ -11,11 +11,23 @@ async function confirmHandover(flight, input) {
   await flight[input]();
 }
 
+/** Go on from the line in this card like a player: while its words still run, the first click only completes it. */
+export async function endLine(bubble, input = 'click') {
+  await expect(bubble).toBeVisible();
+  const id = await bubble.page().locator('.scene-dialogue').getAttribute('data-line');
+  const card = bubble.page().locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`);
+  const unlit = card.locator('.glimmer-subs span:not(.on)');
+  if (await unlit.count()) {
+    await card[input]();
+    await expect(unlit).toHaveCount(0);
+  }
+  if (await card.count()) await card[input]();
+}
+
 export async function finishArrivalLines(page, stage, input = 'click') {
   for (const id of fixture.arrival.sequences[stage]) {
     const bubble = page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`);
-    await expect(bubble).toBeVisible();
-    await bubble[input]();
+    await endLine(bubble, input);
     await expect(bubble).toHaveCount(0);
     if (id === fixture.arrival.sequences.found[0]) await confirmHandover(page.locator('.handover-flight'), input);
   }
@@ -35,8 +47,7 @@ export async function finishStory(page, event, input = 'click', replay = false) 
       await expect(beetle).toHaveCount(0);
     }
     const card = page.locator(`.scene-dialogue[data-line="${id}"] .speech-bubble`);
-    await expect(card).toBeVisible();
-    await card[input]();
+    await endLine(card, input);
     await expect(card).toHaveCount(0);
     if (replay) continue;
     const given = grants.filter(({ afterLineId }) => afterLineId === id);

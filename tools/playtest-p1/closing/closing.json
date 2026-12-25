@@ -115,7 +115,7 @@
     ],
     "tools": [
       { "role": { "de": "Bilder", "en": "Pictures" }, "name": { "de": "Gemini und Codex", "en": "Gemini and Codex" } },
-      { "role": { "de": "Stimmen", "en": "Voices" }, "name": { "de": "ElevenLabs und Seed Audio", "en": "ElevenLabs and Seed Audio" } },
+      { "role": { "de": "Stimmen", "en": "Voices" }, "name": { "de": "ElevenLabs, Seed\u00a0Audio und Qwen\u00a0TTS", "en": "ElevenLabs, Seed\u00a0Audio and Qwen\u00a0TTS" } },
       { "role": { "de": "Musik", "en": "Music" }, "name": { "de": "Lyria", "en": "Lyria" } },
       { "role": { "de": "Code und Text", "en": "Code and text" }, "name": { "de": "Claude", "en": "Claude" } }
     ],
