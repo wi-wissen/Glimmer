@@ -74,7 +74,7 @@
             @find="findTool" @miss="countMiss" @enter="enterCorridor">
             <SceneDialogue v-if="hallLine" :key="hallKey" :line-id="hallLine" record @close="finishHallLine" />
           </ArrivalScene>
-          <LiftCloseup v-else-if="liftClose" :ready="liftReady" :key-visible="keyTrapped"
+          <LiftCloseup v-else-if="liftClose" ref="lift" :ready="liftReady" :key-visible="keyTrapped || Boolean(caseFlights.length && !hallFlight)"
             @inspect="useLift" @ride="takeLift" @back="leaveCloseup">
             <SceneDialogue v-if="hallLine" :key="hallKey" :line-id="hallLine" record @close="finishHallLine" />
           </LiftCloseup>
@@ -415,11 +415,11 @@ export default {
       return openOrders(ids, found, OPEN_ORDERS).map(id => ({ id, sorted: found.includes(id), next: ids.indexOf(id) >= OPEN_ORDERS }));
     },
     cellInPicture() { return this.arrival?.phase === 'found' && this.arrival.line === 0; },
-    /** The cell on its way from the toolbox into the case. */
-    hallFlight() { return this.inVestibule ? this.caseFlight : null; },
+    /** Pip's cell or the service key on its way into the case. */
+    hallFlight() { return this.location ? null : this.caseFlight; },
     /** What lies in the case here. An item in the picture or in the air is not in it yet. */
     caseEntries() {
-      return this.inventory.filter(({ id }) => !(id === cell && this.cellInPicture) && !(id === this.hallFlight?.itemId && !this.hallFlight.landed));
+      return this.inventory.filter(({ id }) => !(id === cell && this.cellInPicture) && !this.caseFlights.some(flight => flight.itemId === id && !flight.landed));
     },
     /** The first handover shows the player round: where Pip is, where the case is. */
     spotlight() {
@@ -447,7 +447,11 @@ export default {
       const { inventory, consumed } = this.session.store.state.save;
       return ![...inventory, ...consumed].some(entry => entry.id === itemId);
     },
-    caseFlight() { return this.caseFlights[0] ?? null; },
+    /** The item on its way into the case. With `afterStory` it waits until the scene about it is over. */
+    caseFlight() {
+      const [next = null] = this.caseFlights;
+      return next?.afterStory && this.beat ? null : next;
+    },
     /** The tool case, navigation and hints wait until dialogue and case flights are over. */
     conversing() { return Boolean(this.conversation || this.beat || this.hallLine || this.caseFlight); },
     /** The door opens once the conversation has reached its open state, and stays open. */
@@ -591,7 +595,13 @@ export default {
       const item = store.state.selected;
       store.select(null);
       if (this.conversing) return;
-      if (item && store.useFixture(spot, item)) return;
+      const { inventory } = this.save;
+      const source = this.$refs.lift?.keyRect();
+      if (item && store.useFixture(spot, item)) {
+        const received = this.save.inventory.filter(entry => !inventory.includes(entry));
+        this.caseFlights.push(...received.map(({ id, room }) => ({ itemId: id, room, source, afterStory: true, shown: false, landed: false })));
+        return;
+      }
       const atGrille = spot === grille.id;
       if (item && !this.liftUsed.includes(spot)) this.remarks = [reactions[atGrille ? 'wrongGrille' : 'wrongPanel']];
       else if (!this.liftUsed.includes(spot)) {

@@ -1,5 +1,5 @@
 <template>
-  <footer class="instrument-panel" :class="{ side }" :data-spotlight="spotlight" :style="side ? { width: game.layout.barW + 'px' } : { height: game.layout.barH + 'px' }">
+  <footer class="instrument-panel" :class="{ side, receiving: playtest.caseFlight }" :data-spotlight="spotlight" :style="side ? { width: game.layout.barW + 'px' } : { height: game.layout.barH + 'px' }">
     <div class="switches">
       <button type="button" :aria-label="game.ui('game.settings')" @click="game.settingsOpen = true"><Settings /></button>
       <button type="button" :disabled="!game.fullscreenAvailable"

@@ -22,7 +22,8 @@
 import { useId } from 'vue';
 
 const approachTime = 870;
-const arrivalTime = 730;
+/** The way into the case takes longer the further it is: beside the picture it is almost twice as far as below it. */
+const arrivalTime = distance => Math.round(Math.min(1150, Math.max(730, 620 + distance * .45)));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const modalOpen = () => Boolean(document.querySelector('dialog[open]'));
 
@@ -47,11 +48,15 @@ export default {
     this.resizer.observe(this.$refs.scene);
     window.addEventListener('keydown', this.onKeydown);
     window.addEventListener('resize', this.place);
+    window.addEventListener('pointerdown', this.pressOutside);
+    window.addEventListener('click', this.activateOutside);
     this.approach();
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.onKeydown);
     window.removeEventListener('resize', this.place);
+    window.removeEventListener('pointerdown', this.pressOutside);
+    window.removeEventListener('click', this.activateOutside);
     this.resizer.disconnect();
     for (const animation of this.animations) animation.cancel();
     if (this.phase === 'landing') this.$emit('finish', this.entry.id);
@@ -121,6 +126,9 @@ export default {
       if ((event.detail === 1 && this.pressed) || (event.detail === 0 && button)) this.depart();
       this.pressed = false;
     },
+    /** The bar and the space beside the picture count too, above all the case itself. Settings and fullscreen keep their click. */
+    pressOutside(event) { if (!event.target.closest('button, a, dialog')) this.press(); },
+    activateOutside(event) { if (!event.target.closest('button, a, dialog')) this.activate(event); },
     onKeydown(event) {
       if (!['Enter', ' '].includes(event.key) || this.phase !== 'waiting' || modalOpen()
         || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -132,7 +140,8 @@ export default {
       if (this.phase !== 'waiting' || modalOpen()) return;
       const { shade, item, caption, ring } = this.$refs;
       this.phase = 'landing';
-      if (reducedMotion() || !this.measureOpening()) {
+      const opening = this.measureOpening();
+      if (reducedMotion() || !opening) {
         this.$emit('land');
         this.phase = 'finished';
         this.$emit('finish', this.entry.id);
@@ -140,17 +149,19 @@ export default {
       }
       this.place();
       const target = 'translate(var(--opening-x), var(--opening-y))';
-      this.$emit('approach', arrivalTime);
+      const start = this.$refs.item.getBoundingClientRect();
+      const arrival = arrivalTime(Math.hypot(opening.left + opening.width / 2 - start.left - start.width / 2, opening.top + opening.height / 2 - start.top - start.height / 2));
+      this.$emit('approach', arrival);
       try {
         await Promise.all([
           this.animate(shade, [{ opacity: .62 }, { opacity: 0 }], 610),
           this.animate(caption, [{ opacity: 1 }, { opacity: 0 }], 170),
-          this.flyToOpening(item, target),
+          this.flyToOpening(item, target, arrival),
           this.animate(ring, [
             { opacity: 0, scale: .6 },
             { opacity: .8, scale: .85, offset: .18 },
             { opacity: 0, scale: 1.65 },
-          ], 350, arrivalTime),
+          ], 350, arrival),
         ]);
         this.phase = 'finished';
         this.$emit('finish', this.entry.id);
@@ -158,17 +169,19 @@ export default {
         if (error.name !== 'AbortError') throw error;
       }
     },
-    async flyToOpening(item, target) {
-      const touchDown = `${target} scale(.16)`;
+    /** It slows down in front of the open case, still large enough to be recognised, and sinks in. */
+    async flyToOpening(item, target, arrival) {
+      const touchDown = `${target} scale(.3)`;
       await this.animate(item, [
-        { transform: 'none', easing: 'cubic-bezier(.55,0,.92,.57)' },
+        { transform: 'none', easing: 'cubic-bezier(.5,0,.5,1)' },
         { transform: touchDown },
-      ], arrivalTime);
+      ], arrival);
       this.$emit('land');
       await this.animate(item, [
         { transform: touchDown, opacity: 1 },
-        { transform: `${target} scale(.10)`, opacity: 0 },
-      ], 80);
+        { opacity: 1, offset: .5 },
+        { transform: `${target} scale(.1)`, opacity: 0 },
+      ], 200);
     },
   },
 };

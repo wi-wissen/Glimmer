@@ -122,9 +122,11 @@ export default {
       // Use the ordinary find guard and rewards. Someone comments on a find for the case, so that one comes last.
       const kept = view.room.items.filter(item => item.inventory && !item.inventorySource).map(({ id }) => id);
       const open = view.listItems.filter(item => !item.found);
+      const { inventory } = view.store.state.save;
       for (const item of [...open.filter(({ id }) => !kept.includes(id)), ...open.filter(({ id }) => kept.includes(id))]) {
-        if (!view.store.markFound(view.room.id, item)) return;
+        if (!view.store.markFound(view.room.id, item)) break;
       }
+      this.award(view.store.state.save.inventory.slice(inventory.length), 0);
     },
     /** The ship's story about the winding key ends the second search; later it can be heard again. */
     playMemory() { this.view.store.playBeat(this.game.roomSession.lowerDeck.beats.echo, true); },
@@ -169,10 +171,11 @@ export default {
       const { list } = this.$refs;
       return list?.slotRect(id) ?? list?.$el.getBoundingClientRect();
     },
-    award(entries) {
+    /** `delay`: a find reaches the list first. */
+    award(entries, delay = 900) {
       // The store has already saved every award. Keep the case display in sync with each landing.
       this.playtest.caseFlights.push(...entries.map(({ id, room }, index) => ({
-        itemId: id, room, source: this.listSlot(id), delay: index === 0 ? 900 : 0,
+        itemId: id, room, source: this.listSlot(id), delay: index === 0 ? delay : 0,
         shown: false, landed: false,
       })));
     },

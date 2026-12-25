@@ -21,6 +21,10 @@ export async function finishArrivalLines(page, stage, input = 'click') {
   }
 }
 
+/** The scene about a fixture that yields an item, and that item: the service key comes out of the grille. */
+const yielded = Object.fromEntries(fixture.lowerDeck.lift.fixtures.filter(({ grants }) => grants).map(({ id, grants }) => [
+  Object.keys(fixture.lowerDeck.events).find(event => fixture.lowerDeck.events[event].after?.used?.[1] === id), grants]));
+
 /** Hear a story beat of the lower deck to its end, including the items it hands over. A `replay` hands over nothing. */
 export async function finishStory(page, event, input = 'click', replay = false) {
   const { lines, grants = [], interludes = {}, closing } = fixture.lowerDeck.events[event];
@@ -42,6 +46,11 @@ export async function finishStory(page, event, input = 'click', replay = false) 
       await confirmHandover(page.locator(`.handover-flight[data-kind="dialogue"][data-item="${itemId}"]`), input);
     }
     if (given.length) await expect(page.locator('.handover-flight')).toHaveCount(0);
+  }
+  if (yielded[event]) {
+    const flight = page.locator(`.handover-flight[data-item="${yielded[event]}"]`);
+    await confirmHandover(flight, input);
+    await expect(flight).toHaveCount(0);
   }
   if (closing !== 'signal') return;
   const signal = page.locator('.signal-exchange');

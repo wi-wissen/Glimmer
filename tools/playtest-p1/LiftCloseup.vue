@@ -5,7 +5,7 @@
       <img class="painting" :src="painting" alt="" draggable="false" />
       <!-- Painted states (`corridor/`); the lamp and the glint of the key are light and come from here. -->
       <img v-if="!keyVisible" class="part" :src="keyGone" :style="parts.keyGone" alt="" data-part="key-gone" draggable="false" />
-      <span v-else class="part key-glint" :style="parts.glint" aria-hidden="true"></span>
+      <span v-else ref="key" class="part key-glint" :style="parts.glint" aria-hidden="true"></span>
       <template v-if="ready">
         <img class="part" :src="keyInPanel" :style="parts.keyInPanel" alt="" data-part="key-in-panel" draggable="false" />
         <img class="part" :src="gateOpen" :style="parts.gateOpen" alt="" data-part="gate-open" draggable="false" />
@@ -49,8 +49,10 @@ export default {
   inject: ['playtest'],
   props: { ready: Boolean, keyVisible: Boolean },
   emits: ['inspect', 'ride', 'back'],
+  expose: ['keyRect'],
   data: () => ({ painting, gateOpen, keyGone, keyInPanel, parts: liftParts, spots: liftSpots }),
   computed: { ui() { return this.playtest.deckUi; } },
+  methods: { keyRect() { return this.$refs.key?.getBoundingClientRect(); } },
 };
 </script>
 

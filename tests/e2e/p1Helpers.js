@@ -49,6 +49,7 @@ export async function assembleLens(page, reverse = false) {
   await expect(page.locator('.case-item')).toHaveCount(5); // Lodestone, watering can, winding key and beetle stay in the case.
   const lens = page.locator('.case-item').filter({ hasText: /Resonance lens/i });
   await expect(lens.locator('img')).toBeVisible();
+  await expect(page.locator('.case-card.is-new')).toContainText('Resonance lens');
   await lens.click();
   await carryOutside(page);
 }

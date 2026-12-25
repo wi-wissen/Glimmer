@@ -23,7 +23,7 @@
         <div>
           <p v-if="!entries.length" class="case-empty">{{ ui.empty }}</p>
           <ul v-else class="case-items">
-            <li v-for="entry in entries" :key="entry.id" class="case-card" :class="{ 'is-selected': selected === entry.id }">
+            <li v-for="entry in entries" :key="entry.id" class="case-card" :class="{ 'is-selected': selected === entry.id, 'is-new': entry.id === assembled }">
               <button type="button" class="case-item" :aria-pressed="selected === entry.id"
                 @click="activate(entry, $event)" @contextmenu.prevent="inspect(entry)">
                 <img :src="entry.icon" alt="" />
@@ -92,6 +92,8 @@ export default {
   computed: {
     selectedEntry() { return this.entries.find(({ id }) => id === this.selected); },
     dialogue() { return this.game.roomSession.dialogue.refs; },
+    /** What the two parts have just become. It lights up in the open case, where it was made. */
+    assembled() { return this.combinationSucceeded ? this.playtest.session.recipe.output : null; },
     feedbackId() {
       return this.comment ?? (this.selectedEntry ? this.dialogue.case.combineHint : this.dialogue.case.inspectHint);
     },
@@ -215,7 +217,7 @@ export default {
           { transform: 'rotateX(76deg)', offset: 0.26 },
           { transform: 'rotateX(76deg)', offset: 0.8 },
           { transform: 'rotateX(0)' },
-        ], { duration: 530, delay: arrival - 290, easing: 'ease-in-out' }),
+        ], { duration: 800, delay: arrival - 420, easing: 'ease-in-out' }),
       ];
     },
   },
@@ -439,9 +441,19 @@ export default {
 @media (prefers-reduced-motion: no-preference) {
   .case-success { animation: case-success-glow 900ms ease-out; }
   .case-success-word { animation: case-success-emphasis 120ms ease-out both; }
+  .case-card.is-new { animation: case-new-card 1.8s ease-out; }
+  .case-card.is-new img { animation: case-new-item 1.8s ease-out; }
 }
 @keyframes case-success-glow {
   35% { box-shadow: inset 0 0 0 1px #ffe0a2, inset 0 0 .85rem #ffd78b42; }
+}
+@keyframes case-new-card {
+  15%, 55% { border-color: #ffe0a2; box-shadow: 0 0 1.3rem #ffd67e99, inset 0 0 1rem #ffd67e59; }
+}
+@keyframes case-new-item {
+  from { transform: scale(.3); opacity: 0; }
+  25% { transform: scale(1.28); opacity: 1; filter: drop-shadow(0 0 .5rem #fff3af) drop-shadow(0 0 1.1rem #ffae46) brightness(1.25); }
+  60% { transform: scale(1.12); filter: drop-shadow(0 0 .4rem #fff3af) drop-shadow(0 0 .8rem #ffae46) brightness(1.1); }
 }
 @keyframes case-success-emphasis {
   from { color: #b0b9b4; }

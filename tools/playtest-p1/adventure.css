@@ -71,7 +71,9 @@
 .instrument-panel .bar-slot[inert] > *, .instrument-panel > [inert] { opacity: .42 !important; filter: grayscale(.85); cursor: not-allowed; }
 
 /* The control that Pip is talking about stays bright and glows a few times. */
-.instrument-panel[data-spotlight=pip] > .bar-slot[inert] > .pip-companion, .instrument-panel[data-spotlight=case] > .bar-slot[inert] > .case-action {
+.instrument-panel[data-spotlight=pip] > .bar-slot[inert] > .pip-companion, .instrument-panel[data-spotlight=case] > .bar-slot[inert] > .case-action,
+/* The case also stays bright while an item is on its way into it. */
+.instrument-panel.receiving > .bar-slot[inert] > .case-action {
   opacity: 1 !important; filter: none;
 }
 [data-spotlight=pip] .pip-companion, [data-spotlight=case] .tool-case {
